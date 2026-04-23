@@ -1,0 +1,337 @@
+import { useState } from 'react';
+import { Calculator, ChevronRight, Info } from 'lucide-react';
+
+// ─── Court Fee Data (Indian courts) ──────────────────────────
+const adValTable = [
+  { upTo: 1000, fee: 50, pct: null },
+  { upTo: 5000, fee: 75, pct: null },
+  { upTo: 10000, fee: 125, pct: null },
+  { upTo: 25000, fee: 200, pct: null },
+  { upTo: 50000, fee: 300, pct: null },
+  { upTo: 100000, fee: 500, pct: null },
+  { upTo: 250000, fee: 1000, pct: null },
+  { upTo: 500000, fee: 2000, pct: null },
+  { upTo: 1000000, fee: 3500, pct: null },
+  { upTo: 2500000, fee: 7500, pct: null },
+  { upTo: 5000000, fee: 12500, pct: null },
+  { upTo: 10000000, fee: 20000, pct: null },
+  { upTo: null, fee: null, pct: 0.5, note: 'Above ₹1 cr — 0.5% subject to max cap per state' }, // above 1 cr
+];
+
+function getAdValFee(amount) {
+  if (!amount || amount <= 0) return 0;
+  for (const slab of adValTable) {
+    if (slab.upTo === null) return Math.min(Math.round(amount * 0.005), 150000);
+    if (amount <= slab.upTo) return slab.fee;
+  }
+  return 0;
+}
+
+// Stamp Duty — approximate (varies by state)
+const stampDutyRates = {
+  Maharashtra:       { sale: 5.0, gift: 2.0, mortgage: 5.0, lease11m: 1.0, will: 0, notarize: 0.1 },
+  Delhi:             { sale: 5.0, gift: 3.0, mortgage: 6.0, lease11m: 2.0, will: 0, notarize: 0.1 },
+  Karnataka:         { sale: 5.65, gift: 2.0, mortgage: 5.65, lease11m: 1.0, will: 0, notarize: 0.1 },
+  'Tamil Nadu':      { sale: 7.0, gift: 7.0, mortgage: 1.0, lease11m: 1.0, will: 0, notarize: 0.1 },
+  Gujarat:           { sale: 4.9, gift: 2.45, mortgage: 4.9, lease11m: 1.0, will: 0, notarize: 0.1 },
+  'Uttar Pradesh':   { sale: 7.0, gift: 7.0, mortgage: 4.0, lease11m: 2.0, will: 0, notarize: 0.1 },
+  'West Bengal':     { sale: 5.0, gift: 5.0, mortgage: 5.0, lease11m: 1.0, will: 0, notarize: 0.1 },
+  'Andhra Pradesh':  { sale: 5.0, gift: 2.0, mortgage: 5.0, lease11m: 0.5, will: 0, notarize: 0.1 },
+  Rajasthan:         { sale: 5.0, gift: 5.0, mortgage: 5.0, lease11m: 2.0, will: 0, notarize: 0.1 },
+  Kerala:            { sale: 8.0, gift: 2.0, mortgage: 5.0, lease11m: 1.0, will: 0, notarize: 0.1 },
+};
+
+const fixedFees = [
+  { id: 'cheque_bounce', label: 'Cheque Dishonour (NI Act S.138)', court: 'Magistrate Court', fee: 200, note: 'Fixed fee — no ad valorem. File within 30+15+30 days of dishonour.' },
+  { id: 'consumer_dc', label: 'Consumer Complaint — District Commission (< ₹50 lakh)', court: 'District Consumer Commission', fee: 200, note: 'Nominal fixed fee. No lawyer required. Resolution in ~90 days.' },
+  { id: 'consumer_sc', label: 'Consumer Complaint — State Commission (₹50 lakh – ₹2 cr)', court: 'State Consumer Commission', fee: 2000, note: 'Fixed fee regardless of claim value.' },
+  { id: 'consumer_nc', label: 'Consumer Complaint — National Commission (> ₹2 cr)', court: 'National Consumer Commission', fee: 5000, note: 'Delhi filing. Can be filed online.' },
+  { id: 'rti', label: 'RTI Application (Central/State)', court: 'Public Authority (IPO/DD)', fee: 10, note: 'Just ₹10 by Indian Postal Order or court fee stamp. BPL citizens: FREE.' },
+  { id: 'rti_appeal_cic', label: 'RTI 2nd Appeal (CIC)', court: 'CIC', fee: 0, note: 'Completely FREE. File online at cic.gov.in.' },
+  { id: 'lok_adalat', label: 'Lok Adalat / NALSA Mediation', court: 'Legal Services Authority', fee: 0, note: '100% FREE. Award is final and binding. Fast resolution.' },
+  { id: 'family_court', label: 'Matrimonial Petition (Divorce / Maintenance)', court: 'Family Court', fee: 250, note: 'Fixed fee. Varies slightly by state ± ₹50.' },
+  { id: 'mact', label: 'Motor Accident Claim (MACT)', court: 'Motor Accident Claims Tribunal', fee: 0, note: 'NO court fee! Accident victims pay nothing — prescribed by statute.' },
+  { id: 'writ_hc', label: 'Writ Petition (HC — Art. 226)', court: 'High Court', fee: 600, note: 'Approximate. Varies by HC. Maharashtra: ~₹625. Delhi: ~₹500. Urgent relief extra.' },
+  { id: 'slp_sc', label: 'SLP (Supreme Court — Art. 136)', court: 'Supreme Court', fee: 3000, note: '₹3,000 base + ₹600 misc. Stamp paper and vakalatnama additional.' },
+  { id: 'bail_sessions', label: 'Bail Application (Sessions Court)', court: 'Sessions Court', fee: 100, note: 'Fixed ₹100 court fee by court fee stamp.' },
+  { id: 'bail_hc', label: 'Bail/Anticipatory Bail (High Court)', court: 'High Court', fee: 750, note: 'Approximate. Varies by HC jurisdiction.' },
+  { id: 'execution', label: 'Execution Petition (for decree)', court: 'District Court', fee: 200, note: 'Fixed fee — separate from original suit fee.' },
+];
+
+const states = Object.keys(stampDutyRates);
+const docTypes = [
+  { key: 'sale', label: 'Sale Deed / Property Purchase' },
+  { key: 'gift', label: 'Gift Deed' },
+  { key: 'mortgage', label: 'Mortgage / Hypothecation' },
+  { key: 'lease11m', label: '11-Month Leave & Licence / Lease' },
+  { key: 'will', label: 'Will / Testament' },
+];
+
+export default function CourtFeeCalc() {
+  const [activeSection, setActiveSection] = useState('civil');
+  // Civil suit
+  const [suitValue, setSuitValue] = useState('');
+  // Stamp duty
+  const [stampState, setStampState] = useState('Maharashtra');
+  const [stampDocType, setStampDocType] = useState('sale');
+  const [propertyValue, setPropertyValue] = useState('');
+  const [includeReg, setIncludeReg] = useState(true);
+  const [includeGst, setIncludeGst] = useState(false);
+
+  const civilFee = suitValue ? getAdValFee(Number(suitValue.replace(/,/g, ''))) : null;
+  const cleanSuitVal = Number(suitValue.replace(/,/g, ''));
+
+  const stampRate = stampDutyRates[stampState]?.[stampDocType] || 0;
+  const propVal = Number(propertyValue.replace(/,/g, ''));
+  const stampAmt = propVal ? Math.round(propVal * stampRate / 100) : null;
+  const regFee = propVal && includeReg ? Math.min(Math.round(propVal * 0.01), 30000) : 0;
+  const gst = includeGst && stampAmt ? Math.round(stampAmt * 0.18) : 0;
+  const totalStamp = (stampAmt || 0) + regFee + gst;
+
+  const sections = [
+    { id: 'civil', label: '📑 Civil Suit (Ad Valorem)' },
+    { id: 'stamp', label: '🏠 Stamp Duty Calculator' },
+    { id: 'fixed', label: '🔢 Fixed Fee Reference' },
+  ];
+
+  return (
+    <div className="page-container animate-fadeIn">
+      <div className="page-header">
+        <div className="page-header-icon" style={{ background: 'linear-gradient(135deg, #1d4ed8, #3b82f6)' }}>
+          <Calculator size={26} color="white" />
+        </div>
+        <h1 className="page-title">💰 Court Fee & Stamp Duty Calculator</h1>
+        <p className="page-subtitle">Calculate exact court fees, stamp duty, and registration charges for any petition, suit, deed, or application across Indian courts. Covers all fee types — ad valorem, fixed, stamp duty by state.</p>
+      </div>
+
+      {/* Section Tabs */}
+      <div className="tabs mb-6">
+        {sections.map(s => (
+          <button key={s.id} id={`fee-tab-${s.id}`} className={`tab ${activeSection === s.id ? 'active' : ''}`} onClick={() => setActiveSection(s.id)}>{s.label}</button>
+        ))}
+      </div>
+
+      {/* ═══ CIVIL SUIT SECTION ═══ */}
+      {activeSection === 'civil' && (
+        <div className="grid-2 animate-fadeIn">
+          <div className="card">
+            <h4 className="mb-4" style={{ color: '#1d4ed8' }}>📑 Civil Suit — Court Fee (Ad Valorem)</h4>
+            <p style={{ fontSize: '0.85rem', marginBottom: '1.5rem', lineHeight: 1.7 }}>For money recovery suits, property suits, and civil claims — court fee is calculated based on the value of the suit.</p>
+            <div className="form-group mb-4">
+              <label className="form-label">Suit Value / Claim Amount (₹)</label>
+              <div style={{ position: 'relative' }}>
+                <span style={{ position: 'absolute', left: '0.875rem', top: '50%', transform: 'translateY(-50%)', fontWeight: 700, color: 'var(--text-muted)' }}>₹</span>
+                <input id="civil-suit-value" className="form-input" style={{ paddingLeft: '1.75rem' }}
+                  placeholder="e.g. 500000"
+                  value={suitValue} onChange={e => setSuitValue(e.target.value)} type="number" min="0" />
+              </div>
+              <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>Enter the amount in Rupees (e.g., 500000 for ₹5 Lakh)</div>
+            </div>
+
+            {civilFee !== null && suitValue && (
+              <div className="animate-scaleIn" style={{ padding: '1.5rem', background: 'rgba(29,78,216,0.06)', borderRadius: '1rem', border: '2px solid rgba(29,78,216,0.2)', textAlign: 'center' }}>
+                <div style={{ fontSize: '2.5rem', fontWeight: 900, color: '#1d4ed8' }}>₹{civilFee.toLocaleString('en-IN')}</div>
+                <div style={{ fontWeight: 600, color: 'var(--text-muted)', marginTop: '0.25rem' }}>Court Fee (Approx.)</div>
+                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.5rem' }}>
+                  For suit value of ₹{Number(suitValue).toLocaleString('en-IN')} in District/High Court
+                </div>
+                <div style={{ marginTop: '1rem', padding: '0.75rem', background: 'rgba(255,255,255,0.5)', borderRadius: '0.625rem', fontSize: '0.82rem', lineHeight: 1.7, textAlign: 'left' }}>
+                  <strong>📌 Note:</strong> This is approximate. Actual fees vary by state (Maharashtra, Delhi, etc.) and court. For HC/SC matters, additional process fees, motion fees, and advocate fee stamps apply. Always verify with the court filing office.
+                </div>
+              </div>
+            )}
+
+            {/* Fee Slab Table */}
+            <div style={{ marginTop: '1.5rem' }}>
+              <h5 style={{ fontSize: '0.85rem', fontWeight: 700, marginBottom: '0.75rem', color: 'var(--text-muted)' }}>Court Fee Slab Reference</h5>
+              <div style={{ overflowX: 'auto' }}>
+                <table style={{ width: '100%', fontSize: '0.8rem', borderCollapse: 'collapse' }}>
+                  <thead>
+                    <tr style={{ background: 'var(--bg-secondary)' }}>
+                      {['Suit Value', 'Approx. Court Fee'].map(h => (
+                        <th key={h} style={{ padding: '0.5rem 0.625rem', textAlign: 'left', fontWeight: 700, color: 'var(--text-muted)', fontSize: '0.72rem', textTransform: 'uppercase' }}>{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {adValTable.filter(s => s.upTo !== null).map((s, i) => (
+                      <tr key={i} style={{ borderBottom: '1px solid var(--border-light)', background: (suitValue && Number(suitValue) <= s.upTo && (i === 0 || Number(suitValue) > adValTable[i - 1]?.upTo)) ? 'rgba(29,78,216,0.06)' : 'transparent' }}>
+                        <td style={{ padding: '0.5rem 0.625rem', fontFamily: 'monospace' }}>Up to ₹{(s.upTo / 100).toFixed(0)}K</td>
+                        <td style={{ padding: '0.5rem 0.625rem', fontWeight: 700, color: '#1d4ed8' }}>₹{s.fee}</td>
+                      </tr>
+                    ))}
+                    <tr style={{ borderBottom: '1px solid var(--border-light)' }}>
+                      <td style={{ padding: '0.5rem 0.625rem', fontFamily: 'monospace' }}>Above ₹1 Crore</td>
+                      <td style={{ padding: '0.5rem 0.625rem', fontWeight: 700, color: '#1d4ed8' }}>0.5% (max ₹1.5L approx.)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          {/* Right column — extra info */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <div className="card" style={{ background: 'rgba(16,185,129,0.06)', borderColor: 'rgba(16,185,129,0.2)' }}>
+              <h4 className="mb-3" style={{ color: '#10b981' }}>🆓 Free / Reduced Fee Cases</h4>
+              {[
+                ['RTI Application', '₹10 only (BPL: Free!)', 'Any Public Authority'],
+                ['Lok Adalat / NyayaBandhu', '₹0 — Completely Free', 'NALSA / SLSA'],
+                ['MACT (Accident Victims)', '₹0 — No court fee', 'Claims Tribunal'],
+                ['Consumer Complaint (< ₹5L)', '₹200 only', 'District Commission'],
+                ['NALSA Legal Aid', '₹0 — Eligible for poor/women/SC/ST', 'NALSA / DLSA'],
+              ].map(([label, fee, court]) => (
+                <div key={label} style={{ display: 'flex', justifyContent: 'space-between', padding: '0.5rem 0', borderBottom: '1px solid var(--border-light)', fontSize: '0.82rem', alignItems: 'center' }}>
+                  <div>
+                    <div style={{ fontWeight: 600 }}>{label}</div>
+                    <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{court}</div>
+                  </div>
+                  <span style={{ fontWeight: 800, color: '#10b981' }}>{fee}</span>
+                </div>
+              ))}
+            </div>
+            <div className="card">
+              <h4 className="mb-3">📋 Other Charges to Budget For</h4>
+              {[
+                ['Vakalatnama', '₹3 court fee stamp'],
+                ['Advocate Welfare Stamp', '₹2 per form'],
+                ['Photo copies (per page)', '₹2–5'],
+                ['Certified copy of judgment', '₹75–150 per 100 pages'],
+                ['Process fee (summons)', '₹50–200 per party'],
+                ['Court fee for memo of appeal', 'Same as original suit fee'],
+                ['Notarization (per document)', '₹50–200'],
+              ].map(([k, v]) => (
+                <div key={k} style={{ display: 'flex', justifyContent: 'space-between', padding: '0.375rem 0', borderBottom: '1px solid var(--border-light)', fontSize: '0.82rem' }}>
+                  <span>{k}</span>
+                  <span style={{ fontWeight: 600, fontFamily: 'monospace' }}>{v}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ═══ STAMP DUTY SECTION ═══ */}
+      {activeSection === 'stamp' && (
+        <div className="grid-2 animate-fadeIn">
+          <div className="card">
+            <h4 className="mb-4" style={{ color: '#b45309' }}>🏠 Stamp Duty & Registration Calculator</h4>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              <div className="form-group">
+                <label className="form-label">Select State</label>
+                <select id="stamp-state" className="form-select" value={stampState} onChange={e => setStampState(e.target.value)}>
+                  {states.map(s => <option key={s}>{s}</option>)}
+                </select>
+              </div>
+              <div className="form-group">
+                <label className="form-label">Document Type</label>
+                <select id="stamp-doctype" className="form-select" value={stampDocType} onChange={e => setStampDocType(e.target.value)}>
+                  {docTypes.map(d => <option key={d.key} value={d.key}>{d.label}</option>)}
+                </select>
+              </div>
+              <div className="form-group">
+                <label className="form-label">Property / Transaction Value (₹)</label>
+                <div style={{ position: 'relative' }}>
+                  <span style={{ position: 'absolute', left: '0.875rem', top: '50%', transform: 'translateY(-50%)', fontWeight: 700, color: 'var(--text-muted)' }}>₹</span>
+                  <input id="property-value" className="form-input" style={{ paddingLeft: '1.75rem' }}
+                    type="number" min="0" placeholder="e.g. 5000000"
+                    value={propertyValue} onChange={e => setPropertyValue(e.target.value)} />
+                </div>
+              </div>
+              <div style={{ display: 'flex', gap: '1rem' }}>
+                {[
+                  ['includeReg', includeReg, setIncludeReg, 'Include Registration Fee (1%)'],
+                  ['includeGst', includeGst, setIncludeGst, 'Add GST on Service (18%)'],
+                ].map(([id, val, setter, label]) => (
+                  <label key={id} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontSize: '0.875rem', flex: 1 }}>
+                    <input id={id} type="checkbox" checked={val} onChange={e => setter(e.target.checked)} style={{ width: 16, height: 16, accentColor: 'var(--teal-600)' }} />
+                    {label}
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            {stampAmt !== null && propertyValue && (
+              <div className="animate-scaleIn" style={{ marginTop: '1.5rem', padding: '1.5rem', background: 'rgba(180,83,9,0.06)', borderRadius: '1rem', border: '2px solid rgba(180,83,9,0.2)' }}>
+                <h4 style={{ color: '#b45309', marginBottom: '1rem' }}>💰 Fee Breakdown</h4>
+                {[
+                  [`Stamp Duty (${stampRate}%)`, `₹${stampAmt.toLocaleString('en-IN')}`],
+                  includeReg ? ['Registration Fee (1%, max ₹30K)', `₹${regFee.toLocaleString('en-IN')}`] : null,
+                  includeGst ? [`GST on Services (18%)`, `₹${gst.toLocaleString('en-IN')}`] : null,
+                ].filter(Boolean).map(([k, v]) => (
+                  <div key={k} style={{ display: 'flex', justifyContent: 'space-between', padding: '0.5rem 0', borderBottom: '1px solid rgba(180,83,9,0.15)', fontSize: '0.875rem' }}>
+                    <span>{k}</span>
+                    <span style={{ fontWeight: 700, fontFamily: 'monospace' }}>{v}</span>
+                  </div>
+                ))}
+                <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: '0.75rem', fontSize: '1rem', fontWeight: 900 }}>
+                  <span>Total Payable</span>
+                  <span style={{ color: '#b45309' }}>₹{totalStamp.toLocaleString('en-IN')}</span>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="card">
+            <h4 className="mb-4">Stamp Duty Rates by State</h4>
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ width: '100%', fontSize: '0.78rem', borderCollapse: 'collapse' }}>
+                <thead>
+                  <tr style={{ background: 'var(--bg-secondary)' }}>
+                    <th style={{ padding: '0.5rem', textAlign: 'left', fontWeight: 700, color: 'var(--text-muted)', fontSize: '0.7rem', textTransform: 'uppercase' }}>State</th>
+                    <th style={{ padding: '0.5rem', fontWeight: 700, color: 'var(--text-muted)', fontSize: '0.7rem', textTransform: 'uppercase' }}>Sale</th>
+                    <th style={{ padding: '0.5rem', fontWeight: 700, color: 'var(--text-muted)', fontSize: '0.7rem', textTransform: 'uppercase' }}>Gift</th>
+                    <th style={{ padding: '0.5rem', fontWeight: 700, color: 'var(--text-muted)', fontSize: '0.7rem', textTransform: 'uppercase' }}>Mortgage</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {states.map(s => (
+                    <tr key={s} style={{ borderBottom: '1px solid var(--border-light)', background: s === stampState ? 'rgba(180,83,9,0.06)' : 'transparent', cursor: 'pointer' }}
+                      onClick={() => setStampState(s)}>
+                      <td style={{ padding: '0.5rem', fontWeight: s === stampState ? 700 : 400 }}>{s}</td>
+                      <td style={{ padding: '0.5rem', textAlign: 'center', fontFamily: 'monospace', fontWeight: 600, color: '#b45309' }}>{stampDutyRates[s].sale}%</td>
+                      <td style={{ padding: '0.5rem', textAlign: 'center', fontFamily: 'monospace' }}>{stampDutyRates[s].gift}%</td>
+                      <td style={{ padding: '0.5rem', textAlign: 'center', fontFamily: 'monospace' }}>{stampDutyRates[s].mortgage}%</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div style={{ marginTop: '0.75rem', fontSize: '0.72rem', color: 'var(--text-muted)', lineHeight: 1.7 }}>
+              ⚠️ Rates are indicative (2024–25). Women buyers get concession in most states (1–2% less). Senior citizens may get additional rebates. Verify with your state's Registration & Stamps Department.
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ═══ FIXED FEE SECTION ═══ */}
+      {activeSection === 'fixed' && (
+        <div className="animate-fadeIn">
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '0.875rem' }}>
+            {fixedFees.map(f => (
+              <div key={f.id} id={`fixedfee-${f.id}`} className="card" style={{ padding: '1rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.5rem' }}>
+                  <div style={{ fontWeight: 700, fontSize: '0.9rem', flex: 1, paddingRight: '0.5rem' }}>{f.label}</div>
+                  <div style={{ fontWeight: 900, fontSize: '1.25rem', color: f.fee === 0 ? '#10b981' : '#1d4ed8', flexShrink: 0 }}>
+                    {f.fee === 0 ? 'FREE' : `₹${f.fee}`}
+                  </div>
+                </div>
+                <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>{f.court}</div>
+                <div style={{ fontSize: '0.78rem', lineHeight: 1.6, color: 'var(--text-secondary)', background: 'var(--bg-secondary)', borderRadius: '0.5rem', padding: '0.5rem 0.75rem' }}>{f.note}</div>
+              </div>
+            ))}
+          </div>
+
+          <div className="card mt-4" style={{ background: 'rgba(13,148,136,0.06)', borderColor: 'rgba(13,148,136,0.2)' }}>
+            <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
+              <Info size={20} color="var(--teal-600)" style={{ flexShrink: 0, marginTop: 2 }} />
+              <div style={{ fontSize: '0.85rem', lineHeight: 1.8 }}>
+                <strong>Remember:</strong> For those below poverty line (BPL), SC/ST, women in some courts, and victims of trafficking/acid attacks — many fees are waived under NALSA / state legal service authority rules. Always ask for Legal Aid at your nearest District Legal Services Authority (DLSA) — it is your right under Article 39A.
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,17 @@
+description,situation_type
+Police arrested me without reason,police_arrest
+I need help with: Police arrested me without reason,police_arrest
+My husband beats me,domestic_violence
+I need help with: My husband beats me,domestic_violence
+Someone cheated me online,fraud_crime
+I need help with: Someone cheated me online,fraud_crime
+My data was leaked,privacy_breach
+I need help with: My data was leaked,privacy_breach
+Landlord evicting me illegally,tenant_landlord
+I need help with: Landlord evicting me illegally,tenant_landlord
+Car accident victim,traffic_accident
+I need help with: Car accident victim,traffic_accident
+Wrongful termination,employment_issue
+I need help with: Wrongful termination,employment_issue
+Property ownership dispute,property_dispute
+I need help with: Property ownership dispute,property_dispute

@@ -1,0 +1,161 @@
+description,situation_type
+"I need help, my boss has been beating by the police at midnight.",police_arrest
+The cops took me to the station without Aadhar.,police_arrest
+Help! Police are threatening my friend right now.,police_arrest
+The cops took me to the station without water.,police_arrest
+"I need help, my landlord has been arrested by the police just now.",police_arrest
+I was scamming by police while walking.,police_arrest
+Is it legal for police to beating someone without electricity?,police_arrest
+Is it legal for police to hitting someone without PAN card?,police_arrest
+Police came to my house and harassing me without a warrant.,police_arrest
+The cops took me to the station without land.,police_arrest
+I was scamming by police while walking.,police_arrest
+Help! Police are beating my friend right now.,police_arrest
+"I need help, my brother has been evicting by the police just now.",police_arrest
+Is it legal for police to evicting someone without house?,police_arrest
+The cops took me to the station without PAN card.,police_arrest
+Police came to my house and firing me illegally.,police_arrest
+I was beating by police while at the office.,police_arrest
+I was detained by police while driving a truck.,police_arrest
+Is it legal for police to scamming someone without water?,police_arrest
+"I need help, my husband has been evicting by the police this morning.",police_arrest
+My in-laws are harrassing me for mobile.,domestic_violence
+I need a protection order against my father who is firing me.,domestic_violence
+My wife locks me in the room and firing me.,domestic_violence
+My in-laws are harrassing me for bank.,domestic_violence
+Domestic beating case: my husband mobile.,domestic_violence
+My landlord locks me in the room and firing me.,domestic_violence
+I need a protection order against my boss who is threatening me.,domestic_violence
+My husband locks me in the room and threatening me.,domestic_violence
+I am facing physical harassing from my friend.,domestic_violence
+My friend locks me in the room and evicting me.,domestic_violence
+I need a protection order against my friend who is harassing me.,domestic_violence
+Domestic beating case: my husband eviction.,domestic_violence
+My landlord is hitting me and threatening to kill me.,domestic_violence
+My in-laws are harrassing me for salary.,domestic_violence
+I am facing physical threatening from my landlord.,domestic_violence
+I need a protection order against my father who is firing me.,domestic_violence
+I need a protection order against my brother who is hitting me.,domestic_violence
+My in-laws are harrassing me for bank.,domestic_violence
+My husband locks me in the room and harassing me.,domestic_violence
+My wife locks me in the room and evicting me.,domestic_violence
+Someone cheated me online and took my monthly bonus from my electricity.,fraud_crime
+I lost 1 lakh in a fake at the office scam.,fraud_crime
+I lost a huge amount in a fake online scam.,fraud_crime
+Someone cheated me online and took my monthly bonus from my electricity.,fraud_crime
+My bank account was hacked and 1 lakh is missing.,fraud_crime
+Help! I've been a victim of a financial evicting.,fraud_crime
+Help! I've been a victim of a financial hitting.,fraud_crime
+I received a call from someone claiming to be mobile and they scammed me.,fraud_crime
+"My bank account was hacked and 50,000 rupees is missing.",fraud_crime
+"My bank account was hacked and 50,000 rupees is missing.",fraud_crime
+Someone cheated me online and took a huge amount from my mobile.,fraud_crime
+Help! I've been a victim of a financial hitting.,fraud_crime
+Someone cheated me online and took a huge amount from my electricity.,fraud_crime
+I lost my monthly bonus in a fake at the office scam.,fraud_crime
+I received a call from someone claiming to be Aadhar and they scammed me.,fraud_crime
+My bank account was hacked and my life savings is missing.,fraud_crime
+Help! I've been a victim of a financial firing.,fraud_crime
+A fake company promised kill me and stole my money.,fraud_crime
+My bank account was hacked and my monthly bonus is missing.,fraud_crime
+I lost 1 lakh in a fake walking scam.,fraud_crime
+My private data was stolen in a investing breach.,privacy_breach
+Someone is tracking my location using driving a truck.,privacy_breach
+Someone is tracking my location using on Facebook.,privacy_breach
+A company is selling my personal eviction to third parties.,privacy_breach
+My salary photos were leaked online without my consent.,privacy_breach
+My water photos were leaked online without my consent.,privacy_breach
+My private data was stolen in a online breach.,privacy_breach
+Someone is tracking my location using walking.,privacy_breach
+My private data was stolen in a online breach.,privacy_breach
+My private data was stolen in a online breach.,privacy_breach
+My eviction photos were leaked online without my consent.,privacy_breach
+A company is selling my personal house to third parties.,privacy_breach
+A company is selling my personal mobile to third parties.,privacy_breach
+A company is selling my personal eviction to third parties.,privacy_breach
+Unauthorized access to my eviction account.,privacy_breach
+Someone is tracking my location using driving a truck.,privacy_breach
+Someone is tracking my location using on Facebook.,privacy_breach
+My electricity photos were leaked online without my consent.,privacy_breach
+My private data was stolen in a walking breach.,privacy_breach
+Unauthorized access to my electricity account.,privacy_breach
+The owner is not returning my security deposit of my monthly bonus.,tenant_landlord
+Rent dispute: landlord increased rent by my life savings illegally.,tenant_landlord
+"Rent dispute: landlord increased rent by 50,000 rupees illegally.",tenant_landlord
+My landlord is trying to firing me without house.,tenant_landlord
+Problems with my boss who is my tenant.,tenant_landlord
+The owner is not returning my security deposit of 1 lakh.,tenant_landlord
+The owner is not returning my security deposit of my monthly bonus.,tenant_landlord
+Problems with my boss who is my tenant.,tenant_landlord
+I received an illegal harassing notice from my landlord.,tenant_landlord
+My landlord cut off my electricity connection.,tenant_landlord
+"Rent dispute: landlord increased rent by 50,000 rupees illegally.",tenant_landlord
+Problems with my father who is my tenant.,tenant_landlord
+My landlord cut off my eviction connection.,tenant_landlord
+Rent dispute: landlord increased rent by my life savings illegally.,tenant_landlord
+Rent dispute: landlord increased rent by my monthly bonus illegally.,tenant_landlord
+"The owner is not returning my security deposit of 50,000 rupees.",tenant_landlord
+The owner is not returning my security deposit of my monthly bonus.,tenant_landlord
+I received an illegal hitting notice from my landlord.,tenant_landlord
+Problems with my husband who is my tenant.,tenant_landlord
+My landlord cut off my Aadhar connection.,tenant_landlord
+My car was badly damaged in an accident with a walking.,traffic_accident
+I am hospitalized after a major accident on Aadhar.,traffic_accident
+I was hit by a investing while crossing the road.,traffic_accident
+Police are not filing an FIR for my road accident case.,traffic_accident
+The driver of the online fled after hitting me.,traffic_accident
+My car was badly damaged in an accident with a on Facebook.,traffic_accident
+Need legal help for a walking accident claim.,traffic_accident
+The driver of the driving a truck fled after hitting me.,traffic_accident
+Police are not filing an FIR for my road accident case.,traffic_accident
+Need legal help for a investing accident claim.,traffic_accident
+The driver of the driving a truck fled after hitting me.,traffic_accident
+Police are not filing an FIR for my road accident case.,traffic_accident
+I am hospitalized after a major accident on Aadhar.,traffic_accident
+Need legal help for a driving a truck accident claim.,traffic_accident
+Need legal help for a walking accident claim.,traffic_accident
+Police are not filing an FIR for my road accident case.,traffic_accident
+My car was badly damaged in an accident with a on Facebook.,traffic_accident
+I was hit by a driving a truck while crossing the road.,traffic_accident
+Need legal help for a investing accident claim.,traffic_accident
+I am hospitalized after a major accident on Aadhar.,traffic_accident
+Harassment at workplace by my husband.,employment_issue
+Discrimination at work based on my PAN card.,employment_issue
+Discrimination at work based on my PAN card.,employment_issue
+My boss fired me for no reason without any private.,employment_issue
+Harassment at workplace by my brother.,employment_issue
+Wrongful termination from my job at at the office.,employment_issue
+Harassment at workplace by my father.,employment_issue
+Discrimination at work based on my bank.,employment_issue
+The company is not providing my mobile benefits.,employment_issue
+Wrongful termination from my job at at my shop.,employment_issue
+The company is not providing my salary benefits.,employment_issue
+Wrongful termination from my job at at the office.,employment_issue
+Harassment at workplace by my husband.,employment_issue
+Harassment at workplace by my boss.,employment_issue
+My boss fired me illegally without any mobile.,employment_issue
+Harassment at workplace by my landlord.,employment_issue
+Harassment at workplace by my husband.,employment_issue
+My boss fired me violently without any house.,employment_issue
+The company is not providing my land benefits.,employment_issue
+My boss fired me without a warrant without any private.,employment_issue
+Family dispute over ancestral salary.,property_dispute
+Family dispute over ancestral Aadhar.,property_dispute
+My brother is not giving me my share of the online.,property_dispute
+Family dispute over ancestral salary.,property_dispute
+Transfer of land ownership issues.,property_dispute
+Family dispute over ancestral PAN card.,property_dispute
+Transfer of Aadhar ownership issues.,property_dispute
+Family dispute over ancestral eviction.,property_dispute
+My brother is not giving me my share of the at the office.,property_dispute
+My neighbor is encroaching on my bank.,property_dispute
+Illegal construction on my at the office plot.,property_dispute
+Illegal construction on my on Facebook plot.,property_dispute
+Illegal construction on my at my shop plot.,property_dispute
+Someone forged documents to claim ownership of my at the office.,property_dispute
+Someone forged documents to claim ownership of my on Facebook.,property_dispute
+My brother is not giving me my share of the online.,property_dispute
+My brother is not giving me my share of the investing.,property_dispute
+Family dispute over ancestral salary.,property_dispute
+Transfer of water ownership issues.,property_dispute
+My brother is not giving me my share of the online.,property_dispute

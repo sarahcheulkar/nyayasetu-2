@@ -1,0 +1,153 @@
+// Mock data for Law Firm, Lawyer, and Court dashboards
+
+// ─── LAW FIRM DATA ───────────────────────────────────────────
+export const lawFirmData = {
+  name: 'Mehta & Associates LLP',
+  regNo: 'MAHA/BAR/2015/7821',
+  founded: 2015,
+  location: 'Mumbai, Maharashtra',
+  totalLawyers: 14,
+  totalCases: 287,
+  activeCases: 143,
+  revenue: { thisMonth: 1842000, lastMonth: 1650000, thisYear: 18200000 },
+  clients: [
+    { id: 1, name: 'Reliance Industries Ltd.', type: 'Corporate', cases: 12, status: 'Active', outstanding: 450000, since: '2019' },
+    { id: 2, name: 'Priya Sharma', type: 'Individual', cases: 2, status: 'Active', outstanding: 15000, since: '2024' },
+    { id: 3, name: 'TechnoSoft Pvt Ltd', type: 'Corporate', cases: 5, status: 'Active', outstanding: 180000, since: '2022' },
+    { id: 4, name: 'Ravi Kumar', type: 'Individual', cases: 1, status: 'Closed', outstanding: 0, since: '2023' },
+    { id: 5, name: 'Maharashtra State Govt', type: 'Government', cases: 23, status: 'Active', outstanding: 2200000, since: '2016' },
+    { id: 6, name: 'HDFC Bank Ltd.', type: 'Corporate', cases: 8, status: 'Active', outstanding: 750000, since: '2020' },
+  ],
+  team: [
+    { id: 1, name: 'Adv. Priya Mehta', role: 'Senior Partner', specialization: 'Corporate & Commercial', cases: 32, rating: 4.9, experience: 18 },
+    { id: 2, name: 'Adv. Rahul Singh', role: 'Partner', specialization: 'Criminal Defence', cases: 28, rating: 4.7, experience: 12 },
+    { id: 3, name: 'Adv. Sneha Joshi', role: 'Associate', specialization: 'Family Law', cases: 19, rating: 4.5, experience: 5 },
+    { id: 4, name: 'Adv. Kiran Patel', role: 'Associate', specialization: 'IP & Technology', cases: 14, rating: 4.6, experience: 4 },
+    { id: 5, name: 'Adv. Amit Verma', role: 'Junior Associate', specialization: 'Civil Litigation', cases: 8, rating: 4.3, experience: 2 },
+  ],
+  casesByType: [
+    { type: 'Civil', count: 67, percentage: 47 },
+    { type: 'Criminal', count: 38, percentage: 27 },
+    { type: 'Corporate', count: 22, percentage: 15 },
+    { type: 'Family', count: 16, percentage: 11 },
+  ],
+  upcomingHearings: [
+    { id: 1, case: 'Reliance v. State (Tax Dispute)', court: 'Bombay HC', date: '2026-04-22', time: '10:30 AM', lawyer: 'Adv. Priya Mehta', type: 'Arguments' },
+    { id: 2, case: 'Sharma v. Sharma (Divorce)', court: 'Family Court, Pune', date: '2026-04-23', time: '11:00 AM', lawyer: 'Adv. Sneha Joshi', type: 'Evidence' },
+    { id: 3, case: 'State v. Kumar (Criminal)', court: 'Sessions Court', date: '2026-04-24', time: '09:30 AM', lawyer: 'Adv. Rahul Singh', type: 'Bail Application' },
+    { id: 4, case: 'TechnoSoft IP Dispute', court: 'Delhi HC', date: '2026-04-25', time: '02:00 PM', lawyer: 'Adv. Kiran Patel', type: 'Interim Injunction' },
+    { id: 5, case: 'HDFC v. Defaulters', court: 'DRT Mumbai', date: '2026-04-28', time: '03:00 PM', lawyer: 'Adv. Amit Verma', type: 'Final Hearing' },
+  ],
+  invoices: [
+    { id: 'INV-2026-143', client: 'Reliance Industries', amount: 250000, status: 'Pending', due: '2026-05-01', issued: '2026-04-01' },
+    { id: 'INV-2026-142', client: 'Maharashtra State Govt', amount: 780000, status: 'Paid', due: '2026-04-15', issued: '2026-03-15' },
+    { id: 'INV-2026-141', client: 'HDFC Bank', amount: 95000, status: 'Overdue', due: '2026-04-10', issued: '2026-03-10' },
+    { id: 'INV-2026-140', client: 'TechnoSoft Pvt Ltd', amount: 45000, status: 'Paid', due: '2026-04-05', issued: '2026-03-05' },
+    { id: 'INV-2026-139', client: 'Priya Sharma', amount: 12000, status: 'Pending', due: '2026-04-30', issued: '2026-04-01' },
+  ],
+  documents: [
+    { id: 1, name: 'Vakalatnama Template', type: 'Template', category: 'Pleadings', lastUsed: '2026-04-15' },
+    { id: 2, name: 'Client Retainer Agreement', type: 'Template', category: 'Admin', lastUsed: '2026-04-12' },
+    { id: 3, name: 'HC Appeal Format', type: 'Template', category: 'Pleadings', lastUsed: '2026-04-10' },
+    { id: 4, name: 'RERA Complaint Draft', type: 'Template', category: 'Consumer', lastUsed: '2026-04-08' },
+    { id: 5, name: 'Employment Agreement', type: 'Template', category: 'Corporate', lastUsed: '2026-04-05' },
+  ],
+  notifications: [
+    { id: 1, type: 'urgent', message: 'INV-2026-141 for HDFC Bank is 7 days overdue — ₹95,000', time: '1 hour ago' },
+    { id: 2, type: 'hearing', message: 'Hearing tomorrow: Reliance v. State at Bombay HC, 10:30 AM', time: '3 hours ago' },
+    { id: 3, type: 'new_case', message: 'New case assigned: Kiran Patel — TechnoSoft IP matter', time: '1 day ago' },
+    { id: 4, type: 'info', message: 'Court subscription renewed — eCourts API access restored', time: '2 days ago' },
+  ],
+};
+
+// ─── INDIVIDUAL LAWYER DATA ──────────────────────────────────
+export const myLawyerData = {
+  name: 'Adv. Rahul Krishnamurthy',
+  barId: 'DL/BAR/2014/3321',
+  court: 'Delhi High Court + Supreme Court',
+  specialization: 'Constitutional & Criminal Law',
+  experience: 12,
+  totalCases: 156,
+  activeCases: 23,
+  wonCases: 98,
+  lostCases: 41,
+  pendingCases: 23,
+  rating: 4.8,
+  totalEarnings: { thisMonth: 185000, lastMonth: 210000 },
+  cases: [
+    { id: 'DLH-2025-4521', title: 'State v. Arun Kumar (Murder)', client: 'Arun Kumar', court: 'Sessions Court Delhi', stage: 'Evidence Recording', nextHearing: '2026-04-23', fee: 150000, paid: 120000, priority: 'high', sections: ['BNS-101', 'BNS-109'] },
+    { id: 'SC-2025-1234', title: 'XYZ Corp v. Union of India (Writ)', client: 'XYZ Corp', court: 'Supreme Court', stage: 'Arguments', nextHearing: '2026-04-24', fee: 450000, paid: 450000, priority: 'high', sections: ['Art 32', 'Art 14'] },
+    { id: 'DLH-2025-8901', title: 'Priya v. Ramesh (Divorce)', client: 'Priya Mehta', court: 'Family Court Delhi', stage: 'Mediation', nextHearing: '2026-04-28', fee: 35000, paid: 20000, priority: 'medium', sections: ['HMA S.13', 'DV Act'] },
+    { id: 'DLH-2026-0023', title: 'Trader Union Bail Application', client: 'Union of Traders', court: 'Delhi HC', stage: 'Bail Hearing', nextHearing: '2026-04-22', fee: 75000, paid: 75000, priority: 'high', sections: ['BNS-318', 'BNSS-437'] },
+    { id: 'DLH-2025-6789', title: 'RTI Appeal — Education Dept', client: 'Rahul Sharma', court: 'CIC Delhi', stage: 'Hearing', nextHearing: '2026-05-02', fee: 8000, paid: 8000, priority: 'low', sections: ['RTI Act S.19'] },
+  ],
+  clients: [
+    { id: 1, name: 'Arun Kumar', type: 'Criminal Defence', phone: '+91-98765-11111', email: 'arun@email.com', cases: 1, outstanding: 30000 },
+    { id: 2, name: 'XYZ Corp', type: 'Corporate Writ', phone: '+91-98765-22222', email: 'legal@xyz.com', cases: 2, outstanding: 0 },
+    { id: 3, name: 'Priya Mehta', type: 'Family / Matrimonial', phone: '+91-98765-33333', email: 'priya@email.com', cases: 1, outstanding: 15000 },
+    { id: 4, name: 'Union of Traders', type: 'Criminal / Bail', phone: '+91-98765-44444', email: 'traders@email.com', cases: 1, outstanding: 0 },
+    { id: 5, name: 'Rahul Sharma', type: 'RTI / Administrative', phone: '+91-98765-55555', email: 'rahul@email.com', cases: 1, outstanding: 0 },
+  ],
+  upcomingTasks: [
+    { id: 1, task: 'File Written Submissions — SC Matter XYZ Corp', deadline: '2026-04-21', priority: 'high', case: 'SC-2025-1234' },
+    { id: 2, task: 'Prepare cross-examination questions for Arun Kumar case', deadline: '2026-04-22', priority: 'high', case: 'DLH-2025-4521' },
+    { id: 3, task: 'Draft bail application for Trader Union case', deadline: '2026-04-21', priority: 'high', case: 'DLH-2026-0023' },
+    { id: 4, task: 'Send demand notice to opposing party (Priya case)', deadline: '2026-04-25', priority: 'medium', case: 'DLH-2025-8901' },
+    { id: 5, task: 'Renew Bar Council annual subscription', deadline: '2026-04-30', priority: 'low', case: null },
+  ],
+  legalResearch: [
+    { topic: 'Arrest without warrant under BNSS', section: 'BNSS S.35', date: '2026-04-16', saved: true },
+    { topic: 'Bail in non-bailable offences — recent SC guidelines', section: 'BNSS S.437', date: '2026-04-14', saved: true },
+    { topic: 'Right to speedy trial — Art 21 jurisprudence', section: 'Art 21', date: '2026-04-12', saved: false },
+  ],
+  timeLog: [
+    { date: '2026-04-17', case: 'SC-2025-1234', hours: 5, task: 'Written submissions drafting', billing: 22500 },
+    { date: '2026-04-16', case: 'DLH-2025-4521', hours: 3, task: 'Witness prep / cross-exam', billing: 13500 },
+    { date: '2026-04-15', case: 'DLH-2026-0023', hours: 2, task: 'Bail application + brief', billing: 9000 },
+    { date: '2026-04-14', case: 'SC-2025-1234', hours: 6, task: 'Research + case reading', billing: 27000 },
+  ],
+};
+
+// ─── COURT DATA ──────────────────────────────────────────────
+export const courtData = {
+  courtName: 'Sessions Court, Pune',
+  judge: 'Hon. Justice Vikram Desai',
+  courtNo: 'Court No. 7',
+  district: 'Pune, Maharashtra',
+  totalCases: 847,
+  disposed: 412,
+  pending: 435,
+  todayHearings: 14,
+  causeList: [
+    { srNo: 1, caseNo: 'Sessions Case 145/2025', title: 'State v. Ravi Patil (S.302 BNS)', type: 'Criminal', time: '10:00 AM', stage: 'Evidence', counsel: ['Adv. S. Mehta', 'APP S. Sharma'], status: 'Present' },
+    { srNo: 2, caseNo: 'RCC 78/2024', title: 'Rajesh Kumar v. State (S.354 IPC)', type: 'Criminal', time: '10:30 AM', stage: 'Arguments', counsel: ['Adv. P. Joshi', 'APP R. Kumar'], status: 'Present' },
+    { srNo: 3, caseNo: 'Bail App 234/2026', title: 'In Re: Suresh Yadav', type: 'Bail', time: '11:00 AM', stage: 'Bail', counsel: ['Adv. A. Singh', 'APP M. Patil'], status: 'Awaited' },
+    { srNo: 4, caseNo: 'Sessions Case 198/2024', title: 'State v. Pradeep Nair (Robbery)', type: 'Criminal', time: '11:30 AM', stage: 'Framing of Charges', counsel: ['Adv. R. Deshpande', 'APP N. More'], status: 'Present' },
+    { srNo: 5, caseNo: 'MC 456/2025', title: 'Sunita Patil v. Ramesh Patil (DV)', type: 'DV Act', time: '12:00 PM', stage: 'Evidence', counsel: ['Adv. M. Kumari', 'Adv. K. Jain'], status: 'Awaited' },
+    { srNo: 6, caseNo: 'Civil Suit 340/2023', title: 'Sharma v. Builders Ltd.', type: 'Civil', time: '02:00 PM', stage: 'Written Statement', counsel: ['Adv. S. Verma', 'Adv. K. Patil'], status: 'Present' },
+    { srNo: 7, caseNo: 'Sessions Case 267/2025', title: 'State v. Gang of 5 (Dacoity)', type: 'Criminal', time: '02:30 PM', stage: 'PE', counsel: ['Adv. N. Rao', 'APP B. Shinde'], status: 'Present' },
+    { srNo: 8, caseNo: 'Bail App 289/2026', title: 'In Re: Kavita Sharma', type: 'Bail', time: '03:00 PM', stage: 'Bail', counsel: ['Adv. P. Kadam', 'APP S. More'], status: 'Awaited' },
+  ],
+  pendingByType: [
+    { type: 'IPC/BNS — Murder (302)', count: 34, old: 8 },
+    { type: 'IPC/BNS — Robbery/Theft', count: 67, old: 15 },
+    { type: 'Sexual Offences (POCSO/BNS)', count: 28, old: 5 },
+    { type: 'Domestic Violence (DV Act)', count: 45, old: 12 },
+    { type: 'Cheating/Fraud', count: 89, old: 22 },
+    { type: 'Civil Disputes', count: 112, old: 40 },
+    { type: 'Other Criminal', count: 60, old: 9 },
+  ],
+  recentOrders: [
+    { id: 1, caseNo: 'Sessions Case 101/2025', order: 'Bail Granted — conditions: ₹50,000 surety + passport surrender', date: '2026-04-17', type: 'Bail Order' },
+    { id: 2, caseNo: 'RCC 55/2024', order: 'Accused convicted under BNS 303 — Sentenced to 3 years RI + ₹5,000 fine', date: '2026-04-16', type: 'Conviction Order' },
+    { id: 3, caseNo: 'Sessions Case 189/2025', order: 'Charges framed under BNS 101, 34 — Trial to commence on 15/05/2026', date: '2026-04-15', type: 'Charge Framing' },
+    { id: 4, caseNo: 'Civil Suit 210/2023', order: 'Decree passed in favour of plaintiff — Defendant to pay ₹12,50,000 + costs', date: '2026-04-15', type: 'Civil Decree' },
+    { id: 5, caseNo: 'Bail App 220/2026', order: 'Anticipatory bail rejected — prima facie serious offence under BNS 101', date: '2026-04-14', type: 'Bail Rejected' },
+  ],
+  caseRegistry: [
+    { caseNo: 'Sessions Case 145/2025', title: 'State v. Ravi Patil', filed: '2025-03-10', type: 'Criminal', stage: 'Evidence Recording', judge: 'Hon. Justice V. Desai', accused: 'Ravi Patil', sections: 'BNS 101, 34', lastDate: '2026-04-10', nextDate: '2026-04-22' },
+    { caseNo: 'Sessions Case 198/2024', title: 'State v. Pradeep Nair', filed: '2024-08-15', type: 'Criminal', stage: 'Charges Framing', judge: 'Hon. Justice V. Desai', accused: 'Pradeep Nair', sections: 'BNS 309, 391', lastDate: '2026-04-08', nextDate: '2026-04-22' },
+    { caseNo: 'Civil Suit 340/2023', title: 'Sharma v. Builders Ltd.', filed: '2023-11-20', type: 'Civil', stage: 'Written Statement', judge: 'Hon. Justice V. Desai', accused: 'Builders Ltd.', sections: 'Order VII CPC', lastDate: '2026-03-25', nextDate: '2026-04-22' },
+  ],
+  stats: { avgDisposalDays: 285, bailGrantRate: 62, convictionRate: 71, adjournmentRate: 34, pendingOver3Years: 89 },
+};

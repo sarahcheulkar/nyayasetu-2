@@ -1,0 +1,1001 @@
+case_id,case_type,evidence_strength,prior_record,representation,time_elapsed_months,court_level,ipc_section,judge_strictness,location,year_filed,outcome,incident_description,sections
+CASE-2021-0000,criminal_bailable,strong,major,experienced,96,high_court,378,64,Uttar Pradesh,2021,settlement,Legal case involving criminal_bailable matter under section 378,IPC-378
+CASE-2018-0001,serious_criminal,strong,minor,senior_advocate,62,sessions,307,45,Uttar Pradesh,2018,settlement,Legal case involving serious_criminal matter under section 307,IPC-307
+CASE-2015-0002,serious_criminal,weak,none,senior_advocate,84,sessions,354,31,Delhi,2015,acquittal,Legal case involving serious_criminal matter under section 354,IPC-354
+CASE-2019-0003,consumer,weak,none,senior_advocate,13,high_court,294,61,Tamil Nadu,2019,acquittal,Legal case involving consumer matter under section 294,IPC-294
+CASE-2020-0004,criminal_bailable,strong,major,junior,102,magistrate,498,66,Karnataka,2020,settlement,Legal case involving criminal_bailable matter under section 498,IPC-498
+CASE-2019-0005,consumer,strong,major,experienced,68,sessions,392,69,Delhi,2019,settlement,Legal case involving consumer matter under section 392,IPC-392
+CASE-2016-0006,family,weak,major,senior_advocate,93,high_court,378,52,Maharashtra,2016,acquittal,Legal case involving family matter under section 378,IPC-378
+CASE-2016-0007,criminal_bailable,strong,major,senior_advocate,43,sessions,323,37,Delhi,2016,settlement,Legal case involving criminal_bailable matter under section 323,IPC-323
+CASE-2024-0008,serious_criminal,weak,none,senior_advocate,119,magistrate,341,38,Delhi,2024,acquittal,Legal case involving serious_criminal matter under section 341,IPC-341
+CASE-2022-0009,criminal_non_bailable,weak,none,senior_advocate,106,sessions,304,54,Tamil Nadu,2022,acquittal,Legal case involving criminal_non_bailable matter under section 304,IPC-304
+CASE-2022-0010,civil,weak,none,none,108,high_court,363,54,Tamil Nadu,2022,acquittal,Legal case involving civil matter under section 363,IPC-363
+CASE-2018-0011,criminal_bailable,weak,major,none,119,magistrate,186,35,Maharashtra,2018,acquittal,Legal case involving criminal_bailable matter under section 186,IPC-186
+CASE-2016-0012,civil,weak,minor,experienced,87,high_court,186,54,Uttar Pradesh,2016,acquittal,Legal case involving civil matter under section 186,IPC-186
+CASE-2022-0013,criminal_non_bailable,moderate,none,experienced,82,high_court,120,83,Delhi,2022,acquittal,Legal case involving criminal_non_bailable matter under section 120,IPC-120
+CASE-2017-0014,consumer,moderate,none,junior,61,magistrate,378,50,Uttar Pradesh,2017,acquittal,Legal case involving consumer matter under section 378,IPC-378
+CASE-2016-0015,labor,weak,minor,senior_advocate,24,sessions,304,51,Delhi,2016,acquittal,Legal case involving labor matter under section 304,IPC-304
+CASE-2018-0016,property,strong,major,senior_advocate,51,sessions,153,74,Maharashtra,2018,settlement,Legal case involving property matter under section 153,IPC-153
+CASE-2023-0017,property,moderate,major,experienced,87,high_court,120,83,Maharashtra,2023,acquittal,Legal case involving property matter under section 120,IPC-120
+CASE-2019-0018,serious_criminal,strong,major,junior,77,high_court,186,34,Tamil Nadu,2019,settlement,Legal case involving serious_criminal matter under section 186,IPC-186
+CASE-2022-0019,criminal_non_bailable,moderate,major,experienced,46,magistrate,186,39,Maharashtra,2022,acquittal,Legal case involving criminal_non_bailable matter under section 186,IPC-186
+CASE-2021-0020,family,weak,none,junior,61,sessions,294,47,Delhi,2021,acquittal,Legal case involving family matter under section 294,IPC-294
+CASE-2021-0021,consumer,strong,none,junior,44,sessions,363,55,Uttar Pradesh,2021,settlement,Legal case involving consumer matter under section 363,IPC-363
+CASE-2017-0022,property,weak,none,junior,81,sessions,186,66,Tamil Nadu,2017,acquittal,Legal case involving property matter under section 186,IPC-186
+CASE-2021-0023,family,moderate,minor,experienced,42,sessions,392,37,Maharashtra,2021,acquittal,Legal case involving family matter under section 392,IPC-392
+CASE-2015-0024,labor,moderate,minor,experienced,74,high_court,406,31,Karnataka,2015,acquittal,Legal case involving labor matter under section 406,IPC-406
+CASE-2016-0025,criminal_non_bailable,strong,none,none,4,high_court,376,84,Uttar Pradesh,2016,settlement,Legal case involving criminal_non_bailable matter under section 376,IPC-376
+CASE-2015-0026,consumer,strong,minor,junior,9,high_court,153,38,Uttar Pradesh,2015,conviction,Legal case involving consumer matter under section 153,IPC-153
+CASE-2022-0027,civil,weak,minor,senior_advocate,94,magistrate,279,56,Uttar Pradesh,2022,acquittal,Legal case involving civil matter under section 279,IPC-279
+CASE-2016-0028,criminal_bailable,weak,minor,senior_advocate,12,magistrate,354,78,Uttar Pradesh,2016,acquittal,Legal case involving criminal_bailable matter under section 354,IPC-354
+CASE-2021-0029,family,moderate,major,senior_advocate,41,magistrate,406,54,Uttar Pradesh,2021,acquittal,Legal case involving family matter under section 406,IPC-406
+CASE-2018-0030,family,moderate,minor,none,65,high_court,323,60,Delhi,2018,acquittal,Legal case involving family matter under section 323,IPC-323
+CASE-2016-0031,criminal_non_bailable,moderate,minor,none,96,sessions,304,53,Maharashtra,2016,acquittal,Legal case involving criminal_non_bailable matter under section 304,IPC-304
+CASE-2017-0032,serious_criminal,weak,minor,none,20,sessions,323,79,Delhi,2017,settlement,Legal case involving serious_criminal matter under section 323,IPC-323
+CASE-2017-0033,consumer,moderate,minor,none,52,magistrate,363,57,Uttar Pradesh,2017,acquittal,Legal case involving consumer matter under section 363,IPC-363
+CASE-2021-0034,criminal_non_bailable,weak,none,experienced,115,sessions,304,31,Delhi,2021,acquittal,Legal case involving criminal_non_bailable matter under section 304,IPC-304
+CASE-2017-0035,criminal_bailable,strong,major,junior,51,magistrate,406,54,Maharashtra,2017,settlement,Legal case involving criminal_bailable matter under section 406,IPC-406
+CASE-2020-0036,serious_criminal,weak,none,junior,2,high_court,420,62,Maharashtra,2020,acquittal,Legal case involving serious_criminal matter under section 420,IPC-420
+CASE-2019-0037,civil,strong,major,senior_advocate,88,magistrate,307,75,Maharashtra,2019,settlement,Legal case involving civil matter under section 307,IPC-307
+CASE-2022-0038,labor,strong,none,senior_advocate,80,sessions,302,70,Delhi,2022,acquittal,Legal case involving labor matter under section 302,IPC-302
+CASE-2020-0039,serious_criminal,strong,major,junior,67,sessions,378,58,Karnataka,2020,settlement,Legal case involving serious_criminal matter under section 378,IPC-378
+CASE-2016-0040,property,strong,major,junior,42,high_court,376,81,Delhi,2016,settlement,Legal case involving property matter under section 376,IPC-376
+CASE-2016-0041,civil,weak,minor,senior_advocate,39,sessions,307,84,Uttar Pradesh,2016,acquittal,Legal case involving civil matter under section 307,IPC-307
+CASE-2020-0042,civil,moderate,major,junior,110,high_court,186,67,Delhi,2020,acquittal,Legal case involving civil matter under section 186,IPC-186
+CASE-2020-0043,criminal_bailable,weak,none,experienced,4,high_court,153,36,Tamil Nadu,2020,acquittal,Legal case involving criminal_bailable matter under section 153,IPC-153
+CASE-2020-0044,serious_criminal,strong,minor,senior_advocate,116,high_court,376,51,Uttar Pradesh,2020,settlement,Legal case involving serious_criminal matter under section 376,IPC-376
+CASE-2022-0045,criminal_bailable,strong,none,experienced,118,magistrate,378,44,Tamil Nadu,2022,settlement,Legal case involving criminal_bailable matter under section 378,IPC-378
+CASE-2019-0046,serious_criminal,weak,major,junior,61,high_court,498,62,Uttar Pradesh,2019,acquittal,Legal case involving serious_criminal matter under section 498,IPC-498
+CASE-2021-0047,consumer,strong,major,experienced,70,high_court,120,58,Karnataka,2021,settlement,Legal case involving consumer matter under section 120,IPC-120
+CASE-2017-0048,family,weak,major,none,17,magistrate,420,33,Uttar Pradesh,2017,settlement,Legal case involving family matter under section 420,IPC-420
+CASE-2024-0049,property,strong,major,junior,71,sessions,392,59,Uttar Pradesh,2024,settlement,Legal case involving property matter under section 392,IPC-392
+CASE-2020-0050,criminal_bailable,weak,none,none,40,magistrate,363,31,Uttar Pradesh,2020,acquittal,Legal case involving criminal_bailable matter under section 363,IPC-363
+CASE-2023-0051,consumer,moderate,minor,junior,77,sessions,420,35,Maharashtra,2023,acquittal,Legal case involving consumer matter under section 420,IPC-420
+CASE-2022-0052,consumer,strong,none,junior,84,sessions,294,74,Maharashtra,2022,settlement,Legal case involving consumer matter under section 294,IPC-294
+CASE-2016-0053,serious_criminal,strong,major,none,3,high_court,363,69,Delhi,2016,conviction,Legal case involving serious_criminal matter under section 363,IPC-363
+CASE-2019-0054,criminal_bailable,weak,none,senior_advocate,109,sessions,304,53,Delhi,2019,acquittal,Legal case involving criminal_bailable matter under section 304,IPC-304
+CASE-2017-0055,consumer,weak,major,experienced,38,sessions,406,34,Maharashtra,2017,acquittal,Legal case involving consumer matter under section 406,IPC-406
+CASE-2024-0056,family,weak,minor,experienced,76,high_court,406,48,Delhi,2024,acquittal,Legal case involving family matter under section 406,IPC-406
+CASE-2020-0057,family,strong,major,none,45,magistrate,354,80,Tamil Nadu,2020,settlement,Legal case involving family matter under section 354,IPC-354
+CASE-2016-0058,serious_criminal,moderate,minor,senior_advocate,66,magistrate,378,31,Karnataka,2016,acquittal,Legal case involving serious_criminal matter under section 378,IPC-378
+CASE-2018-0059,property,strong,major,junior,43,magistrate,363,65,Uttar Pradesh,2018,settlement,Legal case involving property matter under section 363,IPC-363
+CASE-2018-0060,civil,strong,none,experienced,119,high_court,153,50,Tamil Nadu,2018,settlement,Legal case involving civil matter under section 153,IPC-153
+CASE-2019-0061,family,strong,major,senior_advocate,16,magistrate,420,82,Maharashtra,2019,settlement,Legal case involving family matter under section 420,IPC-420
+CASE-2017-0062,criminal_non_bailable,weak,major,none,50,high_court,120,39,Tamil Nadu,2017,acquittal,Legal case involving criminal_non_bailable matter under section 120,IPC-120
+CASE-2018-0063,property,moderate,minor,junior,39,high_court,500,41,Tamil Nadu,2018,acquittal,Legal case involving property matter under section 500,IPC-500
+CASE-2023-0064,civil,moderate,none,experienced,73,magistrate,323,77,Maharashtra,2023,acquittal,Legal case involving civil matter under section 323,IPC-323
+CASE-2022-0065,labor,strong,none,experienced,71,magistrate,363,56,Maharashtra,2022,settlement,Legal case involving labor matter under section 363,IPC-363
+CASE-2019-0066,criminal_non_bailable,strong,major,none,31,high_court,153,50,Maharashtra,2019,settlement,Legal case involving criminal_non_bailable matter under section 153,IPC-153
+CASE-2017-0067,consumer,weak,minor,junior,90,high_court,341,51,Maharashtra,2017,acquittal,Legal case involving consumer matter under section 341,IPC-341
+CASE-2024-0068,labor,strong,none,none,110,magistrate,378,63,Delhi,2024,settlement,Legal case involving labor matter under section 378,IPC-378
+CASE-2022-0069,consumer,moderate,major,experienced,7,sessions,323,31,Delhi,2022,settlement,Legal case involving consumer matter under section 323,IPC-323
+CASE-2020-0070,consumer,moderate,minor,none,90,high_court,302,30,Tamil Nadu,2020,acquittal,Legal case involving consumer matter under section 302,IPC-302
+CASE-2023-0071,criminal_bailable,strong,none,experienced,102,high_court,406,68,Uttar Pradesh,2023,settlement,Legal case involving criminal_bailable matter under section 406,IPC-406
+CASE-2021-0072,civil,weak,none,none,49,high_court,378,63,Uttar Pradesh,2021,acquittal,Legal case involving civil matter under section 378,IPC-378
+CASE-2024-0073,criminal_non_bailable,strong,major,none,90,high_court,323,47,Karnataka,2024,settlement,Legal case involving criminal_non_bailable matter under section 323,IPC-323
+CASE-2018-0074,family,strong,major,none,90,high_court,420,70,Tamil Nadu,2018,settlement,Legal case involving family matter under section 420,IPC-420
+CASE-2021-0075,labor,strong,minor,none,93,sessions,341,74,Karnataka,2021,settlement,Legal case involving labor matter under section 341,IPC-341
+CASE-2020-0076,property,moderate,none,none,56,magistrate,392,51,Uttar Pradesh,2020,acquittal,Legal case involving property matter under section 392,IPC-392
+CASE-2015-0077,labor,moderate,none,none,47,high_court,307,31,Uttar Pradesh,2015,acquittal,Legal case involving labor matter under section 307,IPC-307
+CASE-2015-0078,criminal_bailable,weak,major,senior_advocate,32,high_court,279,40,Karnataka,2015,acquittal,Legal case involving criminal_bailable matter under section 279,IPC-279
+CASE-2024-0079,property,strong,major,none,2,high_court,304,70,Maharashtra,2024,conviction,Legal case involving property matter under section 304,IPC-304
+CASE-2019-0080,serious_criminal,strong,none,senior_advocate,67,high_court,420,64,Karnataka,2019,acquittal,Legal case involving serious_criminal matter under section 420,IPC-420
+CASE-2015-0081,civil,strong,minor,senior_advocate,101,sessions,420,44,Maharashtra,2015,settlement,Legal case involving civil matter under section 420,IPC-420
+CASE-2021-0082,labor,weak,major,experienced,8,magistrate,363,34,Uttar Pradesh,2021,settlement,Legal case involving labor matter under section 363,IPC-363
+CASE-2022-0083,civil,moderate,minor,junior,107,magistrate,354,40,Maharashtra,2022,acquittal,Legal case involving civil matter under section 354,IPC-354
+CASE-2020-0084,serious_criminal,weak,minor,senior_advocate,43,high_court,392,71,Tamil Nadu,2020,acquittal,Legal case involving serious_criminal matter under section 392,IPC-392
+CASE-2023-0085,consumer,strong,minor,none,7,magistrate,186,31,Tamil Nadu,2023,conviction,Legal case involving consumer matter under section 186,IPC-186
+CASE-2017-0086,criminal_non_bailable,strong,none,senior_advocate,34,high_court,34,72,Uttar Pradesh,2017,acquittal,Legal case involving criminal_non_bailable matter under section 34,IPC-34
+CASE-2015-0087,criminal_bailable,strong,minor,none,43,magistrate,498,67,Delhi,2015,settlement,Legal case involving criminal_bailable matter under section 498,IPC-498
+CASE-2018-0088,labor,strong,none,junior,90,magistrate,498,78,Maharashtra,2018,settlement,Legal case involving labor matter under section 498,IPC-498
+CASE-2016-0089,consumer,strong,none,junior,71,sessions,392,47,Karnataka,2016,settlement,Legal case involving consumer matter under section 392,IPC-392
+CASE-2016-0090,property,strong,none,senior_advocate,64,high_court,341,49,Uttar Pradesh,2016,acquittal,Legal case involving property matter under section 341,IPC-341
+CASE-2024-0091,labor,strong,major,senior_advocate,44,magistrate,354,48,Tamil Nadu,2024,settlement,Legal case involving labor matter under section 354,IPC-354
+CASE-2021-0092,criminal_bailable,weak,major,junior,52,high_court,498,34,Delhi,2021,acquittal,Legal case involving criminal_bailable matter under section 498,IPC-498
+CASE-2015-0093,criminal_bailable,weak,major,experienced,24,magistrate,323,38,Delhi,2015,settlement,Legal case involving criminal_bailable matter under section 323,IPC-323
+CASE-2016-0094,family,moderate,none,experienced,57,magistrate,304,70,Maharashtra,2016,acquittal,Legal case involving family matter under section 304,IPC-304
+CASE-2023-0095,family,strong,none,junior,7,magistrate,498,44,Karnataka,2023,settlement,Legal case involving family matter under section 498,IPC-498
+CASE-2016-0096,family,strong,none,senior_advocate,90,high_court,363,49,Tamil Nadu,2016,acquittal,Legal case involving family matter under section 363,IPC-363
+CASE-2019-0097,property,weak,none,experienced,48,magistrate,406,79,Maharashtra,2019,acquittal,Legal case involving property matter under section 406,IPC-406
+CASE-2024-0098,family,strong,minor,experienced,107,magistrate,186,80,Delhi,2024,settlement,Legal case involving family matter under section 186,IPC-186
+CASE-2016-0099,labor,weak,minor,none,81,sessions,363,38,Tamil Nadu,2016,acquittal,Legal case involving labor matter under section 363,IPC-363
+CASE-2023-0100,criminal_non_bailable,weak,major,experienced,33,high_court,120,81,Maharashtra,2023,acquittal,Legal case involving criminal_non_bailable matter under section 120,IPC-120
+CASE-2020-0101,civil,weak,minor,experienced,60,sessions,498,32,Uttar Pradesh,2020,acquittal,Legal case involving civil matter under section 498,IPC-498
+CASE-2022-0102,consumer,weak,major,senior_advocate,7,sessions,323,60,Uttar Pradesh,2022,acquittal,Legal case involving consumer matter under section 323,IPC-323
+CASE-2019-0103,criminal_bailable,strong,major,experienced,89,magistrate,498,74,Delhi,2019,settlement,Legal case involving criminal_bailable matter under section 498,IPC-498
+CASE-2016-0104,family,weak,minor,experienced,31,sessions,153,72,Uttar Pradesh,2016,acquittal,Legal case involving family matter under section 153,IPC-153
+CASE-2020-0105,civil,weak,minor,junior,7,magistrate,304,54,Maharashtra,2020,settlement,Legal case involving civil matter under section 304,IPC-304
+CASE-2019-0106,family,moderate,none,senior_advocate,58,sessions,363,55,Delhi,2019,acquittal,Legal case involving family matter under section 363,IPC-363
+CASE-2021-0107,labor,moderate,none,senior_advocate,29,sessions,153,60,Delhi,2021,acquittal,Legal case involving labor matter under section 153,IPC-153
+CASE-2019-0108,civil,moderate,major,senior_advocate,104,high_court,363,71,Karnataka,2019,acquittal,Legal case involving civil matter under section 363,IPC-363
+CASE-2023-0109,labor,moderate,major,junior,36,sessions,376,83,Tamil Nadu,2023,acquittal,Legal case involving labor matter under section 376,IPC-376
+CASE-2024-0110,criminal_non_bailable,strong,minor,senior_advocate,75,magistrate,304,36,Karnataka,2024,settlement,Legal case involving criminal_non_bailable matter under section 304,IPC-304
+CASE-2021-0111,criminal_bailable,moderate,major,experienced,9,magistrate,420,45,Uttar Pradesh,2021,settlement,Legal case involving criminal_bailable matter under section 420,IPC-420
+CASE-2017-0112,property,weak,major,none,24,magistrate,302,78,Delhi,2017,settlement,Legal case involving property matter under section 302,IPC-302
+CASE-2019-0113,property,strong,major,experienced,70,magistrate,323,51,Maharashtra,2019,settlement,Legal case involving property matter under section 323,IPC-323
+CASE-2016-0114,family,weak,major,junior,66,magistrate,302,62,Tamil Nadu,2016,acquittal,Legal case involving family matter under section 302,IPC-302
+CASE-2017-0115,consumer,weak,none,senior_advocate,102,magistrate,363,74,Karnataka,2017,acquittal,Legal case involving consumer matter under section 363,IPC-363
+CASE-2017-0116,property,moderate,minor,junior,47,magistrate,392,80,Maharashtra,2017,acquittal,Legal case involving property matter under section 392,IPC-392
+CASE-2016-0117,civil,strong,none,none,5,magistrate,307,45,Delhi,2016,settlement,Legal case involving civil matter under section 307,IPC-307
+CASE-2021-0118,civil,moderate,none,experienced,69,magistrate,186,55,Maharashtra,2021,acquittal,Legal case involving civil matter under section 186,IPC-186
+CASE-2016-0119,serious_criminal,strong,none,junior,82,sessions,392,56,Delhi,2016,settlement,Legal case involving serious_criminal matter under section 392,IPC-392
+CASE-2020-0120,family,weak,major,experienced,25,magistrate,323,80,Uttar Pradesh,2020,acquittal,Legal case involving family matter under section 323,IPC-323
+CASE-2018-0121,criminal_bailable,weak,major,none,2,high_court,120,67,Delhi,2018,settlement,Legal case involving criminal_bailable matter under section 120,IPC-120
+CASE-2016-0122,criminal_bailable,weak,minor,senior_advocate,67,high_court,120,68,Maharashtra,2016,acquittal,Legal case involving criminal_bailable matter under section 120,IPC-120
+CASE-2020-0123,consumer,strong,none,junior,46,magistrate,186,66,Delhi,2020,settlement,Legal case involving consumer matter under section 186,IPC-186
+CASE-2018-0124,criminal_bailable,moderate,major,experienced,107,magistrate,323,72,Maharashtra,2018,acquittal,Legal case involving criminal_bailable matter under section 323,IPC-323
+CASE-2023-0125,family,moderate,minor,none,98,high_court,307,32,Maharashtra,2023,acquittal,Legal case involving family matter under section 307,IPC-307
+CASE-2018-0126,criminal_bailable,strong,minor,senior_advocate,98,sessions,354,33,Delhi,2018,settlement,Legal case involving criminal_bailable matter under section 354,IPC-354
+CASE-2023-0127,property,weak,minor,senior_advocate,4,magistrate,186,45,Maharashtra,2023,acquittal,Legal case involving property matter under section 186,IPC-186
+CASE-2018-0128,criminal_bailable,weak,major,senior_advocate,83,magistrate,302,60,Delhi,2018,acquittal,Legal case involving criminal_bailable matter under section 302,IPC-302
+CASE-2016-0129,serious_criminal,strong,minor,senior_advocate,79,sessions,294,47,Maharashtra,2016,settlement,Legal case involving serious_criminal matter under section 294,IPC-294
+CASE-2021-0130,consumer,moderate,none,none,108,sessions,304,74,Karnataka,2021,acquittal,Legal case involving consumer matter under section 304,IPC-304
+CASE-2015-0131,criminal_bailable,weak,none,junior,79,magistrate,392,62,Uttar Pradesh,2015,acquittal,Legal case involving criminal_bailable matter under section 392,IPC-392
+CASE-2022-0132,criminal_bailable,weak,minor,senior_advocate,1,high_court,120,38,Karnataka,2022,acquittal,Legal case involving criminal_bailable matter under section 120,IPC-120
+CASE-2017-0133,criminal_non_bailable,moderate,minor,none,117,high_court,153,65,Uttar Pradesh,2017,acquittal,Legal case involving criminal_non_bailable matter under section 153,IPC-153
+CASE-2016-0134,labor,strong,none,none,78,sessions,34,84,Maharashtra,2016,settlement,Legal case involving labor matter under section 34,IPC-34
+CASE-2015-0135,consumer,moderate,none,senior_advocate,50,magistrate,304,51,Tamil Nadu,2015,acquittal,Legal case involving consumer matter under section 304,IPC-304
+CASE-2020-0136,civil,weak,major,none,117,high_court,153,65,Delhi,2020,acquittal,Legal case involving civil matter under section 153,IPC-153
+CASE-2016-0137,labor,moderate,none,junior,21,sessions,420,47,Uttar Pradesh,2016,acquittal,Legal case involving labor matter under section 420,IPC-420
+CASE-2021-0138,family,strong,none,senior_advocate,62,magistrate,498,58,Tamil Nadu,2021,acquittal,Legal case involving family matter under section 498,IPC-498
+CASE-2016-0139,family,strong,minor,senior_advocate,11,sessions,302,64,Delhi,2016,settlement,Legal case involving family matter under section 302,IPC-302
+CASE-2024-0140,family,strong,minor,experienced,97,magistrate,153,40,Maharashtra,2024,settlement,Legal case involving family matter under section 153,IPC-153
+CASE-2021-0141,property,weak,none,none,29,magistrate,294,41,Delhi,2021,acquittal,Legal case involving property matter under section 294,IPC-294
+CASE-2021-0142,criminal_non_bailable,moderate,minor,experienced,116,high_court,279,83,Maharashtra,2021,acquittal,Legal case involving criminal_non_bailable matter under section 279,IPC-279
+CASE-2018-0143,civil,strong,minor,junior,92,sessions,354,66,Delhi,2018,settlement,Legal case involving civil matter under section 354,IPC-354
+CASE-2017-0144,family,weak,minor,none,53,magistrate,186,54,Tamil Nadu,2017,acquittal,Legal case involving family matter under section 186,IPC-186
+CASE-2015-0145,family,weak,minor,none,89,magistrate,279,30,Tamil Nadu,2015,acquittal,Legal case involving family matter under section 279,IPC-279
+CASE-2015-0146,civil,weak,minor,junior,97,high_court,500,38,Maharashtra,2015,acquittal,Legal case involving civil matter under section 500,IPC-500
+CASE-2024-0147,criminal_non_bailable,strong,none,senior_advocate,62,high_court,406,54,Delhi,2024,acquittal,Legal case involving criminal_non_bailable matter under section 406,IPC-406
+CASE-2020-0148,civil,weak,none,experienced,13,magistrate,120,76,Karnataka,2020,acquittal,Legal case involving civil matter under section 120,IPC-120
+CASE-2019-0149,consumer,strong,none,senior_advocate,40,high_court,34,35,Delhi,2019,acquittal,Legal case involving consumer matter under section 34,IPC-34
+CASE-2021-0150,serious_criminal,strong,none,junior,27,high_court,354,63,Maharashtra,2021,settlement,Legal case involving serious_criminal matter under section 354,IPC-354
+CASE-2020-0151,labor,strong,minor,none,53,high_court,392,36,Tamil Nadu,2020,settlement,Legal case involving labor matter under section 392,IPC-392
+CASE-2021-0152,property,strong,none,senior_advocate,103,sessions,302,38,Maharashtra,2021,acquittal,Legal case involving property matter under section 302,IPC-302
+CASE-2021-0153,labor,moderate,major,junior,38,magistrate,498,35,Maharashtra,2021,acquittal,Legal case involving labor matter under section 498,IPC-498
+CASE-2017-0154,labor,moderate,minor,none,118,magistrate,500,51,Maharashtra,2017,acquittal,Legal case involving labor matter under section 500,IPC-500
+CASE-2018-0155,criminal_non_bailable,strong,minor,experienced,39,high_court,363,44,Maharashtra,2018,settlement,Legal case involving criminal_non_bailable matter under section 363,IPC-363
+CASE-2018-0156,criminal_non_bailable,moderate,none,experienced,57,magistrate,294,43,Tamil Nadu,2018,acquittal,Legal case involving criminal_non_bailable matter under section 294,IPC-294
+CASE-2023-0157,criminal_bailable,strong,major,experienced,87,magistrate,302,38,Uttar Pradesh,2023,settlement,Legal case involving criminal_bailable matter under section 302,IPC-302
+CASE-2023-0158,criminal_bailable,moderate,none,none,49,sessions,304,51,Maharashtra,2023,acquittal,Legal case involving criminal_bailable matter under section 304,IPC-304
+CASE-2016-0159,serious_criminal,strong,none,senior_advocate,78,high_court,378,84,Karnataka,2016,acquittal,Legal case involving serious_criminal matter under section 378,IPC-378
+CASE-2018-0160,consumer,weak,minor,none,60,magistrate,120,32,Uttar Pradesh,2018,acquittal,Legal case involving consumer matter under section 120,IPC-120
+CASE-2024-0161,criminal_non_bailable,moderate,none,senior_advocate,60,sessions,302,73,Karnataka,2024,acquittal,Legal case involving criminal_non_bailable matter under section 302,IPC-302
+CASE-2018-0162,family,moderate,none,experienced,45,magistrate,498,59,Maharashtra,2018,acquittal,Legal case involving family matter under section 498,IPC-498
+CASE-2017-0163,criminal_bailable,weak,minor,none,68,magistrate,500,55,Maharashtra,2017,acquittal,Legal case involving criminal_bailable matter under section 500,IPC-500
+CASE-2020-0164,criminal_non_bailable,strong,none,experienced,59,sessions,294,53,Maharashtra,2020,settlement,Legal case involving criminal_non_bailable matter under section 294,IPC-294
+CASE-2017-0165,consumer,strong,none,senior_advocate,67,high_court,363,55,Delhi,2017,acquittal,Legal case involving consumer matter under section 363,IPC-363
+CASE-2018-0166,serious_criminal,weak,none,junior,40,sessions,294,71,Karnataka,2018,acquittal,Legal case involving serious_criminal matter under section 294,IPC-294
+CASE-2019-0167,family,weak,major,junior,118,magistrate,302,50,Maharashtra,2019,acquittal,Legal case involving family matter under section 302,IPC-302
+CASE-2021-0168,civil,strong,none,senior_advocate,58,high_court,500,48,Delhi,2021,acquittal,Legal case involving civil matter under section 500,IPC-500
+CASE-2022-0169,labor,weak,none,junior,114,sessions,34,42,Karnataka,2022,acquittal,Legal case involving labor matter under section 34,IPC-34
+CASE-2024-0170,family,weak,major,junior,23,magistrate,153,34,Tamil Nadu,2024,settlement,Legal case involving family matter under section 153,IPC-153
+CASE-2023-0171,criminal_non_bailable,weak,none,none,105,high_court,34,84,Karnataka,2023,acquittal,Legal case involving criminal_non_bailable matter under section 34,IPC-34
+CASE-2020-0172,serious_criminal,moderate,minor,junior,1,sessions,420,67,Delhi,2020,settlement,Legal case involving serious_criminal matter under section 420,IPC-420
+CASE-2024-0173,family,weak,major,none,75,magistrate,186,70,Karnataka,2024,acquittal,Legal case involving family matter under section 186,IPC-186
+CASE-2017-0174,criminal_bailable,strong,minor,senior_advocate,118,magistrate,323,46,Karnataka,2017,settlement,Legal case involving criminal_bailable matter under section 323,IPC-323
+CASE-2018-0175,criminal_non_bailable,strong,none,none,105,sessions,354,41,Uttar Pradesh,2018,settlement,Legal case involving criminal_non_bailable matter under section 354,IPC-354
+CASE-2023-0176,serious_criminal,strong,none,experienced,42,high_court,376,62,Karnataka,2023,settlement,Legal case involving serious_criminal matter under section 376,IPC-376
+CASE-2023-0177,consumer,weak,minor,experienced,78,sessions,363,62,Maharashtra,2023,acquittal,Legal case involving consumer matter under section 363,IPC-363
+CASE-2023-0178,criminal_non_bailable,weak,major,senior_advocate,20,sessions,186,33,Maharashtra,2023,acquittal,Legal case involving criminal_non_bailable matter under section 186,IPC-186
+CASE-2023-0179,labor,weak,none,experienced,51,high_court,120,51,Uttar Pradesh,2023,acquittal,Legal case involving labor matter under section 120,IPC-120
+CASE-2019-0180,consumer,strong,minor,experienced,23,magistrate,354,68,Maharashtra,2019,conviction,Legal case involving consumer matter under section 354,IPC-354
+CASE-2015-0181,family,moderate,minor,junior,24,high_court,392,68,Delhi,2015,settlement,Legal case involving family matter under section 392,IPC-392
+CASE-2022-0182,criminal_bailable,moderate,none,experienced,76,sessions,307,51,Tamil Nadu,2022,acquittal,Legal case involving criminal_bailable matter under section 307,IPC-307
+CASE-2023-0183,serious_criminal,moderate,none,none,22,high_court,500,56,Tamil Nadu,2023,acquittal,Legal case involving serious_criminal matter under section 500,IPC-500
+CASE-2018-0184,civil,weak,major,experienced,56,high_court,34,37,Tamil Nadu,2018,acquittal,Legal case involving civil matter under section 34,IPC-34
+CASE-2024-0185,consumer,moderate,major,none,38,high_court,153,30,Tamil Nadu,2024,acquittal,Legal case involving consumer matter under section 153,IPC-153
+CASE-2016-0186,civil,weak,major,none,82,high_court,294,61,Karnataka,2016,acquittal,Legal case involving civil matter under section 294,IPC-294
+CASE-2023-0187,criminal_non_bailable,weak,none,junior,32,magistrate,341,40,Maharashtra,2023,acquittal,Legal case involving criminal_non_bailable matter under section 341,IPC-341
+CASE-2022-0188,criminal_non_bailable,strong,none,none,58,magistrate,376,54,Uttar Pradesh,2022,settlement,Legal case involving criminal_non_bailable matter under section 376,IPC-376
+CASE-2017-0189,criminal_bailable,moderate,minor,experienced,65,sessions,294,70,Tamil Nadu,2017,acquittal,Legal case involving criminal_bailable matter under section 294,IPC-294
+CASE-2018-0190,criminal_bailable,strong,major,junior,108,magistrate,341,75,Uttar Pradesh,2018,settlement,Legal case involving criminal_bailable matter under section 341,IPC-341
+CASE-2021-0191,family,weak,minor,experienced,115,sessions,378,49,Maharashtra,2021,acquittal,Legal case involving family matter under section 378,IPC-378
+CASE-2021-0192,criminal_bailable,strong,major,junior,78,magistrate,406,55,Uttar Pradesh,2021,settlement,Legal case involving criminal_bailable matter under section 406,IPC-406
+CASE-2016-0193,consumer,weak,none,senior_advocate,80,high_court,304,80,Maharashtra,2016,acquittal,Legal case involving consumer matter under section 304,IPC-304
+CASE-2015-0194,labor,weak,none,senior_advocate,80,sessions,406,51,Tamil Nadu,2015,acquittal,Legal case involving labor matter under section 406,IPC-406
+CASE-2021-0195,criminal_non_bailable,strong,minor,junior,2,magistrate,354,68,Uttar Pradesh,2021,conviction,Legal case involving criminal_non_bailable matter under section 354,IPC-354
+CASE-2022-0196,criminal_bailable,weak,minor,senior_advocate,45,magistrate,500,32,Maharashtra,2022,acquittal,Legal case involving criminal_bailable matter under section 500,IPC-500
+CASE-2017-0197,criminal_bailable,weak,major,senior_advocate,65,high_court,302,60,Karnataka,2017,acquittal,Legal case involving criminal_bailable matter under section 302,IPC-302
+CASE-2022-0198,civil,weak,minor,junior,3,magistrate,341,51,Karnataka,2022,settlement,Legal case involving civil matter under section 341,IPC-341
+CASE-2017-0199,serious_criminal,strong,major,senior_advocate,87,sessions,186,39,Maharashtra,2017,settlement,Legal case involving serious_criminal matter under section 186,IPC-186
+CASE-2024-0200,property,moderate,none,senior_advocate,14,high_court,420,66,Uttar Pradesh,2024,acquittal,Legal case involving property matter under section 420,IPC-420
+CASE-2015-0201,property,strong,major,none,18,high_court,304,63,Delhi,2015,conviction,Legal case involving property matter under section 304,IPC-304
+CASE-2015-0202,criminal_non_bailable,moderate,major,experienced,20,sessions,302,40,Delhi,2015,settlement,Legal case involving criminal_non_bailable matter under section 302,IPC-302
+CASE-2021-0203,criminal_non_bailable,moderate,none,junior,38,magistrate,354,69,Tamil Nadu,2021,acquittal,Legal case involving criminal_non_bailable matter under section 354,IPC-354
+CASE-2023-0204,criminal_non_bailable,weak,major,experienced,53,magistrate,363,58,Maharashtra,2023,acquittal,Legal case involving criminal_non_bailable matter under section 363,IPC-363
+CASE-2023-0205,consumer,strong,none,senior_advocate,13,sessions,378,65,Karnataka,2023,settlement,Legal case involving consumer matter under section 378,IPC-378
+CASE-2020-0206,property,weak,major,experienced,107,sessions,376,50,Delhi,2020,acquittal,Legal case involving property matter under section 376,IPC-376
+CASE-2023-0207,property,moderate,none,experienced,112,high_court,363,72,Karnataka,2023,acquittal,Legal case involving property matter under section 363,IPC-363
+CASE-2015-0208,criminal_non_bailable,moderate,minor,junior,99,sessions,323,42,Tamil Nadu,2015,acquittal,Legal case involving criminal_non_bailable matter under section 323,IPC-323
+CASE-2023-0209,property,moderate,major,junior,88,sessions,406,41,Karnataka,2023,acquittal,Legal case involving property matter under section 406,IPC-406
+CASE-2023-0210,family,moderate,none,senior_advocate,76,high_court,153,75,Tamil Nadu,2023,acquittal,Legal case involving family matter under section 153,IPC-153
+CASE-2021-0211,criminal_bailable,moderate,none,experienced,4,high_court,294,36,Uttar Pradesh,2021,acquittal,Legal case involving criminal_bailable matter under section 294,IPC-294
+CASE-2015-0212,serious_criminal,strong,major,none,71,sessions,279,51,Karnataka,2015,settlement,Legal case involving serious_criminal matter under section 279,IPC-279
+CASE-2018-0213,consumer,moderate,none,none,87,high_court,500,51,Karnataka,2018,acquittal,Legal case involving consumer matter under section 500,IPC-500
+CASE-2017-0214,family,strong,none,experienced,64,high_court,279,51,Uttar Pradesh,2017,settlement,Legal case involving family matter under section 279,IPC-279
+CASE-2021-0215,property,weak,none,none,56,magistrate,302,63,Tamil Nadu,2021,acquittal,Legal case involving property matter under section 302,IPC-302
+CASE-2021-0216,civil,strong,none,none,3,high_court,120,71,Uttar Pradesh,2021,settlement,Legal case involving civil matter under section 120,IPC-120
+CASE-2023-0217,serious_criminal,moderate,minor,senior_advocate,107,sessions,323,56,Karnataka,2023,acquittal,Legal case involving serious_criminal matter under section 323,IPC-323
+CASE-2016-0218,criminal_non_bailable,weak,minor,experienced,48,sessions,406,70,Karnataka,2016,acquittal,Legal case involving criminal_non_bailable matter under section 406,IPC-406
+CASE-2023-0219,family,strong,none,senior_advocate,15,sessions,354,84,Delhi,2023,settlement,Legal case involving family matter under section 354,IPC-354
+CASE-2024-0220,property,weak,major,senior_advocate,6,sessions,120,62,Maharashtra,2024,acquittal,Legal case involving property matter under section 120,IPC-120
+CASE-2016-0221,family,weak,major,none,91,high_court,304,34,Maharashtra,2016,acquittal,Legal case involving family matter under section 304,IPC-304
+CASE-2023-0222,serious_criminal,moderate,none,senior_advocate,118,high_court,307,71,Maharashtra,2023,acquittal,Legal case involving serious_criminal matter under section 307,IPC-307
+CASE-2015-0223,criminal_non_bailable,moderate,none,senior_advocate,20,high_court,500,68,Uttar Pradesh,2015,acquittal,Legal case involving criminal_non_bailable matter under section 500,IPC-500
+CASE-2022-0224,property,weak,major,junior,108,sessions,392,58,Delhi,2022,acquittal,Legal case involving property matter under section 392,IPC-392
+CASE-2020-0225,labor,weak,none,junior,32,high_court,34,50,Karnataka,2020,acquittal,Legal case involving labor matter under section 34,IPC-34
+CASE-2015-0226,civil,strong,none,none,32,sessions,302,72,Uttar Pradesh,2015,settlement,Legal case involving civil matter under section 302,IPC-302
+CASE-2022-0227,family,moderate,minor,experienced,3,magistrate,341,80,Maharashtra,2022,settlement,Legal case involving family matter under section 341,IPC-341
+CASE-2022-0228,civil,strong,none,junior,31,sessions,323,44,Tamil Nadu,2022,settlement,Legal case involving civil matter under section 323,IPC-323
+CASE-2020-0229,property,moderate,minor,senior_advocate,71,magistrate,304,58,Uttar Pradesh,2020,acquittal,Legal case involving property matter under section 304,IPC-304
+CASE-2015-0230,property,strong,major,junior,67,magistrate,406,81,Karnataka,2015,settlement,Legal case involving property matter under section 406,IPC-406
+CASE-2018-0231,labor,strong,minor,experienced,13,magistrate,420,74,Uttar Pradesh,2018,conviction,Legal case involving labor matter under section 420,IPC-420
+CASE-2019-0232,property,weak,major,experienced,42,magistrate,153,77,Uttar Pradesh,2019,acquittal,Legal case involving property matter under section 153,IPC-153
+CASE-2024-0233,criminal_non_bailable,weak,none,experienced,110,magistrate,376,38,Delhi,2024,acquittal,Legal case involving criminal_non_bailable matter under section 376,IPC-376
+CASE-2017-0234,criminal_bailable,moderate,none,experienced,4,high_court,279,66,Tamil Nadu,2017,acquittal,Legal case involving criminal_bailable matter under section 279,IPC-279
+CASE-2023-0235,civil,moderate,none,none,103,sessions,392,56,Tamil Nadu,2023,acquittal,Legal case involving civil matter under section 392,IPC-392
+CASE-2022-0236,civil,weak,major,experienced,98,sessions,420,39,Uttar Pradesh,2022,acquittal,Legal case involving civil matter under section 420,IPC-420
+CASE-2020-0237,civil,strong,none,senior_advocate,101,high_court,406,84,Maharashtra,2020,acquittal,Legal case involving civil matter under section 406,IPC-406
+CASE-2020-0238,civil,weak,major,senior_advocate,52,magistrate,302,84,Karnataka,2020,acquittal,Legal case involving civil matter under section 302,IPC-302
+CASE-2021-0239,consumer,moderate,none,none,116,high_court,120,63,Delhi,2021,acquittal,Legal case involving consumer matter under section 120,IPC-120
+CASE-2018-0240,family,strong,major,senior_advocate,14,sessions,341,73,Karnataka,2018,settlement,Legal case involving family matter under section 341,IPC-341
+CASE-2021-0241,civil,strong,major,senior_advocate,11,high_court,406,39,Uttar Pradesh,2021,settlement,Legal case involving civil matter under section 406,IPC-406
+CASE-2019-0242,consumer,moderate,minor,none,3,magistrate,304,53,Uttar Pradesh,2019,settlement,Legal case involving consumer matter under section 304,IPC-304
+CASE-2018-0243,consumer,weak,major,senior_advocate,71,magistrate,500,67,Karnataka,2018,acquittal,Legal case involving consumer matter under section 500,IPC-500
+CASE-2020-0244,family,weak,minor,senior_advocate,25,high_court,341,54,Tamil Nadu,2020,acquittal,Legal case involving family matter under section 341,IPC-341
+CASE-2019-0245,criminal_non_bailable,weak,minor,none,87,sessions,323,82,Uttar Pradesh,2019,acquittal,Legal case involving criminal_non_bailable matter under section 323,IPC-323
+CASE-2024-0246,criminal_bailable,weak,minor,junior,20,high_court,420,66,Maharashtra,2024,settlement,Legal case involving criminal_bailable matter under section 420,IPC-420
+CASE-2022-0247,criminal_non_bailable,strong,major,junior,61,sessions,304,70,Uttar Pradesh,2022,settlement,Legal case involving criminal_non_bailable matter under section 304,IPC-304
+CASE-2017-0248,civil,strong,none,none,118,high_court,307,45,Tamil Nadu,2017,settlement,Legal case involving civil matter under section 307,IPC-307
+CASE-2019-0249,civil,strong,none,experienced,62,high_court,304,82,Delhi,2019,settlement,Legal case involving civil matter under section 304,IPC-304
+CASE-2021-0250,criminal_non_bailable,strong,major,senior_advocate,106,sessions,304,76,Karnataka,2021,settlement,Legal case involving criminal_non_bailable matter under section 304,IPC-304
+CASE-2021-0251,civil,weak,minor,experienced,2,magistrate,294,50,Uttar Pradesh,2021,settlement,Legal case involving civil matter under section 294,IPC-294
+CASE-2015-0252,family,moderate,major,experienced,29,sessions,186,84,Delhi,2015,acquittal,Legal case involving family matter under section 186,IPC-186
+CASE-2016-0253,serious_criminal,strong,major,junior,8,magistrate,153,53,Maharashtra,2016,conviction,Legal case involving serious_criminal matter under section 153,IPC-153
+CASE-2018-0254,labor,weak,none,junior,38,high_court,392,58,Maharashtra,2018,acquittal,Legal case involving labor matter under section 392,IPC-392
+CASE-2016-0255,consumer,weak,none,none,43,magistrate,153,82,Maharashtra,2016,acquittal,Legal case involving consumer matter under section 153,IPC-153
+CASE-2021-0256,family,weak,minor,junior,107,sessions,279,74,Tamil Nadu,2021,acquittal,Legal case involving family matter under section 279,IPC-279
+CASE-2024-0257,consumer,strong,major,junior,47,high_court,341,73,Karnataka,2024,settlement,Legal case involving consumer matter under section 341,IPC-341
+CASE-2020-0258,labor,strong,none,experienced,50,magistrate,279,78,Maharashtra,2020,settlement,Legal case involving labor matter under section 279,IPC-279
+CASE-2023-0259,family,strong,minor,junior,15,sessions,304,62,Maharashtra,2023,conviction,Legal case involving family matter under section 304,IPC-304
+CASE-2015-0260,criminal_bailable,strong,minor,none,54,high_court,294,33,Tamil Nadu,2015,settlement,Legal case involving criminal_bailable matter under section 294,IPC-294
+CASE-2018-0261,family,moderate,major,none,108,high_court,279,81,Tamil Nadu,2018,acquittal,Legal case involving family matter under section 279,IPC-279
+CASE-2018-0262,consumer,moderate,major,senior_advocate,2,magistrate,34,44,Delhi,2018,acquittal,Legal case involving consumer matter under section 34,IPC-34
+CASE-2020-0263,family,weak,none,none,26,high_court,406,52,Uttar Pradesh,2020,acquittal,Legal case involving family matter under section 406,IPC-406
+CASE-2017-0264,consumer,moderate,none,experienced,40,magistrate,186,50,Karnataka,2017,acquittal,Legal case involving consumer matter under section 186,IPC-186
+CASE-2024-0265,criminal_non_bailable,weak,none,junior,86,magistrate,406,53,Maharashtra,2024,acquittal,Legal case involving criminal_non_bailable matter under section 406,IPC-406
+CASE-2022-0266,criminal_bailable,weak,major,experienced,77,magistrate,376,47,Uttar Pradesh,2022,acquittal,Legal case involving criminal_bailable matter under section 376,IPC-376
+CASE-2017-0267,consumer,moderate,major,junior,37,high_court,34,80,Tamil Nadu,2017,acquittal,Legal case involving consumer matter under section 34,IPC-34
+CASE-2023-0268,criminal_bailable,weak,major,none,4,high_court,323,78,Karnataka,2023,settlement,Legal case involving criminal_bailable matter under section 323,IPC-323
+CASE-2015-0269,labor,strong,minor,senior_advocate,33,sessions,302,45,Tamil Nadu,2015,settlement,Legal case involving labor matter under section 302,IPC-302
+CASE-2018-0270,property,weak,none,senior_advocate,61,magistrate,279,75,Karnataka,2018,acquittal,Legal case involving property matter under section 279,IPC-279
+CASE-2021-0271,labor,strong,minor,none,40,magistrate,304,82,Maharashtra,2021,settlement,Legal case involving labor matter under section 304,IPC-304
+CASE-2015-0272,criminal_bailable,strong,none,none,11,sessions,323,42,Maharashtra,2015,settlement,Legal case involving criminal_bailable matter under section 323,IPC-323
+CASE-2021-0273,property,strong,none,none,39,sessions,302,50,Karnataka,2021,settlement,Legal case involving property matter under section 302,IPC-302
+CASE-2023-0274,labor,weak,minor,none,22,magistrate,186,63,Karnataka,2023,settlement,Legal case involving labor matter under section 186,IPC-186
+CASE-2020-0275,family,moderate,minor,junior,26,high_court,279,42,Maharashtra,2020,acquittal,Legal case involving family matter under section 279,IPC-279
+CASE-2023-0276,criminal_bailable,moderate,minor,none,106,magistrate,302,43,Tamil Nadu,2023,acquittal,Legal case involving criminal_bailable matter under section 302,IPC-302
+CASE-2021-0277,consumer,strong,major,senior_advocate,99,high_court,153,57,Uttar Pradesh,2021,settlement,Legal case involving consumer matter under section 153,IPC-153
+CASE-2024-0278,labor,strong,none,none,110,sessions,294,50,Tamil Nadu,2024,settlement,Legal case involving labor matter under section 294,IPC-294
+CASE-2022-0279,property,moderate,minor,experienced,117,magistrate,323,59,Uttar Pradesh,2022,acquittal,Legal case involving property matter under section 323,IPC-323
+CASE-2019-0280,criminal_non_bailable,weak,minor,none,66,sessions,304,60,Tamil Nadu,2019,acquittal,Legal case involving criminal_non_bailable matter under section 304,IPC-304
+CASE-2022-0281,civil,strong,major,none,112,sessions,186,64,Uttar Pradesh,2022,settlement,Legal case involving civil matter under section 186,IPC-186
+CASE-2018-0282,criminal_bailable,weak,minor,junior,46,magistrate,376,30,Delhi,2018,acquittal,Legal case involving criminal_bailable matter under section 376,IPC-376
+CASE-2022-0283,civil,weak,none,senior_advocate,56,high_court,363,41,Maharashtra,2022,acquittal,Legal case involving civil matter under section 363,IPC-363
+CASE-2015-0284,criminal_bailable,moderate,none,junior,58,magistrate,341,83,Delhi,2015,acquittal,Legal case involving criminal_bailable matter under section 341,IPC-341
+CASE-2023-0285,consumer,moderate,minor,experienced,7,sessions,34,72,Karnataka,2023,settlement,Legal case involving consumer matter under section 34,IPC-34
+CASE-2024-0286,criminal_bailable,moderate,none,junior,24,high_court,323,70,Tamil Nadu,2024,acquittal,Legal case involving criminal_bailable matter under section 323,IPC-323
+CASE-2018-0287,family,weak,minor,none,96,high_court,500,81,Tamil Nadu,2018,acquittal,Legal case involving family matter under section 500,IPC-500
+CASE-2023-0288,criminal_bailable,strong,none,senior_advocate,42,high_court,279,62,Maharashtra,2023,acquittal,Legal case involving criminal_bailable matter under section 279,IPC-279
+CASE-2020-0289,criminal_non_bailable,strong,major,junior,17,high_court,279,82,Tamil Nadu,2020,conviction,Legal case involving criminal_non_bailable matter under section 279,IPC-279
+CASE-2015-0290,labor,strong,minor,experienced,45,sessions,304,51,Delhi,2015,settlement,Legal case involving labor matter under section 304,IPC-304
+CASE-2024-0291,criminal_bailable,weak,minor,junior,66,high_court,376,58,Tamil Nadu,2024,acquittal,Legal case involving criminal_bailable matter under section 376,IPC-376
+CASE-2022-0292,civil,moderate,major,none,55,sessions,376,41,Delhi,2022,acquittal,Legal case involving civil matter under section 376,IPC-376
+CASE-2017-0293,labor,moderate,minor,none,46,sessions,323,76,Uttar Pradesh,2017,acquittal,Legal case involving labor matter under section 323,IPC-323
+CASE-2021-0294,consumer,moderate,none,senior_advocate,38,high_court,354,75,Maharashtra,2021,acquittal,Legal case involving consumer matter under section 354,IPC-354
+CASE-2021-0295,labor,weak,minor,senior_advocate,50,high_court,354,65,Delhi,2021,acquittal,Legal case involving labor matter under section 354,IPC-354
+CASE-2018-0296,criminal_bailable,moderate,major,none,34,magistrate,498,57,Karnataka,2018,acquittal,Legal case involving criminal_bailable matter under section 498,IPC-498
+CASE-2023-0297,criminal_bailable,strong,none,experienced,80,sessions,406,75,Delhi,2023,settlement,Legal case involving criminal_bailable matter under section 406,IPC-406
+CASE-2015-0298,criminal_non_bailable,moderate,minor,junior,116,high_court,294,66,Delhi,2015,acquittal,Legal case involving criminal_non_bailable matter under section 294,IPC-294
+CASE-2023-0299,criminal_non_bailable,strong,minor,experienced,5,magistrate,363,44,Uttar Pradesh,2023,conviction,Legal case involving criminal_non_bailable matter under section 363,IPC-363
+CASE-2024-0300,civil,moderate,minor,senior_advocate,113,high_court,186,53,Maharashtra,2024,acquittal,Legal case involving civil matter under section 186,IPC-186
+CASE-2024-0301,serious_criminal,strong,major,junior,99,high_court,323,55,Maharashtra,2024,settlement,Legal case involving serious_criminal matter under section 323,IPC-323
+CASE-2016-0302,serious_criminal,weak,minor,junior,82,high_court,323,69,Maharashtra,2016,acquittal,Legal case involving serious_criminal matter under section 323,IPC-323
+CASE-2016-0303,criminal_non_bailable,weak,none,experienced,64,high_court,279,54,Tamil Nadu,2016,acquittal,Legal case involving criminal_non_bailable matter under section 279,IPC-279
+CASE-2015-0304,consumer,weak,minor,senior_advocate,41,magistrate,302,49,Karnataka,2015,acquittal,Legal case involving consumer matter under section 302,IPC-302
+CASE-2024-0305,criminal_non_bailable,strong,none,junior,31,magistrate,153,33,Tamil Nadu,2024,settlement,Legal case involving criminal_non_bailable matter under section 153,IPC-153
+CASE-2021-0306,civil,weak,minor,junior,74,sessions,302,45,Delhi,2021,acquittal,Legal case involving civil matter under section 302,IPC-302
+CASE-2020-0307,civil,moderate,none,junior,71,sessions,186,50,Karnataka,2020,acquittal,Legal case involving civil matter under section 186,IPC-186
+CASE-2020-0308,criminal_bailable,strong,major,experienced,28,magistrate,279,57,Tamil Nadu,2020,settlement,Legal case involving criminal_bailable matter under section 279,IPC-279
+CASE-2016-0309,criminal_bailable,weak,none,experienced,45,sessions,153,81,Uttar Pradesh,2016,acquittal,Legal case involving criminal_bailable matter under section 153,IPC-153
+CASE-2018-0310,property,weak,minor,experienced,21,magistrate,323,62,Tamil Nadu,2018,settlement,Legal case involving property matter under section 323,IPC-323
+CASE-2023-0311,criminal_bailable,strong,major,senior_advocate,74,magistrate,153,42,Karnataka,2023,settlement,Legal case involving criminal_bailable matter under section 153,IPC-153
+CASE-2015-0312,consumer,moderate,minor,senior_advocate,36,sessions,406,33,Delhi,2015,acquittal,Legal case involving consumer matter under section 406,IPC-406
+CASE-2020-0313,labor,weak,none,experienced,105,magistrate,376,54,Delhi,2020,acquittal,Legal case involving labor matter under section 376,IPC-376
+CASE-2020-0314,consumer,weak,minor,experienced,9,high_court,323,81,Uttar Pradesh,2020,settlement,Legal case involving consumer matter under section 323,IPC-323
+CASE-2022-0315,criminal_bailable,moderate,minor,none,54,magistrate,120,51,Delhi,2022,acquittal,Legal case involving criminal_bailable matter under section 120,IPC-120
+CASE-2024-0316,consumer,strong,major,junior,56,magistrate,120,76,Karnataka,2024,settlement,Legal case involving consumer matter under section 120,IPC-120
+CASE-2019-0317,family,weak,none,experienced,3,magistrate,153,78,Karnataka,2019,acquittal,Legal case involving family matter under section 153,IPC-153
+CASE-2022-0318,consumer,strong,minor,junior,95,magistrate,376,55,Delhi,2022,settlement,Legal case involving consumer matter under section 376,IPC-376
+CASE-2023-0319,labor,weak,major,none,112,high_court,279,73,Uttar Pradesh,2023,acquittal,Legal case involving labor matter under section 279,IPC-279
+CASE-2017-0320,property,strong,minor,junior,36,sessions,279,45,Maharashtra,2017,settlement,Legal case involving property matter under section 279,IPC-279
+CASE-2023-0321,labor,weak,major,experienced,112,sessions,279,82,Maharashtra,2023,acquittal,Legal case involving labor matter under section 279,IPC-279
+CASE-2015-0322,civil,weak,minor,experienced,65,magistrate,420,71,Tamil Nadu,2015,acquittal,Legal case involving civil matter under section 420,IPC-420
+CASE-2018-0323,family,weak,major,experienced,11,sessions,153,72,Delhi,2018,settlement,Legal case involving family matter under section 153,IPC-153
+CASE-2019-0324,family,strong,major,senior_advocate,102,sessions,294,74,Tamil Nadu,2019,settlement,Legal case involving family matter under section 294,IPC-294
+CASE-2024-0325,property,moderate,minor,none,75,sessions,294,48,Uttar Pradesh,2024,acquittal,Legal case involving property matter under section 294,IPC-294
+CASE-2016-0326,property,weak,minor,senior_advocate,110,high_court,279,77,Delhi,2016,acquittal,Legal case involving property matter under section 279,IPC-279
+CASE-2022-0327,criminal_non_bailable,strong,minor,none,46,sessions,392,53,Maharashtra,2022,settlement,Legal case involving criminal_non_bailable matter under section 392,IPC-392
+CASE-2018-0328,serious_criminal,strong,major,none,90,high_court,498,77,Uttar Pradesh,2018,settlement,Legal case involving serious_criminal matter under section 498,IPC-498
+CASE-2023-0329,property,moderate,major,none,25,high_court,341,63,Uttar Pradesh,2023,acquittal,Legal case involving property matter under section 341,IPC-341
+CASE-2016-0330,civil,strong,minor,senior_advocate,28,magistrate,341,39,Maharashtra,2016,settlement,Legal case involving civil matter under section 341,IPC-341
+CASE-2021-0331,serious_criminal,strong,minor,senior_advocate,91,high_court,323,45,Delhi,2021,settlement,Legal case involving serious_criminal matter under section 323,IPC-323
+CASE-2019-0332,criminal_bailable,strong,minor,none,77,high_court,376,30,Uttar Pradesh,2019,settlement,Legal case involving criminal_bailable matter under section 376,IPC-376
+CASE-2016-0333,family,moderate,major,none,68,high_court,120,70,Delhi,2016,acquittal,Legal case involving family matter under section 120,IPC-120
+CASE-2018-0334,consumer,weak,major,none,85,high_court,363,57,Tamil Nadu,2018,acquittal,Legal case involving consumer matter under section 363,IPC-363
+CASE-2021-0335,serious_criminal,moderate,none,senior_advocate,93,high_court,307,64,Maharashtra,2021,acquittal,Legal case involving serious_criminal matter under section 307,IPC-307
+CASE-2023-0336,family,weak,major,none,65,sessions,392,55,Maharashtra,2023,acquittal,Legal case involving family matter under section 392,IPC-392
+CASE-2016-0337,family,strong,minor,none,18,magistrate,363,43,Uttar Pradesh,2016,conviction,Legal case involving family matter under section 363,IPC-363
+CASE-2021-0338,criminal_non_bailable,weak,minor,junior,17,high_court,186,54,Tamil Nadu,2021,settlement,Legal case involving criminal_non_bailable matter under section 186,IPC-186
+CASE-2023-0339,family,moderate,none,junior,78,high_court,323,76,Maharashtra,2023,acquittal,Legal case involving family matter under section 323,IPC-323
+CASE-2021-0340,property,strong,minor,none,104,sessions,392,40,Karnataka,2021,settlement,Legal case involving property matter under section 392,IPC-392
+CASE-2017-0341,civil,moderate,none,junior,111,magistrate,304,74,Maharashtra,2017,acquittal,Legal case involving civil matter under section 304,IPC-304
+CASE-2024-0342,civil,strong,none,senior_advocate,52,magistrate,302,84,Delhi,2024,acquittal,Legal case involving civil matter under section 302,IPC-302
+CASE-2020-0343,serious_criminal,weak,none,none,69,sessions,500,44,Maharashtra,2020,acquittal,Legal case involving serious_criminal matter under section 500,IPC-500
+CASE-2015-0344,serious_criminal,strong,minor,junior,34,high_court,392,80,Maharashtra,2015,settlement,Legal case involving serious_criminal matter under section 392,IPC-392
+CASE-2017-0345,criminal_bailable,strong,major,experienced,112,sessions,378,61,Uttar Pradesh,2017,settlement,Legal case involving criminal_bailable matter under section 378,IPC-378
+CASE-2016-0346,family,strong,none,junior,49,magistrate,186,39,Karnataka,2016,settlement,Legal case involving family matter under section 186,IPC-186
+CASE-2016-0347,serious_criminal,weak,none,senior_advocate,9,magistrate,186,62,Tamil Nadu,2016,acquittal,Legal case involving serious_criminal matter under section 186,IPC-186
+CASE-2024-0348,family,weak,major,junior,11,high_court,302,38,Delhi,2024,settlement,Legal case involving family matter under section 302,IPC-302
+CASE-2020-0349,labor,moderate,major,none,92,magistrate,186,70,Delhi,2020,acquittal,Legal case involving labor matter under section 186,IPC-186
+CASE-2020-0350,civil,strong,major,experienced,57,magistrate,323,51,Uttar Pradesh,2020,settlement,Legal case involving civil matter under section 323,IPC-323
+CASE-2018-0351,consumer,weak,none,senior_advocate,25,high_court,186,67,Maharashtra,2018,acquittal,Legal case involving consumer matter under section 186,IPC-186
+CASE-2022-0352,serious_criminal,moderate,none,senior_advocate,42,magistrate,498,48,Uttar Pradesh,2022,acquittal,Legal case involving serious_criminal matter under section 498,IPC-498
+CASE-2015-0353,property,weak,minor,none,87,high_court,376,32,Tamil Nadu,2015,acquittal,Legal case involving property matter under section 376,IPC-376
+CASE-2016-0354,family,moderate,major,senior_advocate,36,high_court,307,58,Maharashtra,2016,acquittal,Legal case involving family matter under section 307,IPC-307
+CASE-2021-0355,serious_criminal,weak,minor,junior,97,sessions,186,32,Uttar Pradesh,2021,acquittal,Legal case involving serious_criminal matter under section 186,IPC-186
+CASE-2020-0356,labor,strong,minor,experienced,35,magistrate,323,57,Karnataka,2020,settlement,Legal case involving labor matter under section 323,IPC-323
+CASE-2018-0357,civil,strong,minor,experienced,81,magistrate,120,65,Uttar Pradesh,2018,settlement,Legal case involving civil matter under section 120,IPC-120
+CASE-2018-0358,labor,strong,none,none,25,magistrate,304,66,Uttar Pradesh,2018,settlement,Legal case involving labor matter under section 304,IPC-304
+CASE-2023-0359,criminal_bailable,moderate,none,none,24,high_court,376,36,Uttar Pradesh,2023,acquittal,Legal case involving criminal_bailable matter under section 376,IPC-376
+CASE-2022-0360,civil,weak,none,senior_advocate,103,magistrate,498,36,Karnataka,2022,acquittal,Legal case involving civil matter under section 498,IPC-498
+CASE-2019-0361,criminal_non_bailable,moderate,minor,senior_advocate,30,sessions,392,37,Maharashtra,2019,acquittal,Legal case involving criminal_non_bailable matter under section 392,IPC-392
+CASE-2020-0362,criminal_bailable,weak,none,experienced,119,sessions,323,71,Delhi,2020,acquittal,Legal case involving criminal_bailable matter under section 323,IPC-323
+CASE-2024-0363,serious_criminal,strong,none,junior,83,sessions,120,37,Karnataka,2024,settlement,Legal case involving serious_criminal matter under section 120,IPC-120
+CASE-2017-0364,family,weak,none,experienced,88,sessions,406,76,Tamil Nadu,2017,acquittal,Legal case involving family matter under section 406,IPC-406
+CASE-2017-0365,consumer,weak,none,none,71,high_court,186,39,Delhi,2017,acquittal,Legal case involving consumer matter under section 186,IPC-186
+CASE-2016-0366,serious_criminal,weak,minor,junior,81,high_court,420,70,Delhi,2016,acquittal,Legal case involving serious_criminal matter under section 420,IPC-420
+CASE-2016-0367,labor,moderate,none,senior_advocate,3,high_court,323,36,Delhi,2016,acquittal,Legal case involving labor matter under section 323,IPC-323
+CASE-2023-0368,criminal_bailable,weak,none,junior,109,sessions,153,64,Uttar Pradesh,2023,acquittal,Legal case involving criminal_bailable matter under section 153,IPC-153
+CASE-2020-0369,consumer,strong,major,experienced,113,high_court,34,36,Uttar Pradesh,2020,settlement,Legal case involving consumer matter under section 34,IPC-34
+CASE-2020-0370,consumer,weak,minor,none,82,magistrate,420,78,Maharashtra,2020,acquittal,Legal case involving consumer matter under section 420,IPC-420
+CASE-2018-0371,labor,weak,major,experienced,32,high_court,302,45,Uttar Pradesh,2018,acquittal,Legal case involving labor matter under section 302,IPC-302
+CASE-2024-0372,property,moderate,none,junior,51,sessions,323,84,Karnataka,2024,acquittal,Legal case involving property matter under section 323,IPC-323
+CASE-2018-0373,criminal_non_bailable,strong,none,junior,57,sessions,392,51,Tamil Nadu,2018,settlement,Legal case involving criminal_non_bailable matter under section 392,IPC-392
+CASE-2022-0374,family,moderate,none,none,23,high_court,376,80,Tamil Nadu,2022,acquittal,Legal case involving family matter under section 376,IPC-376
+CASE-2021-0375,labor,strong,major,senior_advocate,49,sessions,406,61,Maharashtra,2021,settlement,Legal case involving labor matter under section 406,IPC-406
+CASE-2017-0376,family,weak,none,junior,11,sessions,420,44,Uttar Pradesh,2017,acquittal,Legal case involving family matter under section 420,IPC-420
+CASE-2019-0377,criminal_bailable,moderate,major,experienced,73,sessions,186,76,Tamil Nadu,2019,acquittal,Legal case involving criminal_bailable matter under section 186,IPC-186
+CASE-2022-0378,criminal_bailable,moderate,major,experienced,77,high_court,341,64,Karnataka,2022,acquittal,Legal case involving criminal_bailable matter under section 341,IPC-341
+CASE-2022-0379,criminal_bailable,moderate,minor,none,104,sessions,307,31,Karnataka,2022,acquittal,Legal case involving criminal_bailable matter under section 307,IPC-307
+CASE-2016-0380,criminal_bailable,moderate,major,experienced,47,sessions,406,58,Maharashtra,2016,acquittal,Legal case involving criminal_bailable matter under section 406,IPC-406
+CASE-2024-0381,property,weak,none,experienced,88,magistrate,307,55,Uttar Pradesh,2024,acquittal,Legal case involving property matter under section 307,IPC-307
+CASE-2017-0382,property,moderate,major,junior,112,magistrate,302,45,Tamil Nadu,2017,acquittal,Legal case involving property matter under section 302,IPC-302
+CASE-2024-0383,criminal_bailable,weak,minor,senior_advocate,118,magistrate,378,74,Karnataka,2024,acquittal,Legal case involving criminal_bailable matter under section 378,IPC-378
+CASE-2024-0384,serious_criminal,weak,major,experienced,16,magistrate,341,33,Tamil Nadu,2024,settlement,Legal case involving serious_criminal matter under section 341,IPC-341
+CASE-2020-0385,civil,weak,minor,experienced,117,magistrate,34,77,Maharashtra,2020,acquittal,Legal case involving civil matter under section 34,IPC-34
+CASE-2021-0386,serious_criminal,moderate,minor,none,41,magistrate,354,56,Maharashtra,2021,acquittal,Legal case involving serious_criminal matter under section 354,IPC-354
+CASE-2023-0387,consumer,strong,none,none,20,sessions,294,47,Karnataka,2023,settlement,Legal case involving consumer matter under section 294,IPC-294
+CASE-2017-0388,property,moderate,none,none,34,sessions,406,73,Uttar Pradesh,2017,acquittal,Legal case involving property matter under section 406,IPC-406
+CASE-2022-0389,consumer,weak,major,senior_advocate,116,sessions,294,45,Karnataka,2022,acquittal,Legal case involving consumer matter under section 294,IPC-294
+CASE-2024-0390,criminal_bailable,weak,none,none,80,magistrate,406,70,Delhi,2024,acquittal,Legal case involving criminal_bailable matter under section 406,IPC-406
+CASE-2019-0391,property,weak,none,experienced,28,high_court,406,51,Delhi,2019,acquittal,Legal case involving property matter under section 406,IPC-406
+CASE-2020-0392,consumer,strong,major,none,45,magistrate,153,39,Maharashtra,2020,settlement,Legal case involving consumer matter under section 153,IPC-153
+CASE-2019-0393,criminal_non_bailable,moderate,none,senior_advocate,80,sessions,376,55,Tamil Nadu,2019,acquittal,Legal case involving criminal_non_bailable matter under section 376,IPC-376
+CASE-2021-0394,criminal_bailable,strong,major,experienced,76,sessions,294,44,Uttar Pradesh,2021,settlement,Legal case involving criminal_bailable matter under section 294,IPC-294
+CASE-2016-0395,civil,strong,minor,experienced,99,sessions,120,35,Uttar Pradesh,2016,settlement,Legal case involving civil matter under section 120,IPC-120
+CASE-2023-0396,consumer,strong,none,junior,3,high_court,302,70,Karnataka,2023,settlement,Legal case involving consumer matter under section 302,IPC-302
+CASE-2019-0397,consumer,weak,none,experienced,112,magistrate,279,33,Delhi,2019,acquittal,Legal case involving consumer matter under section 279,IPC-279
+CASE-2016-0398,labor,moderate,minor,experienced,45,magistrate,120,38,Karnataka,2016,acquittal,Legal case involving labor matter under section 120,IPC-120
+CASE-2016-0399,serious_criminal,strong,minor,senior_advocate,8,magistrate,500,48,Uttar Pradesh,2016,settlement,Legal case involving serious_criminal matter under section 500,IPC-500
+CASE-2015-0400,criminal_non_bailable,strong,minor,junior,79,sessions,294,35,Maharashtra,2015,settlement,Legal case involving criminal_non_bailable matter under section 294,IPC-294
+CASE-2022-0401,consumer,weak,major,none,29,high_court,392,32,Maharashtra,2022,acquittal,Legal case involving consumer matter under section 392,IPC-392
+CASE-2021-0402,consumer,weak,minor,junior,1,magistrate,323,47,Karnataka,2021,settlement,Legal case involving consumer matter under section 323,IPC-323
+CASE-2021-0403,civil,strong,minor,senior_advocate,18,sessions,279,34,Delhi,2021,settlement,Legal case involving civil matter under section 279,IPC-279
+CASE-2015-0404,property,strong,minor,none,76,magistrate,341,44,Tamil Nadu,2015,settlement,Legal case involving property matter under section 341,IPC-341
+CASE-2024-0405,civil,moderate,none,senior_advocate,108,magistrate,153,30,Delhi,2024,acquittal,Legal case involving civil matter under section 153,IPC-153
+CASE-2015-0406,family,strong,none,experienced,42,high_court,302,34,Maharashtra,2015,settlement,Legal case involving family matter under section 302,IPC-302
+CASE-2020-0407,criminal_bailable,moderate,major,none,83,high_court,34,58,Maharashtra,2020,acquittal,Legal case involving criminal_bailable matter under section 34,IPC-34
+CASE-2023-0408,family,strong,none,none,80,sessions,294,65,Delhi,2023,settlement,Legal case involving family matter under section 294,IPC-294
+CASE-2020-0409,consumer,strong,major,none,114,sessions,153,73,Delhi,2020,settlement,Legal case involving consumer matter under section 153,IPC-153
+CASE-2016-0410,serious_criminal,weak,minor,junior,5,high_court,363,37,Tamil Nadu,2016,settlement,Legal case involving serious_criminal matter under section 363,IPC-363
+CASE-2023-0411,criminal_non_bailable,weak,minor,none,27,magistrate,378,56,Uttar Pradesh,2023,acquittal,Legal case involving criminal_non_bailable matter under section 378,IPC-378
+CASE-2016-0412,family,moderate,none,none,47,high_court,153,76,Maharashtra,2016,acquittal,Legal case involving family matter under section 153,IPC-153
+CASE-2024-0413,family,moderate,none,junior,52,magistrate,186,61,Tamil Nadu,2024,acquittal,Legal case involving family matter under section 186,IPC-186
+CASE-2018-0414,consumer,strong,major,none,3,sessions,500,58,Karnataka,2018,conviction,Legal case involving consumer matter under section 500,IPC-500
+CASE-2017-0415,family,moderate,none,experienced,10,sessions,307,84,Maharashtra,2017,acquittal,Legal case involving family matter under section 307,IPC-307
+CASE-2017-0416,serious_criminal,strong,major,experienced,64,magistrate,363,78,Uttar Pradesh,2017,settlement,Legal case involving serious_criminal matter under section 363,IPC-363
+CASE-2016-0417,civil,strong,major,junior,72,high_court,302,60,Karnataka,2016,settlement,Legal case involving civil matter under section 302,IPC-302
+CASE-2015-0418,labor,strong,none,experienced,70,sessions,354,59,Tamil Nadu,2015,settlement,Legal case involving labor matter under section 354,IPC-354
+CASE-2023-0419,criminal_bailable,strong,none,none,73,magistrate,279,36,Uttar Pradesh,2023,settlement,Legal case involving criminal_bailable matter under section 279,IPC-279
+CASE-2023-0420,property,strong,none,experienced,14,high_court,498,77,Maharashtra,2023,settlement,Legal case involving property matter under section 498,IPC-498
+CASE-2023-0421,family,moderate,none,senior_advocate,102,high_court,420,77,Tamil Nadu,2023,acquittal,Legal case involving family matter under section 420,IPC-420
+CASE-2018-0422,criminal_bailable,moderate,none,none,85,high_court,304,37,Karnataka,2018,acquittal,Legal case involving criminal_bailable matter under section 304,IPC-304
+CASE-2020-0423,civil,strong,major,junior,33,magistrate,354,42,Uttar Pradesh,2020,settlement,Legal case involving civil matter under section 354,IPC-354
+CASE-2018-0424,consumer,strong,none,experienced,40,sessions,34,79,Tamil Nadu,2018,settlement,Legal case involving consumer matter under section 34,IPC-34
+CASE-2024-0425,criminal_non_bailable,moderate,minor,experienced,22,sessions,153,60,Delhi,2024,settlement,Legal case involving criminal_non_bailable matter under section 153,IPC-153
+CASE-2021-0426,criminal_non_bailable,strong,minor,experienced,45,sessions,279,72,Karnataka,2021,settlement,Legal case involving criminal_non_bailable matter under section 279,IPC-279
+CASE-2017-0427,civil,moderate,none,senior_advocate,97,sessions,500,72,Karnataka,2017,acquittal,Legal case involving civil matter under section 500,IPC-500
+CASE-2018-0428,civil,strong,minor,senior_advocate,21,high_court,304,53,Maharashtra,2018,settlement,Legal case involving civil matter under section 304,IPC-304
+CASE-2015-0429,civil,weak,major,experienced,89,sessions,279,79,Maharashtra,2015,acquittal,Legal case involving civil matter under section 279,IPC-279
+CASE-2019-0430,criminal_bailable,moderate,none,junior,56,sessions,153,66,Delhi,2019,acquittal,Legal case involving criminal_bailable matter under section 153,IPC-153
+CASE-2024-0431,family,weak,none,senior_advocate,25,high_court,294,34,Tamil Nadu,2024,acquittal,Legal case involving family matter under section 294,IPC-294
+CASE-2017-0432,property,moderate,minor,experienced,33,high_court,354,33,Uttar Pradesh,2017,acquittal,Legal case involving property matter under section 354,IPC-354
+CASE-2017-0433,property,moderate,major,junior,68,high_court,186,57,Delhi,2017,acquittal,Legal case involving property matter under section 186,IPC-186
+CASE-2015-0434,civil,strong,minor,junior,47,high_court,363,30,Delhi,2015,settlement,Legal case involving civil matter under section 363,IPC-363
+CASE-2016-0435,property,weak,major,senior_advocate,14,magistrate,304,48,Delhi,2016,acquittal,Legal case involving property matter under section 304,IPC-304
+CASE-2016-0436,serious_criminal,weak,none,junior,43,high_court,500,32,Uttar Pradesh,2016,acquittal,Legal case involving serious_criminal matter under section 500,IPC-500
+CASE-2015-0437,criminal_non_bailable,moderate,major,senior_advocate,56,high_court,498,56,Uttar Pradesh,2015,acquittal,Legal case involving criminal_non_bailable matter under section 498,IPC-498
+CASE-2023-0438,property,moderate,none,senior_advocate,12,magistrate,294,67,Maharashtra,2023,acquittal,Legal case involving property matter under section 294,IPC-294
+CASE-2019-0439,labor,moderate,major,junior,66,magistrate,279,60,Delhi,2019,acquittal,Legal case involving labor matter under section 279,IPC-279
+CASE-2015-0440,criminal_non_bailable,weak,none,none,57,high_court,34,35,Uttar Pradesh,2015,acquittal,Legal case involving criminal_non_bailable matter under section 34,IPC-34
+CASE-2017-0441,civil,weak,minor,experienced,108,sessions,294,84,Maharashtra,2017,acquittal,Legal case involving civil matter under section 294,IPC-294
+CASE-2019-0442,criminal_bailable,weak,minor,none,17,sessions,323,53,Delhi,2019,settlement,Legal case involving criminal_bailable matter under section 323,IPC-323
+CASE-2024-0443,serious_criminal,strong,none,junior,12,high_court,186,75,Delhi,2024,settlement,Legal case involving serious_criminal matter under section 186,IPC-186
+CASE-2017-0444,civil,strong,major,none,25,magistrate,406,46,Delhi,2017,settlement,Legal case involving civil matter under section 406,IPC-406
+CASE-2021-0445,labor,moderate,major,junior,66,high_court,153,71,Delhi,2021,acquittal,Legal case involving labor matter under section 153,IPC-153
+CASE-2022-0446,consumer,strong,none,senior_advocate,3,high_court,378,72,Uttar Pradesh,2022,settlement,Legal case involving consumer matter under section 378,IPC-378
+CASE-2024-0447,consumer,weak,minor,none,66,sessions,420,49,Tamil Nadu,2024,acquittal,Legal case involving consumer matter under section 420,IPC-420
+CASE-2022-0448,labor,strong,minor,senior_advocate,89,high_court,354,35,Karnataka,2022,settlement,Legal case involving labor matter under section 354,IPC-354
+CASE-2017-0449,criminal_non_bailable,strong,minor,senior_advocate,17,magistrate,186,80,Karnataka,2017,settlement,Legal case involving criminal_non_bailable matter under section 186,IPC-186
+CASE-2023-0450,labor,strong,major,senior_advocate,42,sessions,279,79,Delhi,2023,settlement,Legal case involving labor matter under section 279,IPC-279
+CASE-2020-0451,criminal_bailable,strong,minor,senior_advocate,22,magistrate,279,52,Delhi,2020,settlement,Legal case involving criminal_bailable matter under section 279,IPC-279
+CASE-2021-0452,property,weak,major,junior,65,high_court,34,32,Delhi,2021,acquittal,Legal case involving property matter under section 34,IPC-34
+CASE-2017-0453,labor,moderate,minor,senior_advocate,8,magistrate,378,47,Maharashtra,2017,acquittal,Legal case involving labor matter under section 378,IPC-378
+CASE-2023-0454,criminal_bailable,moderate,major,experienced,107,magistrate,376,31,Maharashtra,2023,acquittal,Legal case involving criminal_bailable matter under section 376,IPC-376
+CASE-2018-0455,labor,strong,none,junior,43,sessions,354,66,Maharashtra,2018,settlement,Legal case involving labor matter under section 354,IPC-354
+CASE-2024-0456,consumer,weak,minor,senior_advocate,92,high_court,498,53,Delhi,2024,acquittal,Legal case involving consumer matter under section 498,IPC-498
+CASE-2016-0457,criminal_non_bailable,moderate,major,junior,48,sessions,498,44,Tamil Nadu,2016,acquittal,Legal case involving criminal_non_bailable matter under section 498,IPC-498
+CASE-2015-0458,property,strong,major,experienced,39,high_court,406,33,Delhi,2015,settlement,Legal case involving property matter under section 406,IPC-406
+CASE-2022-0459,criminal_bailable,moderate,major,senior_advocate,19,magistrate,376,49,Uttar Pradesh,2022,acquittal,Legal case involving criminal_bailable matter under section 376,IPC-376
+CASE-2024-0460,consumer,weak,major,senior_advocate,32,sessions,279,75,Maharashtra,2024,acquittal,Legal case involving consumer matter under section 279,IPC-279
+CASE-2023-0461,family,weak,major,junior,61,high_court,34,80,Maharashtra,2023,acquittal,Legal case involving family matter under section 34,IPC-34
+CASE-2017-0462,criminal_non_bailable,weak,none,experienced,40,sessions,498,65,Delhi,2017,acquittal,Legal case involving criminal_non_bailable matter under section 498,IPC-498
+CASE-2018-0463,criminal_non_bailable,moderate,major,experienced,80,high_court,363,55,Karnataka,2018,acquittal,Legal case involving criminal_non_bailable matter under section 363,IPC-363
+CASE-2015-0464,civil,moderate,minor,experienced,85,sessions,302,67,Delhi,2015,acquittal,Legal case involving civil matter under section 302,IPC-302
+CASE-2015-0465,labor,moderate,major,senior_advocate,2,magistrate,363,41,Karnataka,2015,acquittal,Legal case involving labor matter under section 363,IPC-363
+CASE-2017-0466,family,weak,major,junior,31,sessions,279,51,Delhi,2017,acquittal,Legal case involving family matter under section 279,IPC-279
+CASE-2023-0467,civil,strong,none,junior,92,high_court,307,69,Uttar Pradesh,2023,settlement,Legal case involving civil matter under section 307,IPC-307
+CASE-2017-0468,civil,strong,none,junior,5,sessions,304,77,Uttar Pradesh,2017,settlement,Legal case involving civil matter under section 304,IPC-304
+CASE-2023-0469,criminal_bailable,moderate,none,none,60,high_court,378,60,Tamil Nadu,2023,acquittal,Legal case involving criminal_bailable matter under section 378,IPC-378
+CASE-2018-0470,labor,strong,minor,junior,116,magistrate,378,80,Tamil Nadu,2018,settlement,Legal case involving labor matter under section 378,IPC-378
+CASE-2019-0471,family,weak,major,none,70,sessions,341,75,Tamil Nadu,2019,acquittal,Legal case involving family matter under section 341,IPC-341
+CASE-2021-0472,criminal_non_bailable,weak,none,junior,19,high_court,498,34,Tamil Nadu,2021,acquittal,Legal case involving criminal_non_bailable matter under section 498,IPC-498
+CASE-2017-0473,civil,moderate,none,junior,90,high_court,307,62,Delhi,2017,acquittal,Legal case involving civil matter under section 307,IPC-307
+CASE-2021-0474,civil,weak,minor,none,15,high_court,406,56,Delhi,2021,settlement,Legal case involving civil matter under section 406,IPC-406
+CASE-2020-0475,criminal_bailable,weak,minor,none,6,sessions,307,33,Delhi,2020,settlement,Legal case involving criminal_bailable matter under section 307,IPC-307
+CASE-2017-0476,serious_criminal,moderate,major,experienced,119,magistrate,378,48,Delhi,2017,acquittal,Legal case involving serious_criminal matter under section 378,IPC-378
+CASE-2024-0477,consumer,weak,minor,junior,42,high_court,279,62,Karnataka,2024,acquittal,Legal case involving consumer matter under section 279,IPC-279
+CASE-2023-0478,civil,moderate,major,experienced,107,high_court,341,32,Uttar Pradesh,2023,acquittal,Legal case involving civil matter under section 341,IPC-341
+CASE-2020-0479,property,moderate,minor,none,35,high_court,498,68,Tamil Nadu,2020,acquittal,Legal case involving property matter under section 498,IPC-498
+CASE-2023-0480,labor,strong,minor,experienced,90,high_court,307,33,Maharashtra,2023,settlement,Legal case involving labor matter under section 307,IPC-307
+CASE-2019-0481,labor,weak,none,experienced,62,high_court,354,56,Maharashtra,2019,acquittal,Legal case involving labor matter under section 354,IPC-354
+CASE-2024-0482,consumer,moderate,major,experienced,9,sessions,153,71,Delhi,2024,settlement,Legal case involving consumer matter under section 153,IPC-153
+CASE-2016-0483,civil,weak,none,junior,112,sessions,406,62,Delhi,2016,acquittal,Legal case involving civil matter under section 406,IPC-406
+CASE-2020-0484,consumer,moderate,none,experienced,23,high_court,500,76,Uttar Pradesh,2020,acquittal,Legal case involving consumer matter under section 500,IPC-500
+CASE-2016-0485,serious_criminal,moderate,minor,senior_advocate,93,sessions,376,58,Tamil Nadu,2016,acquittal,Legal case involving serious_criminal matter under section 376,IPC-376
+CASE-2022-0486,property,weak,none,junior,34,high_court,378,82,Delhi,2022,acquittal,Legal case involving property matter under section 378,IPC-378
+CASE-2023-0487,labor,moderate,minor,senior_advocate,96,high_court,120,39,Delhi,2023,acquittal,Legal case involving labor matter under section 120,IPC-120
+CASE-2019-0488,civil,strong,minor,none,8,sessions,279,35,Uttar Pradesh,2019,conviction,Legal case involving civil matter under section 279,IPC-279
+CASE-2017-0489,serious_criminal,strong,minor,senior_advocate,117,high_court,302,61,Maharashtra,2017,settlement,Legal case involving serious_criminal matter under section 302,IPC-302
+CASE-2021-0490,consumer,weak,minor,senior_advocate,24,high_court,406,64,Uttar Pradesh,2021,acquittal,Legal case involving consumer matter under section 406,IPC-406
+CASE-2016-0491,criminal_bailable,strong,minor,junior,103,magistrate,186,44,Delhi,2016,settlement,Legal case involving criminal_bailable matter under section 186,IPC-186
+CASE-2022-0492,criminal_non_bailable,weak,minor,senior_advocate,101,magistrate,120,78,Delhi,2022,acquittal,Legal case involving criminal_non_bailable matter under section 120,IPC-120
+CASE-2024-0493,serious_criminal,moderate,major,none,39,high_court,323,77,Karnataka,2024,acquittal,Legal case involving serious_criminal matter under section 323,IPC-323
+CASE-2015-0494,criminal_non_bailable,moderate,major,none,95,sessions,34,42,Maharashtra,2015,acquittal,Legal case involving criminal_non_bailable matter under section 34,IPC-34
+CASE-2015-0495,consumer,moderate,major,senior_advocate,56,high_court,323,59,Karnataka,2015,acquittal,Legal case involving consumer matter under section 323,IPC-323
+CASE-2021-0496,property,strong,none,experienced,100,magistrate,279,62,Delhi,2021,settlement,Legal case involving property matter under section 279,IPC-279
+CASE-2022-0497,criminal_non_bailable,strong,major,none,110,magistrate,120,59,Karnataka,2022,settlement,Legal case involving criminal_non_bailable matter under section 120,IPC-120
+CASE-2019-0498,criminal_bailable,weak,minor,experienced,26,magistrate,186,77,Maharashtra,2019,acquittal,Legal case involving criminal_bailable matter under section 186,IPC-186
+CASE-2021-0499,criminal_bailable,strong,major,none,50,high_court,34,83,Tamil Nadu,2021,settlement,Legal case involving criminal_bailable matter under section 34,IPC-34
+CASE-2024-0500,serious_criminal,weak,minor,junior,89,high_court,378,48,Karnataka,2024,acquittal,Legal case involving serious_criminal matter under section 378,IPC-378
+CASE-2021-0501,property,moderate,major,senior_advocate,92,sessions,354,76,Maharashtra,2021,acquittal,Legal case involving property matter under section 354,IPC-354
+CASE-2023-0502,civil,weak,major,none,8,magistrate,500,53,Tamil Nadu,2023,settlement,Legal case involving civil matter under section 500,IPC-500
+CASE-2018-0503,criminal_non_bailable,strong,major,junior,44,high_court,406,68,Uttar Pradesh,2018,settlement,Legal case involving criminal_non_bailable matter under section 406,IPC-406
+CASE-2015-0504,criminal_bailable,weak,major,none,104,magistrate,153,51,Tamil Nadu,2015,acquittal,Legal case involving criminal_bailable matter under section 153,IPC-153
+CASE-2017-0505,criminal_bailable,weak,minor,none,92,magistrate,304,62,Tamil Nadu,2017,acquittal,Legal case involving criminal_bailable matter under section 304,IPC-304
+CASE-2024-0506,consumer,weak,major,experienced,47,magistrate,406,81,Uttar Pradesh,2024,acquittal,Legal case involving consumer matter under section 406,IPC-406
+CASE-2019-0507,labor,strong,none,junior,65,high_court,120,31,Maharashtra,2019,settlement,Legal case involving labor matter under section 120,IPC-120
+CASE-2016-0508,criminal_bailable,strong,major,junior,75,magistrate,363,49,Karnataka,2016,settlement,Legal case involving criminal_bailable matter under section 363,IPC-363
+CASE-2024-0509,consumer,moderate,none,experienced,11,magistrate,392,74,Maharashtra,2024,acquittal,Legal case involving consumer matter under section 392,IPC-392
+CASE-2017-0510,property,weak,minor,junior,31,high_court,153,59,Uttar Pradesh,2017,acquittal,Legal case involving property matter under section 153,IPC-153
+CASE-2023-0511,family,moderate,minor,experienced,75,high_court,420,36,Maharashtra,2023,acquittal,Legal case involving family matter under section 420,IPC-420
+CASE-2020-0512,consumer,strong,minor,senior_advocate,28,sessions,498,65,Uttar Pradesh,2020,settlement,Legal case involving consumer matter under section 498,IPC-498
+CASE-2018-0513,consumer,moderate,major,experienced,33,high_court,153,40,Uttar Pradesh,2018,acquittal,Legal case involving consumer matter under section 153,IPC-153
+CASE-2015-0514,labor,moderate,none,junior,29,magistrate,34,35,Tamil Nadu,2015,acquittal,Legal case involving labor matter under section 34,IPC-34
+CASE-2018-0515,property,weak,major,none,98,magistrate,294,78,Karnataka,2018,acquittal,Legal case involving property matter under section 294,IPC-294
+CASE-2018-0516,property,weak,major,junior,114,high_court,363,63,Tamil Nadu,2018,acquittal,Legal case involving property matter under section 363,IPC-363
+CASE-2022-0517,consumer,moderate,minor,junior,3,high_court,323,69,Karnataka,2022,settlement,Legal case involving consumer matter under section 323,IPC-323
+CASE-2017-0518,property,strong,none,experienced,50,high_court,378,48,Uttar Pradesh,2017,settlement,Legal case involving property matter under section 378,IPC-378
+CASE-2021-0519,labor,moderate,none,experienced,4,sessions,279,74,Maharashtra,2021,acquittal,Legal case involving labor matter under section 279,IPC-279
+CASE-2017-0520,consumer,weak,none,experienced,21,sessions,498,59,Maharashtra,2017,acquittal,Legal case involving consumer matter under section 498,IPC-498
+CASE-2023-0521,civil,moderate,none,none,22,sessions,378,42,Uttar Pradesh,2023,acquittal,Legal case involving civil matter under section 378,IPC-378
+CASE-2016-0522,criminal_non_bailable,strong,none,experienced,27,high_court,294,80,Karnataka,2016,settlement,Legal case involving criminal_non_bailable matter under section 294,IPC-294
+CASE-2018-0523,criminal_non_bailable,moderate,none,experienced,22,magistrate,304,45,Delhi,2018,acquittal,Legal case involving criminal_non_bailable matter under section 304,IPC-304
+CASE-2018-0524,civil,strong,none,senior_advocate,13,magistrate,294,53,Maharashtra,2018,settlement,Legal case involving civil matter under section 294,IPC-294
+CASE-2021-0525,civil,moderate,minor,experienced,87,high_court,420,65,Delhi,2021,acquittal,Legal case involving civil matter under section 420,IPC-420
+CASE-2017-0526,serious_criminal,moderate,minor,none,76,high_court,363,37,Uttar Pradesh,2017,acquittal,Legal case involving serious_criminal matter under section 363,IPC-363
+CASE-2024-0527,criminal_bailable,strong,major,none,112,sessions,120,50,Tamil Nadu,2024,settlement,Legal case involving criminal_bailable matter under section 120,IPC-120
+CASE-2021-0528,property,moderate,major,experienced,66,magistrate,186,48,Delhi,2021,acquittal,Legal case involving property matter under section 186,IPC-186
+CASE-2022-0529,labor,strong,minor,junior,110,sessions,363,47,Maharashtra,2022,settlement,Legal case involving labor matter under section 363,IPC-363
+CASE-2022-0530,serious_criminal,moderate,none,junior,44,high_court,420,38,Delhi,2022,acquittal,Legal case involving serious_criminal matter under section 420,IPC-420
+CASE-2018-0531,criminal_non_bailable,strong,minor,experienced,56,high_court,406,48,Delhi,2018,settlement,Legal case involving criminal_non_bailable matter under section 406,IPC-406
+CASE-2015-0532,criminal_non_bailable,weak,none,junior,30,magistrate,307,32,Uttar Pradesh,2015,acquittal,Legal case involving criminal_non_bailable matter under section 307,IPC-307
+CASE-2020-0533,civil,strong,none,junior,100,high_court,406,42,Uttar Pradesh,2020,settlement,Legal case involving civil matter under section 406,IPC-406
+CASE-2022-0534,family,moderate,minor,none,16,magistrate,120,80,Maharashtra,2022,settlement,Legal case involving family matter under section 120,IPC-120
+CASE-2024-0535,family,weak,major,senior_advocate,30,magistrate,498,82,Uttar Pradesh,2024,acquittal,Legal case involving family matter under section 498,IPC-498
+CASE-2018-0536,criminal_non_bailable,weak,major,junior,95,sessions,304,45,Delhi,2018,acquittal,Legal case involving criminal_non_bailable matter under section 304,IPC-304
+CASE-2023-0537,property,strong,minor,junior,51,magistrate,186,69,Delhi,2023,settlement,Legal case involving property matter under section 186,IPC-186
+CASE-2019-0538,family,moderate,none,experienced,12,magistrate,279,63,Karnataka,2019,acquittal,Legal case involving family matter under section 279,IPC-279
+CASE-2017-0539,consumer,strong,minor,none,110,magistrate,420,73,Delhi,2017,settlement,Legal case involving consumer matter under section 420,IPC-420
+CASE-2024-0540,consumer,strong,minor,junior,33,sessions,120,54,Karnataka,2024,settlement,Legal case involving consumer matter under section 120,IPC-120
+CASE-2018-0541,criminal_non_bailable,strong,major,none,28,high_court,341,40,Maharashtra,2018,settlement,Legal case involving criminal_non_bailable matter under section 341,IPC-341
+CASE-2022-0542,criminal_bailable,moderate,none,junior,82,sessions,302,31,Delhi,2022,acquittal,Legal case involving criminal_bailable matter under section 302,IPC-302
+CASE-2022-0543,consumer,strong,major,experienced,99,sessions,376,62,Delhi,2022,settlement,Legal case involving consumer matter under section 376,IPC-376
+CASE-2020-0544,property,weak,none,none,72,sessions,120,30,Delhi,2020,acquittal,Legal case involving property matter under section 120,IPC-120
+CASE-2020-0545,labor,moderate,major,junior,106,high_court,500,55,Karnataka,2020,acquittal,Legal case involving labor matter under section 500,IPC-500
+CASE-2015-0546,consumer,moderate,minor,experienced,94,high_court,186,64,Tamil Nadu,2015,acquittal,Legal case involving consumer matter under section 186,IPC-186
+CASE-2015-0547,labor,moderate,none,senior_advocate,114,high_court,406,74,Tamil Nadu,2015,acquittal,Legal case involving labor matter under section 406,IPC-406
+CASE-2017-0548,property,weak,none,junior,69,magistrate,378,41,Delhi,2017,acquittal,Legal case involving property matter under section 378,IPC-378
+CASE-2018-0549,civil,moderate,major,experienced,35,magistrate,378,47,Uttar Pradesh,2018,acquittal,Legal case involving civil matter under section 378,IPC-378
+CASE-2020-0550,serious_criminal,weak,minor,senior_advocate,56,sessions,304,53,Karnataka,2020,acquittal,Legal case involving serious_criminal matter under section 304,IPC-304
+CASE-2023-0551,serious_criminal,moderate,major,experienced,88,high_court,392,31,Delhi,2023,acquittal,Legal case involving serious_criminal matter under section 392,IPC-392
+CASE-2017-0552,criminal_non_bailable,moderate,minor,none,27,magistrate,378,73,Uttar Pradesh,2017,acquittal,Legal case involving criminal_non_bailable matter under section 378,IPC-378
+CASE-2018-0553,criminal_non_bailable,weak,minor,none,61,sessions,406,56,Delhi,2018,acquittal,Legal case involving criminal_non_bailable matter under section 406,IPC-406
+CASE-2023-0554,criminal_non_bailable,strong,minor,none,48,high_court,323,50,Tamil Nadu,2023,settlement,Legal case involving criminal_non_bailable matter under section 323,IPC-323
+CASE-2022-0555,serious_criminal,moderate,major,experienced,69,high_court,341,76,Tamil Nadu,2022,acquittal,Legal case involving serious_criminal matter under section 341,IPC-341
+CASE-2016-0556,civil,strong,major,junior,22,high_court,376,65,Maharashtra,2016,conviction,Legal case involving civil matter under section 376,IPC-376
+CASE-2018-0557,serious_criminal,moderate,minor,senior_advocate,3,high_court,34,71,Delhi,2018,acquittal,Legal case involving serious_criminal matter under section 34,IPC-34
+CASE-2021-0558,criminal_non_bailable,strong,none,senior_advocate,12,sessions,406,47,Maharashtra,2021,settlement,Legal case involving criminal_non_bailable matter under section 406,IPC-406
+CASE-2016-0559,criminal_bailable,weak,none,experienced,82,sessions,392,45,Karnataka,2016,acquittal,Legal case involving criminal_bailable matter under section 392,IPC-392
+CASE-2023-0560,criminal_non_bailable,moderate,major,experienced,108,magistrate,378,66,Maharashtra,2023,acquittal,Legal case involving criminal_non_bailable matter under section 378,IPC-378
+CASE-2019-0561,criminal_bailable,strong,none,none,24,sessions,500,57,Uttar Pradesh,2019,settlement,Legal case involving criminal_bailable matter under section 500,IPC-500
+CASE-2020-0562,civil,moderate,minor,experienced,64,sessions,323,75,Karnataka,2020,acquittal,Legal case involving civil matter under section 323,IPC-323
+CASE-2023-0563,labor,weak,major,junior,80,magistrate,354,80,Delhi,2023,acquittal,Legal case involving labor matter under section 354,IPC-354
+CASE-2022-0564,criminal_non_bailable,strong,minor,junior,63,magistrate,186,77,Uttar Pradesh,2022,settlement,Legal case involving criminal_non_bailable matter under section 186,IPC-186
+CASE-2023-0565,property,strong,minor,senior_advocate,99,high_court,341,75,Uttar Pradesh,2023,settlement,Legal case involving property matter under section 341,IPC-341
+CASE-2015-0566,serious_criminal,weak,major,none,44,magistrate,498,35,Delhi,2015,acquittal,Legal case involving serious_criminal matter under section 498,IPC-498
+CASE-2018-0567,criminal_bailable,weak,none,junior,15,magistrate,279,55,Uttar Pradesh,2018,acquittal,Legal case involving criminal_bailable matter under section 279,IPC-279
+CASE-2016-0568,civil,strong,minor,junior,117,high_court,294,42,Delhi,2016,settlement,Legal case involving civil matter under section 294,IPC-294
+CASE-2019-0569,criminal_bailable,weak,major,none,113,sessions,354,64,Karnataka,2019,acquittal,Legal case involving criminal_bailable matter under section 354,IPC-354
+CASE-2022-0570,criminal_bailable,moderate,major,senior_advocate,2,sessions,279,32,Tamil Nadu,2022,acquittal,Legal case involving criminal_bailable matter under section 279,IPC-279
+CASE-2015-0571,serious_criminal,moderate,major,junior,99,magistrate,354,73,Uttar Pradesh,2015,acquittal,Legal case involving serious_criminal matter under section 354,IPC-354
+CASE-2016-0572,family,strong,minor,junior,32,high_court,376,62,Delhi,2016,settlement,Legal case involving family matter under section 376,IPC-376
+CASE-2022-0573,serious_criminal,moderate,minor,senior_advocate,110,sessions,307,35,Uttar Pradesh,2022,acquittal,Legal case involving serious_criminal matter under section 307,IPC-307
+CASE-2015-0574,family,weak,minor,junior,92,high_court,341,63,Delhi,2015,acquittal,Legal case involving family matter under section 341,IPC-341
+CASE-2024-0575,serious_criminal,strong,major,junior,117,magistrate,307,64,Delhi,2024,settlement,Legal case involving serious_criminal matter under section 307,IPC-307
+CASE-2020-0576,criminal_bailable,strong,minor,experienced,92,magistrate,500,64,Karnataka,2020,settlement,Legal case involving criminal_bailable matter under section 500,IPC-500
+CASE-2018-0577,property,moderate,major,experienced,21,high_court,302,66,Uttar Pradesh,2018,settlement,Legal case involving property matter under section 302,IPC-302
+CASE-2018-0578,serious_criminal,strong,minor,junior,76,sessions,376,49,Karnataka,2018,settlement,Legal case involving serious_criminal matter under section 376,IPC-376
+CASE-2015-0579,criminal_non_bailable,weak,none,junior,41,sessions,34,73,Karnataka,2015,acquittal,Legal case involving criminal_non_bailable matter under section 34,IPC-34
+CASE-2020-0580,family,strong,major,none,34,sessions,304,47,Karnataka,2020,settlement,Legal case involving family matter under section 304,IPC-304
+CASE-2016-0581,property,strong,major,senior_advocate,111,sessions,34,34,Tamil Nadu,2016,settlement,Legal case involving property matter under section 34,IPC-34
+CASE-2022-0582,serious_criminal,weak,none,senior_advocate,19,high_court,153,47,Karnataka,2022,acquittal,Legal case involving serious_criminal matter under section 153,IPC-153
+CASE-2022-0583,criminal_non_bailable,strong,none,none,70,magistrate,153,47,Karnataka,2022,settlement,Legal case involving criminal_non_bailable matter under section 153,IPC-153
+CASE-2022-0584,civil,weak,minor,none,12,magistrate,406,40,Karnataka,2022,settlement,Legal case involving civil matter under section 406,IPC-406
+CASE-2016-0585,labor,moderate,none,junior,117,sessions,406,49,Uttar Pradesh,2016,acquittal,Legal case involving labor matter under section 406,IPC-406
+CASE-2024-0586,labor,strong,none,junior,5,sessions,376,75,Karnataka,2024,settlement,Legal case involving labor matter under section 376,IPC-376
+CASE-2018-0587,family,weak,major,experienced,86,sessions,120,58,Tamil Nadu,2018,acquittal,Legal case involving family matter under section 120,IPC-120
+CASE-2015-0588,criminal_bailable,moderate,minor,experienced,57,high_court,120,43,Tamil Nadu,2015,acquittal,Legal case involving criminal_bailable matter under section 120,IPC-120
+CASE-2020-0589,criminal_non_bailable,strong,minor,junior,86,magistrate,363,78,Maharashtra,2020,settlement,Legal case involving criminal_non_bailable matter under section 363,IPC-363
+CASE-2022-0590,serious_criminal,moderate,minor,experienced,10,sessions,363,38,Karnataka,2022,settlement,Legal case involving serious_criminal matter under section 363,IPC-363
+CASE-2015-0591,civil,weak,minor,none,86,sessions,294,84,Maharashtra,2015,acquittal,Legal case involving civil matter under section 294,IPC-294
+CASE-2018-0592,serious_criminal,weak,minor,none,55,magistrate,302,32,Delhi,2018,acquittal,Legal case involving serious_criminal matter under section 302,IPC-302
+CASE-2018-0593,civil,strong,major,none,100,high_court,378,40,Tamil Nadu,2018,settlement,Legal case involving civil matter under section 378,IPC-378
+CASE-2019-0594,consumer,strong,minor,experienced,105,high_court,304,58,Tamil Nadu,2019,settlement,Legal case involving consumer matter under section 304,IPC-304
+CASE-2021-0595,property,moderate,major,senior_advocate,109,magistrate,406,45,Karnataka,2021,acquittal,Legal case involving property matter under section 406,IPC-406
+CASE-2015-0596,labor,strong,major,junior,64,sessions,307,78,Karnataka,2015,settlement,Legal case involving labor matter under section 307,IPC-307
+CASE-2024-0597,criminal_non_bailable,moderate,none,senior_advocate,48,high_court,500,79,Uttar Pradesh,2024,acquittal,Legal case involving criminal_non_bailable matter under section 500,IPC-500
+CASE-2019-0598,consumer,weak,minor,junior,61,high_court,294,40,Delhi,2019,acquittal,Legal case involving consumer matter under section 294,IPC-294
+CASE-2024-0599,consumer,strong,minor,senior_advocate,26,magistrate,363,82,Maharashtra,2024,settlement,Legal case involving consumer matter under section 363,IPC-363
+CASE-2018-0600,criminal_bailable,strong,none,none,27,magistrate,420,49,Uttar Pradesh,2018,settlement,Legal case involving criminal_bailable matter under section 420,IPC-420
+CASE-2018-0601,civil,strong,minor,senior_advocate,19,magistrate,304,77,Uttar Pradesh,2018,settlement,Legal case involving civil matter under section 304,IPC-304
+CASE-2016-0602,family,moderate,none,junior,104,high_court,323,40,Uttar Pradesh,2016,acquittal,Legal case involving family matter under section 323,IPC-323
+CASE-2022-0603,criminal_bailable,moderate,none,experienced,76,high_court,498,65,Maharashtra,2022,acquittal,Legal case involving criminal_bailable matter under section 498,IPC-498
+CASE-2017-0604,criminal_bailable,strong,major,none,62,magistrate,392,84,Uttar Pradesh,2017,settlement,Legal case involving criminal_bailable matter under section 392,IPC-392
+CASE-2022-0605,property,weak,major,junior,87,magistrate,307,42,Tamil Nadu,2022,acquittal,Legal case involving property matter under section 307,IPC-307
+CASE-2024-0606,civil,moderate,major,senior_advocate,44,sessions,363,46,Uttar Pradesh,2024,acquittal,Legal case involving civil matter under section 363,IPC-363
+CASE-2020-0607,family,strong,major,senior_advocate,78,high_court,392,78,Delhi,2020,settlement,Legal case involving family matter under section 392,IPC-392
+CASE-2023-0608,labor,moderate,major,none,4,sessions,294,55,Karnataka,2023,settlement,Legal case involving labor matter under section 294,IPC-294
+CASE-2024-0609,property,moderate,major,none,30,sessions,498,57,Karnataka,2024,acquittal,Legal case involving property matter under section 498,IPC-498
+CASE-2021-0610,family,weak,none,junior,69,magistrate,302,70,Karnataka,2021,acquittal,Legal case involving family matter under section 302,IPC-302
+CASE-2019-0611,criminal_non_bailable,strong,none,senior_advocate,52,high_court,376,83,Uttar Pradesh,2019,acquittal,Legal case involving criminal_non_bailable matter under section 376,IPC-376
+CASE-2021-0612,civil,weak,major,junior,45,high_court,378,82,Uttar Pradesh,2021,acquittal,Legal case involving civil matter under section 378,IPC-378
+CASE-2018-0613,family,strong,major,senior_advocate,98,sessions,341,62,Delhi,2018,settlement,Legal case involving family matter under section 341,IPC-341
+CASE-2019-0614,civil,moderate,none,none,103,magistrate,500,45,Maharashtra,2019,acquittal,Legal case involving civil matter under section 500,IPC-500
+CASE-2024-0615,labor,moderate,major,senior_advocate,3,magistrate,302,70,Uttar Pradesh,2024,acquittal,Legal case involving labor matter under section 302,IPC-302
+CASE-2017-0616,criminal_bailable,weak,none,senior_advocate,115,high_court,420,32,Delhi,2017,acquittal,Legal case involving criminal_bailable matter under section 420,IPC-420
+CASE-2022-0617,property,moderate,minor,junior,118,magistrate,307,56,Karnataka,2022,acquittal,Legal case involving property matter under section 307,IPC-307
+CASE-2015-0618,property,weak,major,senior_advocate,13,sessions,153,35,Uttar Pradesh,2015,acquittal,Legal case involving property matter under section 153,IPC-153
+CASE-2015-0619,criminal_bailable,moderate,none,experienced,89,magistrate,406,82,Delhi,2015,acquittal,Legal case involving criminal_bailable matter under section 406,IPC-406
+CASE-2016-0620,family,weak,none,experienced,92,magistrate,304,79,Maharashtra,2016,acquittal,Legal case involving family matter under section 304,IPC-304
+CASE-2017-0621,consumer,moderate,none,junior,66,high_court,186,55,Maharashtra,2017,acquittal,Legal case involving consumer matter under section 186,IPC-186
+CASE-2022-0622,labor,moderate,major,senior_advocate,68,magistrate,376,83,Tamil Nadu,2022,acquittal,Legal case involving labor matter under section 376,IPC-376
+CASE-2020-0623,serious_criminal,strong,none,experienced,48,high_court,406,43,Delhi,2020,settlement,Legal case involving serious_criminal matter under section 406,IPC-406
+CASE-2023-0624,consumer,strong,minor,none,48,magistrate,500,34,Tamil Nadu,2023,settlement,Legal case involving consumer matter under section 500,IPC-500
+CASE-2023-0625,labor,moderate,minor,junior,71,sessions,363,74,Uttar Pradesh,2023,acquittal,Legal case involving labor matter under section 363,IPC-363
+CASE-2019-0626,labor,strong,major,senior_advocate,65,sessions,186,52,Maharashtra,2019,settlement,Legal case involving labor matter under section 186,IPC-186
+CASE-2016-0627,civil,strong,minor,junior,10,magistrate,120,42,Uttar Pradesh,2016,conviction,Legal case involving civil matter under section 120,IPC-120
+CASE-2021-0628,criminal_non_bailable,strong,none,experienced,113,sessions,279,47,Karnataka,2021,settlement,Legal case involving criminal_non_bailable matter under section 279,IPC-279
+CASE-2023-0629,civil,moderate,minor,junior,60,sessions,406,64,Karnataka,2023,acquittal,Legal case involving civil matter under section 406,IPC-406
+CASE-2019-0630,civil,moderate,minor,junior,87,sessions,341,80,Maharashtra,2019,acquittal,Legal case involving civil matter under section 341,IPC-341
+CASE-2023-0631,property,weak,minor,senior_advocate,30,high_court,294,66,Delhi,2023,acquittal,Legal case involving property matter under section 294,IPC-294
+CASE-2016-0632,labor,moderate,minor,experienced,85,magistrate,120,83,Delhi,2016,acquittal,Legal case involving labor matter under section 120,IPC-120
+CASE-2018-0633,family,weak,none,experienced,29,sessions,378,48,Delhi,2018,acquittal,Legal case involving family matter under section 378,IPC-378
+CASE-2016-0634,property,weak,major,senior_advocate,57,high_court,294,62,Karnataka,2016,acquittal,Legal case involving property matter under section 294,IPC-294
+CASE-2019-0635,criminal_non_bailable,weak,none,senior_advocate,6,magistrate,120,77,Delhi,2019,acquittal,Legal case involving criminal_non_bailable matter under section 120,IPC-120
+CASE-2017-0636,labor,moderate,none,none,54,magistrate,376,48,Maharashtra,2017,acquittal,Legal case involving labor matter under section 376,IPC-376
+CASE-2019-0637,family,weak,major,junior,99,high_court,279,31,Delhi,2019,acquittal,Legal case involving family matter under section 279,IPC-279
+CASE-2016-0638,criminal_bailable,weak,none,experienced,41,high_court,392,49,Tamil Nadu,2016,acquittal,Legal case involving criminal_bailable matter under section 392,IPC-392
+CASE-2020-0639,civil,moderate,minor,junior,7,sessions,120,49,Delhi,2020,settlement,Legal case involving civil matter under section 120,IPC-120
+CASE-2023-0640,civil,weak,minor,senior_advocate,117,sessions,500,58,Uttar Pradesh,2023,acquittal,Legal case involving civil matter under section 500,IPC-500
+CASE-2024-0641,family,strong,major,none,46,magistrate,34,38,Uttar Pradesh,2024,settlement,Legal case involving family matter under section 34,IPC-34
+CASE-2022-0642,criminal_non_bailable,strong,major,none,61,high_court,323,54,Uttar Pradesh,2022,settlement,Legal case involving criminal_non_bailable matter under section 323,IPC-323
+CASE-2024-0643,serious_criminal,weak,major,senior_advocate,74,magistrate,186,65,Karnataka,2024,acquittal,Legal case involving serious_criminal matter under section 186,IPC-186
+CASE-2019-0644,labor,moderate,major,experienced,103,sessions,354,80,Uttar Pradesh,2019,acquittal,Legal case involving labor matter under section 354,IPC-354
+CASE-2022-0645,labor,moderate,major,junior,115,sessions,500,63,Uttar Pradesh,2022,acquittal,Legal case involving labor matter under section 500,IPC-500
+CASE-2015-0646,labor,moderate,major,experienced,31,sessions,304,75,Maharashtra,2015,acquittal,Legal case involving labor matter under section 304,IPC-304
+CASE-2015-0647,criminal_bailable,moderate,none,senior_advocate,71,sessions,34,47,Tamil Nadu,2015,acquittal,Legal case involving criminal_bailable matter under section 34,IPC-34
+CASE-2020-0648,labor,strong,none,none,107,sessions,341,36,Delhi,2020,settlement,Legal case involving labor matter under section 341,IPC-341
+CASE-2017-0649,civil,strong,minor,senior_advocate,59,high_court,500,72,Uttar Pradesh,2017,settlement,Legal case involving civil matter under section 500,IPC-500
+CASE-2022-0650,criminal_non_bailable,strong,major,none,116,sessions,279,59,Uttar Pradesh,2022,settlement,Legal case involving criminal_non_bailable matter under section 279,IPC-279
+CASE-2021-0651,labor,moderate,none,none,5,high_court,302,77,Maharashtra,2021,acquittal,Legal case involving labor matter under section 302,IPC-302
+CASE-2019-0652,property,strong,none,none,56,high_court,323,79,Karnataka,2019,settlement,Legal case involving property matter under section 323,IPC-323
+CASE-2018-0653,criminal_non_bailable,moderate,major,junior,34,high_court,341,65,Karnataka,2018,acquittal,Legal case involving criminal_non_bailable matter under section 341,IPC-341
+CASE-2024-0654,family,weak,none,experienced,86,sessions,406,76,Delhi,2024,acquittal,Legal case involving family matter under section 406,IPC-406
+CASE-2024-0655,labor,strong,none,none,73,high_court,354,70,Karnataka,2024,settlement,Legal case involving labor matter under section 354,IPC-354
+CASE-2024-0656,family,moderate,major,junior,96,high_court,406,45,Delhi,2024,acquittal,Legal case involving family matter under section 406,IPC-406
+CASE-2016-0657,serious_criminal,strong,major,senior_advocate,49,high_court,354,71,Uttar Pradesh,2016,settlement,Legal case involving serious_criminal matter under section 354,IPC-354
+CASE-2024-0658,consumer,weak,minor,none,66,high_court,500,80,Uttar Pradesh,2024,acquittal,Legal case involving consumer matter under section 500,IPC-500
+CASE-2024-0659,consumer,moderate,minor,none,9,high_court,294,67,Delhi,2024,settlement,Legal case involving consumer matter under section 294,IPC-294
+CASE-2018-0660,criminal_bailable,moderate,none,none,102,magistrate,378,67,Uttar Pradesh,2018,acquittal,Legal case involving criminal_bailable matter under section 378,IPC-378
+CASE-2020-0661,consumer,moderate,major,experienced,119,magistrate,153,32,Delhi,2020,acquittal,Legal case involving consumer matter under section 153,IPC-153
+CASE-2018-0662,criminal_bailable,strong,major,junior,57,magistrate,153,52,Tamil Nadu,2018,settlement,Legal case involving criminal_bailable matter under section 153,IPC-153
+CASE-2020-0663,civil,moderate,minor,junior,91,sessions,294,34,Delhi,2020,acquittal,Legal case involving civil matter under section 294,IPC-294
+CASE-2022-0664,civil,moderate,minor,senior_advocate,42,sessions,500,44,Karnataka,2022,acquittal,Legal case involving civil matter under section 500,IPC-500
+CASE-2023-0665,criminal_non_bailable,strong,minor,none,14,sessions,378,79,Uttar Pradesh,2023,conviction,Legal case involving criminal_non_bailable matter under section 378,IPC-378
+CASE-2022-0666,family,strong,major,none,50,high_court,120,37,Karnataka,2022,settlement,Legal case involving family matter under section 120,IPC-120
+CASE-2019-0667,property,weak,major,senior_advocate,67,magistrate,186,71,Karnataka,2019,acquittal,Legal case involving property matter under section 186,IPC-186
+CASE-2020-0668,family,strong,none,junior,47,high_court,420,65,Tamil Nadu,2020,settlement,Legal case involving family matter under section 420,IPC-420
+CASE-2024-0669,criminal_bailable,weak,none,none,85,sessions,34,36,Delhi,2024,acquittal,Legal case involving criminal_bailable matter under section 34,IPC-34
+CASE-2022-0670,serious_criminal,moderate,none,none,51,magistrate,420,71,Maharashtra,2022,acquittal,Legal case involving serious_criminal matter under section 420,IPC-420
+CASE-2015-0671,criminal_non_bailable,strong,minor,junior,31,sessions,420,66,Uttar Pradesh,2015,settlement,Legal case involving criminal_non_bailable matter under section 420,IPC-420
+CASE-2022-0672,labor,strong,major,junior,55,magistrate,323,61,Tamil Nadu,2022,settlement,Legal case involving labor matter under section 323,IPC-323
+CASE-2023-0673,labor,weak,major,experienced,23,magistrate,304,42,Maharashtra,2023,settlement,Legal case involving labor matter under section 304,IPC-304
+CASE-2020-0674,criminal_bailable,moderate,none,junior,32,sessions,304,46,Karnataka,2020,acquittal,Legal case involving criminal_bailable matter under section 304,IPC-304
+CASE-2024-0675,civil,moderate,major,senior_advocate,32,high_court,302,76,Uttar Pradesh,2024,acquittal,Legal case involving civil matter under section 302,IPC-302
+CASE-2024-0676,civil,moderate,major,senior_advocate,32,magistrate,34,43,Tamil Nadu,2024,acquittal,Legal case involving civil matter under section 34,IPC-34
+CASE-2019-0677,labor,strong,none,none,30,magistrate,363,63,Delhi,2019,settlement,Legal case involving labor matter under section 363,IPC-363
+CASE-2023-0678,consumer,moderate,minor,senior_advocate,107,sessions,392,38,Uttar Pradesh,2023,acquittal,Legal case involving consumer matter under section 392,IPC-392
+CASE-2015-0679,criminal_non_bailable,moderate,none,experienced,36,high_court,406,78,Tamil Nadu,2015,acquittal,Legal case involving criminal_non_bailable matter under section 406,IPC-406
+CASE-2016-0680,family,weak,major,junior,112,high_court,341,74,Tamil Nadu,2016,acquittal,Legal case involving family matter under section 341,IPC-341
+CASE-2017-0681,serious_criminal,strong,major,junior,14,high_court,120,73,Karnataka,2017,conviction,Legal case involving serious_criminal matter under section 120,IPC-120
+CASE-2018-0682,consumer,moderate,none,junior,21,magistrate,354,71,Tamil Nadu,2018,acquittal,Legal case involving consumer matter under section 354,IPC-354
+CASE-2021-0683,property,weak,minor,junior,77,sessions,34,38,Tamil Nadu,2021,acquittal,Legal case involving property matter under section 34,IPC-34
+CASE-2016-0684,criminal_non_bailable,moderate,none,junior,60,magistrate,304,76,Karnataka,2016,acquittal,Legal case involving criminal_non_bailable matter under section 304,IPC-304
+CASE-2020-0685,property,strong,major,none,76,sessions,34,45,Maharashtra,2020,settlement,Legal case involving property matter under section 34,IPC-34
+CASE-2018-0686,family,moderate,major,experienced,86,magistrate,354,55,Karnataka,2018,acquittal,Legal case involving family matter under section 354,IPC-354
+CASE-2015-0687,criminal_non_bailable,weak,none,none,75,high_court,500,74,Maharashtra,2015,acquittal,Legal case involving criminal_non_bailable matter under section 500,IPC-500
+CASE-2015-0688,consumer,strong,major,none,74,magistrate,354,62,Karnataka,2015,settlement,Legal case involving consumer matter under section 354,IPC-354
+CASE-2023-0689,family,weak,major,senior_advocate,92,sessions,341,79,Delhi,2023,acquittal,Legal case involving family matter under section 341,IPC-341
+CASE-2021-0690,criminal_non_bailable,moderate,minor,senior_advocate,82,high_court,279,43,Karnataka,2021,acquittal,Legal case involving criminal_non_bailable matter under section 279,IPC-279
+CASE-2024-0691,civil,weak,none,senior_advocate,115,high_court,304,49,Delhi,2024,acquittal,Legal case involving civil matter under section 304,IPC-304
+CASE-2019-0692,consumer,moderate,major,none,53,sessions,376,79,Delhi,2019,acquittal,Legal case involving consumer matter under section 376,IPC-376
+CASE-2022-0693,family,strong,minor,junior,90,high_court,498,50,Maharashtra,2022,settlement,Legal case involving family matter under section 498,IPC-498
+CASE-2024-0694,consumer,moderate,minor,junior,80,magistrate,34,32,Uttar Pradesh,2024,acquittal,Legal case involving consumer matter under section 34,IPC-34
+CASE-2023-0695,civil,strong,major,junior,40,magistrate,302,71,Uttar Pradesh,2023,settlement,Legal case involving civil matter under section 302,IPC-302
+CASE-2019-0696,civil,moderate,minor,senior_advocate,117,magistrate,341,47,Uttar Pradesh,2019,acquittal,Legal case involving civil matter under section 341,IPC-341
+CASE-2022-0697,civil,weak,minor,senior_advocate,86,high_court,376,80,Tamil Nadu,2022,acquittal,Legal case involving civil matter under section 376,IPC-376
+CASE-2019-0698,property,moderate,none,none,25,sessions,354,34,Maharashtra,2019,acquittal,Legal case involving property matter under section 354,IPC-354
+CASE-2016-0699,property,weak,major,senior_advocate,96,magistrate,307,48,Tamil Nadu,2016,acquittal,Legal case involving property matter under section 307,IPC-307
+CASE-2019-0700,labor,strong,major,senior_advocate,58,magistrate,378,81,Uttar Pradesh,2019,settlement,Legal case involving labor matter under section 378,IPC-378
+CASE-2019-0701,civil,strong,minor,junior,86,high_court,294,37,Maharashtra,2019,settlement,Legal case involving civil matter under section 294,IPC-294
+CASE-2023-0702,criminal_bailable,weak,none,experienced,50,magistrate,304,65,Maharashtra,2023,acquittal,Legal case involving criminal_bailable matter under section 304,IPC-304
+CASE-2023-0703,property,moderate,major,experienced,22,sessions,378,60,Tamil Nadu,2023,settlement,Legal case involving property matter under section 378,IPC-378
+CASE-2016-0704,criminal_non_bailable,strong,minor,experienced,46,sessions,420,39,Uttar Pradesh,2016,settlement,Legal case involving criminal_non_bailable matter under section 420,IPC-420
+CASE-2024-0705,property,strong,minor,senior_advocate,109,sessions,186,59,Uttar Pradesh,2024,settlement,Legal case involving property matter under section 186,IPC-186
+CASE-2019-0706,consumer,weak,major,junior,85,high_court,354,40,Delhi,2019,acquittal,Legal case involving consumer matter under section 354,IPC-354
+CASE-2021-0707,civil,moderate,none,experienced,74,magistrate,376,82,Tamil Nadu,2021,acquittal,Legal case involving civil matter under section 376,IPC-376
+CASE-2017-0708,serious_criminal,weak,none,none,54,magistrate,341,72,Delhi,2017,acquittal,Legal case involving serious_criminal matter under section 341,IPC-341
+CASE-2020-0709,property,weak,minor,experienced,73,sessions,354,44,Tamil Nadu,2020,acquittal,Legal case involving property matter under section 354,IPC-354
+CASE-2018-0710,family,moderate,major,none,89,high_court,341,30,Maharashtra,2018,acquittal,Legal case involving family matter under section 341,IPC-341
+CASE-2021-0711,criminal_bailable,moderate,major,senior_advocate,105,sessions,302,39,Uttar Pradesh,2021,acquittal,Legal case involving criminal_bailable matter under section 302,IPC-302
+CASE-2018-0712,criminal_bailable,moderate,major,none,86,sessions,420,70,Maharashtra,2018,acquittal,Legal case involving criminal_bailable matter under section 420,IPC-420
+CASE-2019-0713,civil,strong,none,junior,52,magistrate,376,46,Delhi,2019,settlement,Legal case involving civil matter under section 376,IPC-376
+CASE-2015-0714,property,moderate,none,senior_advocate,83,sessions,376,48,Uttar Pradesh,2015,acquittal,Legal case involving property matter under section 376,IPC-376
+CASE-2017-0715,consumer,moderate,major,experienced,108,sessions,120,77,Tamil Nadu,2017,acquittal,Legal case involving consumer matter under section 120,IPC-120
+CASE-2023-0716,property,weak,minor,experienced,62,sessions,498,62,Maharashtra,2023,acquittal,Legal case involving property matter under section 498,IPC-498
+CASE-2022-0717,criminal_bailable,moderate,major,senior_advocate,67,magistrate,323,58,Maharashtra,2022,acquittal,Legal case involving criminal_bailable matter under section 323,IPC-323
+CASE-2019-0718,criminal_bailable,strong,major,experienced,96,magistrate,153,75,Uttar Pradesh,2019,settlement,Legal case involving criminal_bailable matter under section 153,IPC-153
+CASE-2017-0719,criminal_bailable,weak,minor,junior,18,high_court,406,39,Delhi,2017,settlement,Legal case involving criminal_bailable matter under section 406,IPC-406
+CASE-2020-0720,serious_criminal,moderate,major,junior,92,sessions,500,52,Tamil Nadu,2020,acquittal,Legal case involving serious_criminal matter under section 500,IPC-500
+CASE-2023-0721,consumer,strong,none,senior_advocate,62,magistrate,406,47,Karnataka,2023,acquittal,Legal case involving consumer matter under section 406,IPC-406
+CASE-2019-0722,civil,moderate,none,experienced,92,sessions,323,67,Uttar Pradesh,2019,acquittal,Legal case involving civil matter under section 323,IPC-323
+CASE-2017-0723,civil,weak,none,experienced,97,magistrate,120,65,Tamil Nadu,2017,acquittal,Legal case involving civil matter under section 120,IPC-120
+CASE-2018-0724,criminal_non_bailable,strong,minor,none,43,sessions,392,71,Karnataka,2018,settlement,Legal case involving criminal_non_bailable matter under section 392,IPC-392
+CASE-2015-0725,property,moderate,minor,experienced,113,magistrate,498,39,Karnataka,2015,acquittal,Legal case involving property matter under section 498,IPC-498
+CASE-2019-0726,civil,weak,none,none,13,sessions,186,50,Delhi,2019,acquittal,Legal case involving civil matter under section 186,IPC-186
+CASE-2015-0727,criminal_bailable,strong,major,junior,7,sessions,186,61,Delhi,2015,conviction,Legal case involving criminal_bailable matter under section 186,IPC-186
+CASE-2019-0728,civil,strong,major,none,105,magistrate,392,75,Delhi,2019,settlement,Legal case involving civil matter under section 392,IPC-392
+CASE-2022-0729,family,strong,none,junior,72,sessions,354,79,Tamil Nadu,2022,settlement,Legal case involving family matter under section 354,IPC-354
+CASE-2022-0730,labor,weak,minor,junior,6,high_court,363,64,Delhi,2022,settlement,Legal case involving labor matter under section 363,IPC-363
+CASE-2022-0731,criminal_non_bailable,weak,minor,experienced,107,sessions,500,61,Delhi,2022,acquittal,Legal case involving criminal_non_bailable matter under section 500,IPC-500
+CASE-2020-0732,criminal_non_bailable,strong,major,senior_advocate,18,high_court,304,76,Maharashtra,2020,settlement,Legal case involving criminal_non_bailable matter under section 304,IPC-304
+CASE-2024-0733,serious_criminal,moderate,major,junior,98,magistrate,392,42,Uttar Pradesh,2024,acquittal,Legal case involving serious_criminal matter under section 392,IPC-392
+CASE-2020-0734,labor,weak,major,junior,46,high_court,376,33,Karnataka,2020,acquittal,Legal case involving labor matter under section 376,IPC-376
+CASE-2021-0735,property,weak,none,junior,118,high_court,378,30,Delhi,2021,acquittal,Legal case involving property matter under section 378,IPC-378
+CASE-2023-0736,criminal_non_bailable,strong,minor,none,85,high_court,376,82,Karnataka,2023,settlement,Legal case involving criminal_non_bailable matter under section 376,IPC-376
+CASE-2021-0737,civil,weak,none,experienced,42,high_court,294,30,Karnataka,2021,acquittal,Legal case involving civil matter under section 294,IPC-294
+CASE-2022-0738,criminal_non_bailable,strong,minor,none,6,magistrate,186,36,Delhi,2022,conviction,Legal case involving criminal_non_bailable matter under section 186,IPC-186
+CASE-2019-0739,criminal_non_bailable,weak,major,senior_advocate,39,sessions,307,48,Maharashtra,2019,acquittal,Legal case involving criminal_non_bailable matter under section 307,IPC-307
+CASE-2023-0740,criminal_non_bailable,moderate,minor,none,64,sessions,498,69,Delhi,2023,acquittal,Legal case involving criminal_non_bailable matter under section 498,IPC-498
+CASE-2021-0741,criminal_bailable,moderate,none,experienced,69,magistrate,307,73,Maharashtra,2021,acquittal,Legal case involving criminal_bailable matter under section 307,IPC-307
+CASE-2020-0742,property,moderate,none,none,9,sessions,323,81,Karnataka,2020,acquittal,Legal case involving property matter under section 323,IPC-323
+CASE-2020-0743,labor,strong,none,junior,32,magistrate,392,57,Delhi,2020,settlement,Legal case involving labor matter under section 392,IPC-392
+CASE-2024-0744,criminal_bailable,strong,minor,junior,84,magistrate,294,79,Delhi,2024,settlement,Legal case involving criminal_bailable matter under section 294,IPC-294
+CASE-2018-0745,criminal_bailable,weak,none,senior_advocate,111,magistrate,294,74,Karnataka,2018,acquittal,Legal case involving criminal_bailable matter under section 294,IPC-294
+CASE-2015-0746,labor,weak,minor,none,110,sessions,406,78,Karnataka,2015,acquittal,Legal case involving labor matter under section 406,IPC-406
+CASE-2019-0747,labor,moderate,major,senior_advocate,105,high_court,307,65,Tamil Nadu,2019,acquittal,Legal case involving labor matter under section 307,IPC-307
+CASE-2019-0748,family,moderate,none,experienced,51,magistrate,378,82,Maharashtra,2019,acquittal,Legal case involving family matter under section 378,IPC-378
+CASE-2024-0749,property,weak,minor,none,86,sessions,186,65,Karnataka,2024,acquittal,Legal case involving property matter under section 186,IPC-186
+CASE-2021-0750,labor,moderate,none,none,16,magistrate,354,31,Maharashtra,2021,acquittal,Legal case involving labor matter under section 354,IPC-354
+CASE-2016-0751,family,strong,minor,experienced,34,sessions,500,66,Uttar Pradesh,2016,settlement,Legal case involving family matter under section 500,IPC-500
+CASE-2015-0752,civil,moderate,minor,experienced,11,high_court,498,35,Maharashtra,2015,settlement,Legal case involving civil matter under section 498,IPC-498
+CASE-2016-0753,criminal_bailable,strong,none,junior,106,sessions,34,53,Maharashtra,2016,settlement,Legal case involving criminal_bailable matter under section 34,IPC-34
+CASE-2022-0754,civil,moderate,major,none,27,high_court,153,42,Karnataka,2022,acquittal,Legal case involving civil matter under section 153,IPC-153
+CASE-2017-0755,civil,strong,minor,none,57,sessions,323,52,Maharashtra,2017,settlement,Legal case involving civil matter under section 323,IPC-323
+CASE-2021-0756,labor,moderate,minor,experienced,17,sessions,341,50,Tamil Nadu,2021,settlement,Legal case involving labor matter under section 341,IPC-341
+CASE-2018-0757,criminal_bailable,moderate,major,junior,60,high_court,363,80,Uttar Pradesh,2018,acquittal,Legal case involving criminal_bailable matter under section 363,IPC-363
+CASE-2017-0758,property,moderate,none,experienced,68,sessions,378,51,Maharashtra,2017,acquittal,Legal case involving property matter under section 378,IPC-378
+CASE-2020-0759,property,strong,none,none,26,sessions,307,57,Maharashtra,2020,settlement,Legal case involving property matter under section 307,IPC-307
+CASE-2017-0760,civil,weak,minor,none,72,sessions,378,37,Delhi,2017,acquittal,Legal case involving civil matter under section 378,IPC-378
+CASE-2017-0761,labor,moderate,minor,junior,20,magistrate,378,71,Delhi,2017,settlement,Legal case involving labor matter under section 378,IPC-378
+CASE-2020-0762,criminal_bailable,weak,minor,senior_advocate,112,magistrate,498,35,Delhi,2020,acquittal,Legal case involving criminal_bailable matter under section 498,IPC-498
+CASE-2021-0763,consumer,strong,none,senior_advocate,92,high_court,34,34,Delhi,2021,acquittal,Legal case involving consumer matter under section 34,IPC-34
+CASE-2017-0764,family,moderate,minor,none,65,magistrate,392,72,Karnataka,2017,acquittal,Legal case involving family matter under section 392,IPC-392
+CASE-2020-0765,criminal_bailable,weak,minor,senior_advocate,112,magistrate,307,63,Karnataka,2020,acquittal,Legal case involving criminal_bailable matter under section 307,IPC-307
+CASE-2018-0766,criminal_bailable,moderate,major,senior_advocate,5,high_court,323,63,Karnataka,2018,acquittal,Legal case involving criminal_bailable matter under section 323,IPC-323
+CASE-2023-0767,family,weak,minor,experienced,89,sessions,420,48,Maharashtra,2023,acquittal,Legal case involving family matter under section 420,IPC-420
+CASE-2017-0768,family,strong,major,none,15,high_court,307,35,Uttar Pradesh,2017,conviction,Legal case involving family matter under section 307,IPC-307
+CASE-2019-0769,criminal_bailable,weak,major,none,15,sessions,498,84,Tamil Nadu,2019,settlement,Legal case involving criminal_bailable matter under section 498,IPC-498
+CASE-2020-0770,criminal_bailable,strong,minor,junior,42,sessions,406,74,Tamil Nadu,2020,settlement,Legal case involving criminal_bailable matter under section 406,IPC-406
+CASE-2021-0771,serious_criminal,strong,minor,experienced,19,magistrate,498,83,Delhi,2021,conviction,Legal case involving serious_criminal matter under section 498,IPC-498
+CASE-2015-0772,criminal_bailable,moderate,minor,none,90,high_court,304,81,Maharashtra,2015,acquittal,Legal case involving criminal_bailable matter under section 304,IPC-304
+CASE-2024-0773,criminal_non_bailable,moderate,none,experienced,114,sessions,120,64,Tamil Nadu,2024,acquittal,Legal case involving criminal_non_bailable matter under section 120,IPC-120
+CASE-2020-0774,labor,moderate,major,senior_advocate,10,high_court,392,41,Maharashtra,2020,acquittal,Legal case involving labor matter under section 392,IPC-392
+CASE-2023-0775,civil,strong,minor,junior,86,sessions,294,65,Karnataka,2023,settlement,Legal case involving civil matter under section 294,IPC-294
+CASE-2024-0776,property,strong,none,senior_advocate,90,sessions,500,64,Delhi,2024,acquittal,Legal case involving property matter under section 500,IPC-500
+CASE-2023-0777,civil,moderate,major,experienced,119,magistrate,302,53,Delhi,2023,acquittal,Legal case involving civil matter under section 302,IPC-302
+CASE-2018-0778,criminal_non_bailable,moderate,major,senior_advocate,1,high_court,186,56,Tamil Nadu,2018,acquittal,Legal case involving criminal_non_bailable matter under section 186,IPC-186
+CASE-2019-0779,civil,strong,minor,experienced,118,magistrate,498,55,Maharashtra,2019,settlement,Legal case involving civil matter under section 498,IPC-498
+CASE-2020-0780,property,moderate,none,none,73,sessions,354,48,Uttar Pradesh,2020,acquittal,Legal case involving property matter under section 354,IPC-354
+CASE-2018-0781,serious_criminal,strong,none,senior_advocate,84,high_court,420,31,Delhi,2018,acquittal,Legal case involving serious_criminal matter under section 420,IPC-420
+CASE-2016-0782,criminal_bailable,strong,none,experienced,44,high_court,294,80,Karnataka,2016,settlement,Legal case involving criminal_bailable matter under section 294,IPC-294
+CASE-2019-0783,family,weak,minor,none,69,high_court,498,73,Tamil Nadu,2019,acquittal,Legal case involving family matter under section 498,IPC-498
+CASE-2024-0784,property,strong,major,none,17,high_court,500,66,Uttar Pradesh,2024,conviction,Legal case involving property matter under section 500,IPC-500
+CASE-2019-0785,labor,strong,none,junior,19,sessions,363,38,Uttar Pradesh,2019,settlement,Legal case involving labor matter under section 363,IPC-363
+CASE-2017-0786,family,strong,minor,experienced,62,magistrate,498,35,Tamil Nadu,2017,settlement,Legal case involving family matter under section 498,IPC-498
+CASE-2017-0787,property,strong,minor,experienced,36,magistrate,186,74,Uttar Pradesh,2017,settlement,Legal case involving property matter under section 186,IPC-186
+CASE-2019-0788,criminal_bailable,weak,major,senior_advocate,23,sessions,420,40,Delhi,2019,acquittal,Legal case involving criminal_bailable matter under section 420,IPC-420
+CASE-2022-0789,serious_criminal,weak,minor,junior,6,high_court,279,65,Karnataka,2022,settlement,Legal case involving serious_criminal matter under section 279,IPC-279
+CASE-2020-0790,family,weak,major,none,114,sessions,500,70,Delhi,2020,acquittal,Legal case involving family matter under section 500,IPC-500
+CASE-2015-0791,consumer,moderate,major,none,40,sessions,120,83,Delhi,2015,acquittal,Legal case involving consumer matter under section 120,IPC-120
+CASE-2021-0792,criminal_non_bailable,strong,major,junior,43,high_court,354,43,Tamil Nadu,2021,settlement,Legal case involving criminal_non_bailable matter under section 354,IPC-354
+CASE-2016-0793,civil,strong,major,experienced,20,sessions,294,35,Tamil Nadu,2016,conviction,Legal case involving civil matter under section 294,IPC-294
+CASE-2023-0794,consumer,weak,major,none,29,magistrate,34,74,Tamil Nadu,2023,acquittal,Legal case involving consumer matter under section 34,IPC-34
+CASE-2020-0795,consumer,weak,minor,experienced,36,high_court,304,67,Tamil Nadu,2020,acquittal,Legal case involving consumer matter under section 304,IPC-304
+CASE-2020-0796,property,weak,major,senior_advocate,118,magistrate,376,33,Uttar Pradesh,2020,acquittal,Legal case involving property matter under section 376,IPC-376
+CASE-2019-0797,consumer,moderate,major,none,27,magistrate,120,33,Tamil Nadu,2019,acquittal,Legal case involving consumer matter under section 120,IPC-120
+CASE-2017-0798,criminal_non_bailable,strong,minor,junior,42,sessions,323,72,Tamil Nadu,2017,settlement,Legal case involving criminal_non_bailable matter under section 323,IPC-323
+CASE-2019-0799,family,weak,minor,none,19,high_court,498,34,Karnataka,2019,settlement,Legal case involving family matter under section 498,IPC-498
+CASE-2024-0800,consumer,weak,none,none,79,magistrate,294,35,Delhi,2024,acquittal,Legal case involving consumer matter under section 294,IPC-294
+CASE-2015-0801,labor,moderate,major,experienced,74,magistrate,376,63,Uttar Pradesh,2015,acquittal,Legal case involving labor matter under section 376,IPC-376
+CASE-2018-0802,criminal_bailable,weak,minor,experienced,49,magistrate,406,38,Karnataka,2018,acquittal,Legal case involving criminal_bailable matter under section 406,IPC-406
+CASE-2022-0803,labor,strong,none,none,85,high_court,186,83,Karnataka,2022,settlement,Legal case involving labor matter under section 186,IPC-186
+CASE-2020-0804,criminal_bailable,strong,minor,senior_advocate,45,magistrate,406,49,Tamil Nadu,2020,settlement,Legal case involving criminal_bailable matter under section 406,IPC-406
+CASE-2021-0805,labor,strong,major,none,117,magistrate,378,48,Karnataka,2021,settlement,Legal case involving labor matter under section 378,IPC-378
+CASE-2015-0806,criminal_bailable,moderate,none,experienced,3,magistrate,341,69,Karnataka,2015,acquittal,Legal case involving criminal_bailable matter under section 341,IPC-341
+CASE-2022-0807,civil,weak,minor,junior,85,high_court,120,54,Karnataka,2022,acquittal,Legal case involving civil matter under section 120,IPC-120
+CASE-2016-0808,property,moderate,minor,none,87,magistrate,34,62,Tamil Nadu,2016,acquittal,Legal case involving property matter under section 34,IPC-34
+CASE-2019-0809,labor,strong,minor,none,8,magistrate,279,41,Karnataka,2019,conviction,Legal case involving labor matter under section 279,IPC-279
+CASE-2024-0810,civil,weak,major,senior_advocate,101,high_court,498,57,Karnataka,2024,acquittal,Legal case involving civil matter under section 498,IPC-498
+CASE-2023-0811,criminal_non_bailable,weak,major,experienced,96,sessions,186,45,Uttar Pradesh,2023,acquittal,Legal case involving criminal_non_bailable matter under section 186,IPC-186
+CASE-2020-0812,property,moderate,minor,junior,70,magistrate,341,48,Uttar Pradesh,2020,acquittal,Legal case involving property matter under section 341,IPC-341
+CASE-2022-0813,civil,moderate,none,senior_advocate,12,sessions,354,45,Maharashtra,2022,acquittal,Legal case involving civil matter under section 354,IPC-354
+CASE-2020-0814,family,moderate,minor,junior,79,sessions,304,51,Tamil Nadu,2020,acquittal,Legal case involving family matter under section 304,IPC-304
+CASE-2021-0815,property,moderate,major,none,114,sessions,323,81,Uttar Pradesh,2021,acquittal,Legal case involving property matter under section 323,IPC-323
+CASE-2023-0816,civil,weak,minor,experienced,48,magistrate,302,57,Maharashtra,2023,acquittal,Legal case involving civil matter under section 302,IPC-302
+CASE-2015-0817,civil,moderate,minor,none,20,sessions,500,60,Uttar Pradesh,2015,settlement,Legal case involving civil matter under section 500,IPC-500
+CASE-2024-0818,criminal_non_bailable,moderate,major,none,36,magistrate,420,77,Tamil Nadu,2024,acquittal,Legal case involving criminal_non_bailable matter under section 420,IPC-420
+CASE-2018-0819,property,moderate,major,senior_advocate,72,sessions,406,41,Tamil Nadu,2018,acquittal,Legal case involving property matter under section 406,IPC-406
+CASE-2020-0820,labor,moderate,major,experienced,41,sessions,406,46,Uttar Pradesh,2020,acquittal,Legal case involving labor matter under section 406,IPC-406
+CASE-2019-0821,criminal_bailable,moderate,major,none,75,sessions,279,50,Delhi,2019,acquittal,Legal case involving criminal_bailable matter under section 279,IPC-279
+CASE-2016-0822,civil,weak,minor,none,62,sessions,279,58,Delhi,2016,acquittal,Legal case involving civil matter under section 279,IPC-279
+CASE-2018-0823,criminal_non_bailable,strong,none,experienced,15,sessions,500,74,Tamil Nadu,2018,settlement,Legal case involving criminal_non_bailable matter under section 500,IPC-500
+CASE-2016-0824,civil,moderate,major,experienced,64,magistrate,378,84,Uttar Pradesh,2016,acquittal,Legal case involving civil matter under section 378,IPC-378
+CASE-2019-0825,criminal_bailable,strong,minor,experienced,106,magistrate,500,68,Uttar Pradesh,2019,settlement,Legal case involving criminal_bailable matter under section 500,IPC-500
+CASE-2016-0826,family,moderate,minor,senior_advocate,45,high_court,120,30,Uttar Pradesh,2016,acquittal,Legal case involving family matter under section 120,IPC-120
+CASE-2015-0827,property,weak,major,junior,100,sessions,341,41,Karnataka,2015,acquittal,Legal case involving property matter under section 341,IPC-341
+CASE-2023-0828,civil,weak,minor,senior_advocate,112,sessions,120,51,Karnataka,2023,acquittal,Legal case involving civil matter under section 120,IPC-120
+CASE-2023-0829,civil,weak,major,experienced,48,high_court,378,55,Maharashtra,2023,acquittal,Legal case involving civil matter under section 378,IPC-378
+CASE-2021-0830,consumer,weak,none,senior_advocate,111,magistrate,323,51,Uttar Pradesh,2021,acquittal,Legal case involving consumer matter under section 323,IPC-323
+CASE-2022-0831,criminal_non_bailable,moderate,none,junior,40,high_court,294,58,Maharashtra,2022,acquittal,Legal case involving criminal_non_bailable matter under section 294,IPC-294
+CASE-2016-0832,civil,weak,minor,junior,98,magistrate,153,37,Uttar Pradesh,2016,acquittal,Legal case involving civil matter under section 153,IPC-153
+CASE-2024-0833,serious_criminal,moderate,minor,experienced,25,magistrate,498,63,Delhi,2024,acquittal,Legal case involving serious_criminal matter under section 498,IPC-498
+CASE-2017-0834,labor,strong,minor,none,59,magistrate,294,37,Uttar Pradesh,2017,settlement,Legal case involving labor matter under section 294,IPC-294
+CASE-2022-0835,property,weak,minor,none,37,sessions,341,44,Delhi,2022,acquittal,Legal case involving property matter under section 341,IPC-341
+CASE-2019-0836,property,strong,minor,senior_advocate,74,magistrate,498,40,Uttar Pradesh,2019,settlement,Legal case involving property matter under section 498,IPC-498
+CASE-2018-0837,family,strong,major,junior,87,magistrate,186,73,Karnataka,2018,settlement,Legal case involving family matter under section 186,IPC-186
+CASE-2017-0838,serious_criminal,weak,none,experienced,39,sessions,120,51,Karnataka,2017,acquittal,Legal case involving serious_criminal matter under section 120,IPC-120
+CASE-2021-0839,labor,strong,major,none,83,high_court,304,79,Tamil Nadu,2021,settlement,Legal case involving labor matter under section 304,IPC-304
+CASE-2020-0840,serious_criminal,moderate,major,none,22,sessions,376,71,Maharashtra,2020,settlement,Legal case involving serious_criminal matter under section 376,IPC-376
+CASE-2020-0841,family,strong,minor,experienced,64,high_court,294,39,Uttar Pradesh,2020,settlement,Legal case involving family matter under section 294,IPC-294
+CASE-2015-0842,criminal_non_bailable,moderate,major,none,99,magistrate,307,69,Uttar Pradesh,2015,acquittal,Legal case involving criminal_non_bailable matter under section 307,IPC-307
+CASE-2020-0843,criminal_bailable,moderate,none,senior_advocate,119,magistrate,304,74,Karnataka,2020,acquittal,Legal case involving criminal_bailable matter under section 304,IPC-304
+CASE-2023-0844,family,strong,major,none,80,magistrate,354,38,Uttar Pradesh,2023,settlement,Legal case involving family matter under section 354,IPC-354
+CASE-2017-0845,criminal_non_bailable,moderate,major,senior_advocate,62,high_court,341,51,Tamil Nadu,2017,acquittal,Legal case involving criminal_non_bailable matter under section 341,IPC-341
+CASE-2021-0846,consumer,moderate,minor,none,43,high_court,363,61,Delhi,2021,acquittal,Legal case involving consumer matter under section 363,IPC-363
+CASE-2023-0847,criminal_bailable,moderate,major,junior,28,high_court,500,78,Tamil Nadu,2023,acquittal,Legal case involving criminal_bailable matter under section 500,IPC-500
+CASE-2019-0848,family,weak,none,senior_advocate,23,high_court,120,68,Karnataka,2019,acquittal,Legal case involving family matter under section 120,IPC-120
+CASE-2015-0849,family,weak,major,senior_advocate,32,high_court,120,32,Delhi,2015,acquittal,Legal case involving family matter under section 120,IPC-120
+CASE-2019-0850,labor,strong,major,junior,59,high_court,500,75,Delhi,2019,settlement,Legal case involving labor matter under section 500,IPC-500
+CASE-2018-0851,family,weak,minor,experienced,20,magistrate,498,58,Uttar Pradesh,2018,settlement,Legal case involving family matter under section 498,IPC-498
+CASE-2022-0852,family,moderate,major,junior,114,sessions,34,46,Uttar Pradesh,2022,acquittal,Legal case involving family matter under section 34,IPC-34
+CASE-2020-0853,criminal_bailable,moderate,none,none,64,magistrate,120,60,Uttar Pradesh,2020,acquittal,Legal case involving criminal_bailable matter under section 120,IPC-120
+CASE-2024-0854,criminal_bailable,moderate,minor,none,15,magistrate,294,63,Tamil Nadu,2024,settlement,Legal case involving criminal_bailable matter under section 294,IPC-294
+CASE-2024-0855,criminal_non_bailable,weak,major,junior,113,magistrate,34,62,Maharashtra,2024,acquittal,Legal case involving criminal_non_bailable matter under section 34,IPC-34
+CASE-2021-0856,serious_criminal,moderate,minor,junior,109,sessions,279,46,Uttar Pradesh,2021,acquittal,Legal case involving serious_criminal matter under section 279,IPC-279
+CASE-2015-0857,consumer,strong,major,senior_advocate,101,magistrate,186,34,Uttar Pradesh,2015,settlement,Legal case involving consumer matter under section 186,IPC-186
+CASE-2022-0858,serious_criminal,moderate,none,experienced,101,high_court,420,36,Karnataka,2022,acquittal,Legal case involving serious_criminal matter under section 420,IPC-420
+CASE-2022-0859,criminal_non_bailable,strong,none,experienced,23,high_court,420,53,Maharashtra,2022,settlement,Legal case involving criminal_non_bailable matter under section 420,IPC-420
+CASE-2022-0860,criminal_non_bailable,strong,minor,experienced,35,sessions,294,35,Maharashtra,2022,settlement,Legal case involving criminal_non_bailable matter under section 294,IPC-294
+CASE-2021-0861,family,weak,major,none,112,high_court,307,46,Maharashtra,2021,acquittal,Legal case involving family matter under section 307,IPC-307
+CASE-2016-0862,labor,weak,none,senior_advocate,20,sessions,307,53,Karnataka,2016,acquittal,Legal case involving labor matter under section 307,IPC-307
+CASE-2016-0863,property,weak,minor,experienced,8,magistrate,153,61,Karnataka,2016,settlement,Legal case involving property matter under section 153,IPC-153
+CASE-2022-0864,criminal_non_bailable,strong,major,experienced,57,sessions,307,38,Uttar Pradesh,2022,settlement,Legal case involving criminal_non_bailable matter under section 307,IPC-307
+CASE-2024-0865,civil,weak,major,junior,1,sessions,323,40,Delhi,2024,settlement,Legal case involving civil matter under section 323,IPC-323
+CASE-2020-0866,criminal_non_bailable,weak,none,experienced,55,high_court,120,63,Delhi,2020,acquittal,Legal case involving criminal_non_bailable matter under section 120,IPC-120
+CASE-2017-0867,consumer,strong,major,senior_advocate,81,high_court,186,30,Delhi,2017,settlement,Legal case involving consumer matter under section 186,IPC-186
+CASE-2019-0868,family,moderate,major,none,77,sessions,120,30,Tamil Nadu,2019,acquittal,Legal case involving family matter under section 120,IPC-120
+CASE-2023-0869,serious_criminal,weak,major,experienced,111,high_court,406,36,Maharashtra,2023,acquittal,Legal case involving serious_criminal matter under section 406,IPC-406
+CASE-2022-0870,criminal_non_bailable,strong,major,senior_advocate,65,sessions,307,32,Karnataka,2022,settlement,Legal case involving criminal_non_bailable matter under section 307,IPC-307
+CASE-2017-0871,property,moderate,none,senior_advocate,98,sessions,294,33,Tamil Nadu,2017,acquittal,Legal case involving property matter under section 294,IPC-294
+CASE-2024-0872,serious_criminal,strong,minor,experienced,34,high_court,363,73,Tamil Nadu,2024,settlement,Legal case involving serious_criminal matter under section 363,IPC-363
+CASE-2018-0873,civil,moderate,minor,experienced,102,high_court,392,45,Delhi,2018,acquittal,Legal case involving civil matter under section 392,IPC-392
+CASE-2022-0874,civil,moderate,none,experienced,77,high_court,120,30,Karnataka,2022,acquittal,Legal case involving civil matter under section 120,IPC-120
+CASE-2023-0875,labor,moderate,none,experienced,22,high_court,363,84,Uttar Pradesh,2023,acquittal,Legal case involving labor matter under section 363,IPC-363
+CASE-2022-0876,criminal_non_bailable,weak,none,junior,63,high_court,354,81,Tamil Nadu,2022,acquittal,Legal case involving criminal_non_bailable matter under section 354,IPC-354
+CASE-2022-0877,serious_criminal,weak,none,senior_advocate,103,sessions,120,45,Uttar Pradesh,2022,acquittal,Legal case involving serious_criminal matter under section 120,IPC-120
+CASE-2017-0878,civil,strong,major,junior,49,sessions,120,32,Maharashtra,2017,settlement,Legal case involving civil matter under section 120,IPC-120
+CASE-2017-0879,property,moderate,minor,junior,80,magistrate,294,66,Maharashtra,2017,acquittal,Legal case involving property matter under section 294,IPC-294
+CASE-2016-0880,criminal_bailable,weak,major,none,23,high_court,34,82,Delhi,2016,settlement,Legal case involving criminal_bailable matter under section 34,IPC-34
+CASE-2021-0881,criminal_non_bailable,strong,major,senior_advocate,93,sessions,498,50,Karnataka,2021,settlement,Legal case involving criminal_non_bailable matter under section 498,IPC-498
+CASE-2022-0882,property,moderate,none,none,32,high_court,34,57,Tamil Nadu,2022,acquittal,Legal case involving property matter under section 34,IPC-34
+CASE-2019-0883,criminal_bailable,weak,major,experienced,100,sessions,378,79,Maharashtra,2019,acquittal,Legal case involving criminal_bailable matter under section 378,IPC-378
+CASE-2023-0884,property,moderate,major,none,47,sessions,341,63,Karnataka,2023,acquittal,Legal case involving property matter under section 341,IPC-341
+CASE-2021-0885,labor,strong,minor,experienced,117,high_court,153,67,Tamil Nadu,2021,settlement,Legal case involving labor matter under section 153,IPC-153
+CASE-2016-0886,criminal_non_bailable,moderate,none,none,97,high_court,294,75,Karnataka,2016,acquittal,Legal case involving criminal_non_bailable matter under section 294,IPC-294
+CASE-2019-0887,consumer,strong,minor,senior_advocate,54,high_court,34,63,Karnataka,2019,settlement,Legal case involving consumer matter under section 34,IPC-34
+CASE-2015-0888,property,moderate,none,senior_advocate,26,high_court,376,39,Tamil Nadu,2015,acquittal,Legal case involving property matter under section 376,IPC-376
+CASE-2022-0889,criminal_non_bailable,weak,none,junior,42,sessions,120,43,Karnataka,2022,acquittal,Legal case involving criminal_non_bailable matter under section 120,IPC-120
+CASE-2023-0890,criminal_non_bailable,moderate,minor,none,102,high_court,392,83,Uttar Pradesh,2023,acquittal,Legal case involving criminal_non_bailable matter under section 392,IPC-392
+CASE-2017-0891,labor,strong,major,experienced,88,magistrate,323,68,Uttar Pradesh,2017,settlement,Legal case involving labor matter under section 323,IPC-323
+CASE-2022-0892,family,moderate,major,experienced,47,sessions,302,73,Delhi,2022,acquittal,Legal case involving family matter under section 302,IPC-302
+CASE-2024-0893,criminal_non_bailable,moderate,minor,junior,65,magistrate,323,53,Karnataka,2024,acquittal,Legal case involving criminal_non_bailable matter under section 323,IPC-323
+CASE-2023-0894,criminal_non_bailable,strong,major,junior,29,magistrate,406,31,Karnataka,2023,settlement,Legal case involving criminal_non_bailable matter under section 406,IPC-406
+CASE-2019-0895,property,moderate,minor,none,10,high_court,420,78,Karnataka,2019,settlement,Legal case involving property matter under section 420,IPC-420
+CASE-2022-0896,labor,weak,major,junior,25,sessions,34,62,Uttar Pradesh,2022,acquittal,Legal case involving labor matter under section 34,IPC-34
+CASE-2020-0897,criminal_non_bailable,weak,none,experienced,36,high_court,376,79,Tamil Nadu,2020,acquittal,Legal case involving criminal_non_bailable matter under section 376,IPC-376
+CASE-2021-0898,property,moderate,none,junior,76,magistrate,307,40,Karnataka,2021,acquittal,Legal case involving property matter under section 307,IPC-307
+CASE-2016-0899,labor,weak,major,experienced,42,sessions,363,60,Maharashtra,2016,acquittal,Legal case involving labor matter under section 363,IPC-363
+CASE-2015-0900,criminal_non_bailable,weak,minor,senior_advocate,20,high_court,392,36,Karnataka,2015,acquittal,Legal case involving criminal_non_bailable matter under section 392,IPC-392
+CASE-2016-0901,criminal_bailable,weak,none,junior,50,high_court,279,34,Uttar Pradesh,2016,acquittal,Legal case involving criminal_bailable matter under section 279,IPC-279
+CASE-2022-0902,civil,moderate,major,junior,18,magistrate,304,58,Karnataka,2022,settlement,Legal case involving civil matter under section 304,IPC-304
+CASE-2016-0903,serious_criminal,strong,none,junior,98,sessions,420,65,Karnataka,2016,settlement,Legal case involving serious_criminal matter under section 420,IPC-420
+CASE-2017-0904,criminal_bailable,weak,minor,junior,101,sessions,392,46,Maharashtra,2017,acquittal,Legal case involving criminal_bailable matter under section 392,IPC-392
+CASE-2018-0905,criminal_bailable,moderate,none,experienced,41,magistrate,498,31,Tamil Nadu,2018,acquittal,Legal case involving criminal_bailable matter under section 498,IPC-498
+CASE-2021-0906,labor,weak,major,none,38,sessions,354,57,Delhi,2021,acquittal,Legal case involving labor matter under section 354,IPC-354
+CASE-2023-0907,labor,weak,minor,junior,84,high_court,420,58,Maharashtra,2023,acquittal,Legal case involving labor matter under section 420,IPC-420
+CASE-2015-0908,labor,strong,minor,senior_advocate,1,high_court,120,74,Karnataka,2015,settlement,Legal case involving labor matter under section 120,IPC-120
+CASE-2019-0909,serious_criminal,moderate,minor,experienced,48,magistrate,420,63,Uttar Pradesh,2019,acquittal,Legal case involving serious_criminal matter under section 420,IPC-420
+CASE-2020-0910,labor,strong,none,senior_advocate,70,sessions,420,33,Maharashtra,2020,acquittal,Legal case involving labor matter under section 420,IPC-420
+CASE-2023-0911,criminal_bailable,strong,major,junior,29,magistrate,302,76,Tamil Nadu,2023,settlement,Legal case involving criminal_bailable matter under section 302,IPC-302
+CASE-2016-0912,property,weak,minor,experienced,72,high_court,304,78,Delhi,2016,acquittal,Legal case involving property matter under section 304,IPC-304
+CASE-2023-0913,property,weak,minor,junior,58,sessions,279,62,Tamil Nadu,2023,acquittal,Legal case involving property matter under section 279,IPC-279
+CASE-2021-0914,consumer,moderate,minor,senior_advocate,96,high_court,302,53,Uttar Pradesh,2021,acquittal,Legal case involving consumer matter under section 302,IPC-302
+CASE-2016-0915,civil,weak,major,senior_advocate,101,magistrate,498,82,Delhi,2016,acquittal,Legal case involving civil matter under section 498,IPC-498
+CASE-2024-0916,civil,weak,minor,junior,21,sessions,378,34,Uttar Pradesh,2024,settlement,Legal case involving civil matter under section 378,IPC-378
+CASE-2024-0917,criminal_bailable,strong,none,senior_advocate,88,high_court,120,38,Tamil Nadu,2024,acquittal,Legal case involving criminal_bailable matter under section 120,IPC-120
+CASE-2022-0918,criminal_non_bailable,weak,major,none,112,high_court,363,43,Delhi,2022,acquittal,Legal case involving criminal_non_bailable matter under section 363,IPC-363
+CASE-2018-0919,criminal_bailable,strong,none,junior,39,high_court,279,66,Maharashtra,2018,settlement,Legal case involving criminal_bailable matter under section 279,IPC-279
+CASE-2022-0920,family,weak,minor,none,73,high_court,153,44,Tamil Nadu,2022,acquittal,Legal case involving family matter under section 153,IPC-153
+CASE-2019-0921,family,strong,minor,senior_advocate,86,high_court,294,69,Delhi,2019,settlement,Legal case involving family matter under section 294,IPC-294
+CASE-2024-0922,property,moderate,none,senior_advocate,108,sessions,498,54,Uttar Pradesh,2024,acquittal,Legal case involving property matter under section 498,IPC-498
+CASE-2017-0923,civil,strong,none,experienced,45,high_court,294,53,Maharashtra,2017,settlement,Legal case involving civil matter under section 294,IPC-294
+CASE-2016-0924,consumer,weak,minor,junior,26,magistrate,392,33,Maharashtra,2016,acquittal,Legal case involving consumer matter under section 392,IPC-392
+CASE-2024-0925,labor,moderate,major,none,4,magistrate,378,76,Tamil Nadu,2024,settlement,Legal case involving labor matter under section 378,IPC-378
+CASE-2022-0926,family,weak,major,senior_advocate,72,magistrate,34,40,Karnataka,2022,acquittal,Legal case involving family matter under section 34,IPC-34
+CASE-2020-0927,property,weak,none,senior_advocate,35,high_court,376,46,Tamil Nadu,2020,acquittal,Legal case involving property matter under section 376,IPC-376
+CASE-2023-0928,criminal_bailable,strong,minor,senior_advocate,104,high_court,498,42,Tamil Nadu,2023,settlement,Legal case involving criminal_bailable matter under section 498,IPC-498
+CASE-2015-0929,civil,moderate,none,none,77,high_court,294,36,Karnataka,2015,acquittal,Legal case involving civil matter under section 294,IPC-294
+CASE-2022-0930,serious_criminal,moderate,none,junior,32,magistrate,34,68,Delhi,2022,acquittal,Legal case involving serious_criminal matter under section 34,IPC-34
+CASE-2017-0931,civil,weak,none,none,6,sessions,34,65,Uttar Pradesh,2017,acquittal,Legal case involving civil matter under section 34,IPC-34
+CASE-2020-0932,labor,weak,minor,experienced,46,high_court,120,31,Uttar Pradesh,2020,acquittal,Legal case involving labor matter under section 120,IPC-120
+CASE-2015-0933,criminal_bailable,weak,none,junior,76,sessions,279,75,Maharashtra,2015,acquittal,Legal case involving criminal_bailable matter under section 279,IPC-279
+CASE-2021-0934,consumer,weak,major,junior,27,high_court,279,55,Uttar Pradesh,2021,acquittal,Legal case involving consumer matter under section 279,IPC-279
+CASE-2021-0935,family,strong,none,junior,65,sessions,498,40,Tamil Nadu,2021,settlement,Legal case involving family matter under section 498,IPC-498
+CASE-2015-0936,civil,moderate,minor,experienced,107,high_court,376,51,Delhi,2015,acquittal,Legal case involving civil matter under section 376,IPC-376
+CASE-2019-0937,serious_criminal,weak,minor,experienced,10,sessions,498,35,Tamil Nadu,2019,settlement,Legal case involving serious_criminal matter under section 498,IPC-498
+CASE-2020-0938,family,weak,major,none,9,sessions,34,34,Delhi,2020,settlement,Legal case involving family matter under section 34,IPC-34
+CASE-2021-0939,family,strong,minor,senior_advocate,96,sessions,363,47,Uttar Pradesh,2021,settlement,Legal case involving family matter under section 363,IPC-363
+CASE-2022-0940,consumer,weak,major,none,72,sessions,294,55,Delhi,2022,acquittal,Legal case involving consumer matter under section 294,IPC-294
+CASE-2018-0941,labor,strong,major,none,105,magistrate,294,65,Karnataka,2018,settlement,Legal case involving labor matter under section 294,IPC-294
+CASE-2016-0942,criminal_non_bailable,weak,minor,junior,97,magistrate,341,59,Uttar Pradesh,2016,acquittal,Legal case involving criminal_non_bailable matter under section 341,IPC-341
+CASE-2023-0943,property,strong,none,none,12,sessions,354,80,Uttar Pradesh,2023,settlement,Legal case involving property matter under section 354,IPC-354
+CASE-2015-0944,criminal_non_bailable,strong,major,senior_advocate,3,high_court,378,55,Uttar Pradesh,2015,settlement,Legal case involving criminal_non_bailable matter under section 378,IPC-378
+CASE-2017-0945,family,weak,minor,junior,96,magistrate,341,58,Delhi,2017,acquittal,Legal case involving family matter under section 341,IPC-341
+CASE-2022-0946,civil,strong,minor,none,21,magistrate,378,63,Maharashtra,2022,conviction,Legal case involving civil matter under section 378,IPC-378
+CASE-2015-0947,criminal_non_bailable,strong,minor,senior_advocate,118,sessions,153,35,Tamil Nadu,2015,settlement,Legal case involving criminal_non_bailable matter under section 153,IPC-153
+CASE-2015-0948,criminal_bailable,moderate,none,senior_advocate,113,high_court,500,71,Uttar Pradesh,2015,acquittal,Legal case involving criminal_bailable matter under section 500,IPC-500
+CASE-2021-0949,criminal_bailable,strong,major,junior,71,sessions,153,38,Karnataka,2021,settlement,Legal case involving criminal_bailable matter under section 153,IPC-153
+CASE-2021-0950,family,strong,none,senior_advocate,59,sessions,392,36,Tamil Nadu,2021,acquittal,Legal case involving family matter under section 392,IPC-392
+CASE-2019-0951,civil,moderate,major,junior,93,high_court,120,33,Tamil Nadu,2019,acquittal,Legal case involving civil matter under section 120,IPC-120
+CASE-2015-0952,consumer,moderate,minor,experienced,46,magistrate,363,37,Karnataka,2015,acquittal,Legal case involving consumer matter under section 363,IPC-363
+CASE-2019-0953,consumer,moderate,minor,none,98,magistrate,392,65,Delhi,2019,acquittal,Legal case involving consumer matter under section 392,IPC-392
+CASE-2020-0954,civil,moderate,minor,senior_advocate,69,magistrate,392,80,Delhi,2020,acquittal,Legal case involving civil matter under section 392,IPC-392
+CASE-2016-0955,criminal_bailable,weak,minor,senior_advocate,97,high_court,153,38,Tamil Nadu,2016,acquittal,Legal case involving criminal_bailable matter under section 153,IPC-153
+CASE-2016-0956,serious_criminal,strong,major,none,45,high_court,153,51,Uttar Pradesh,2016,settlement,Legal case involving serious_criminal matter under section 153,IPC-153
+CASE-2018-0957,civil,strong,none,none,71,magistrate,500,35,Delhi,2018,settlement,Legal case involving civil matter under section 500,IPC-500
+CASE-2020-0958,property,weak,none,experienced,35,high_court,279,35,Delhi,2020,acquittal,Legal case involving property matter under section 279,IPC-279
+CASE-2019-0959,property,moderate,major,none,89,high_court,294,34,Maharashtra,2019,acquittal,Legal case involving property matter under section 294,IPC-294
+CASE-2023-0960,civil,strong,minor,experienced,83,magistrate,363,32,Karnataka,2023,settlement,Legal case involving civil matter under section 363,IPC-363
+CASE-2022-0961,consumer,weak,major,none,112,high_court,34,51,Tamil Nadu,2022,acquittal,Legal case involving consumer matter under section 34,IPC-34
+CASE-2023-0962,family,moderate,major,none,16,magistrate,153,56,Delhi,2023,settlement,Legal case involving family matter under section 153,IPC-153
+CASE-2024-0963,criminal_non_bailable,weak,minor,junior,68,high_court,500,50,Karnataka,2024,acquittal,Legal case involving criminal_non_bailable matter under section 500,IPC-500
+CASE-2022-0964,family,weak,major,none,96,magistrate,302,72,Tamil Nadu,2022,acquittal,Legal case involving family matter under section 302,IPC-302
+CASE-2016-0965,family,strong,major,senior_advocate,43,magistrate,34,48,Tamil Nadu,2016,settlement,Legal case involving family matter under section 34,IPC-34
+CASE-2021-0966,civil,weak,major,senior_advocate,100,high_court,420,83,Delhi,2021,acquittal,Legal case involving civil matter under section 420,IPC-420
+CASE-2019-0967,criminal_non_bailable,weak,minor,junior,21,sessions,363,52,Maharashtra,2019,settlement,Legal case involving criminal_non_bailable matter under section 363,IPC-363
+CASE-2022-0968,serious_criminal,moderate,major,junior,44,high_court,294,81,Uttar Pradesh,2022,acquittal,Legal case involving serious_criminal matter under section 294,IPC-294
+CASE-2015-0969,serious_criminal,strong,minor,senior_advocate,61,high_court,354,80,Karnataka,2015,settlement,Legal case involving serious_criminal matter under section 354,IPC-354
+CASE-2022-0970,criminal_non_bailable,strong,major,none,76,sessions,378,75,Karnataka,2022,settlement,Legal case involving criminal_non_bailable matter under section 378,IPC-378
+CASE-2019-0971,family,weak,none,senior_advocate,100,magistrate,363,49,Karnataka,2019,acquittal,Legal case involving family matter under section 363,IPC-363
+CASE-2016-0972,labor,moderate,major,senior_advocate,9,high_court,307,59,Uttar Pradesh,2016,acquittal,Legal case involving labor matter under section 307,IPC-307
+CASE-2019-0973,labor,moderate,major,junior,51,high_court,341,33,Maharashtra,2019,acquittal,Legal case involving labor matter under section 341,IPC-341
+CASE-2024-0974,criminal_bailable,strong,major,junior,26,magistrate,341,52,Maharashtra,2024,settlement,Legal case involving criminal_bailable matter under section 341,IPC-341
+CASE-2023-0975,family,moderate,minor,senior_advocate,10,high_court,302,44,Uttar Pradesh,2023,acquittal,Legal case involving family matter under section 302,IPC-302
+CASE-2017-0976,serious_criminal,weak,none,junior,74,magistrate,294,79,Maharashtra,2017,acquittal,Legal case involving serious_criminal matter under section 294,IPC-294
+CASE-2017-0977,property,weak,minor,experienced,119,high_court,302,78,Maharashtra,2017,acquittal,Legal case involving property matter under section 302,IPC-302
+CASE-2022-0978,consumer,weak,minor,none,6,high_court,378,42,Uttar Pradesh,2022,settlement,Legal case involving consumer matter under section 378,IPC-378
+CASE-2017-0979,property,strong,major,senior_advocate,80,high_court,302,46,Tamil Nadu,2017,settlement,Legal case involving property matter under section 302,IPC-302
+CASE-2015-0980,labor,moderate,major,senior_advocate,85,sessions,120,81,Maharashtra,2015,acquittal,Legal case involving labor matter under section 120,IPC-120
+CASE-2016-0981,family,weak,major,senior_advocate,20,magistrate,392,72,Delhi,2016,acquittal,Legal case involving family matter under section 392,IPC-392
+CASE-2022-0982,criminal_bailable,moderate,none,junior,75,magistrate,186,68,Delhi,2022,acquittal,Legal case involving criminal_bailable matter under section 186,IPC-186
+CASE-2015-0983,serious_criminal,weak,none,senior_advocate,55,magistrate,498,43,Tamil Nadu,2015,acquittal,Legal case involving serious_criminal matter under section 498,IPC-498
+CASE-2018-0984,criminal_bailable,moderate,major,senior_advocate,67,magistrate,304,44,Karnataka,2018,acquittal,Legal case involving criminal_bailable matter under section 304,IPC-304
+CASE-2017-0985,serious_criminal,moderate,minor,experienced,38,sessions,363,60,Delhi,2017,acquittal,Legal case involving serious_criminal matter under section 363,IPC-363
+CASE-2023-0986,consumer,strong,major,junior,17,high_court,34,69,Delhi,2023,conviction,Legal case involving consumer matter under section 34,IPC-34
+CASE-2018-0987,criminal_non_bailable,moderate,minor,experienced,4,sessions,153,44,Uttar Pradesh,2018,settlement,Legal case involving criminal_non_bailable matter under section 153,IPC-153
+CASE-2022-0988,labor,weak,major,experienced,56,magistrate,406,82,Tamil Nadu,2022,acquittal,Legal case involving labor matter under section 406,IPC-406
+CASE-2015-0989,criminal_non_bailable,moderate,major,junior,49,magistrate,307,52,Delhi,2015,acquittal,Legal case involving criminal_non_bailable matter under section 307,IPC-307
+CASE-2019-0990,criminal_bailable,moderate,major,junior,112,magistrate,498,42,Maharashtra,2019,acquittal,Legal case involving criminal_bailable matter under section 498,IPC-498
+CASE-2017-0991,criminal_non_bailable,strong,minor,experienced,70,magistrate,153,64,Maharashtra,2017,settlement,Legal case involving criminal_non_bailable matter under section 153,IPC-153
+CASE-2017-0992,serious_criminal,moderate,none,none,114,high_court,500,50,Maharashtra,2017,acquittal,Legal case involving serious_criminal matter under section 500,IPC-500
+CASE-2021-0993,labor,strong,major,junior,10,magistrate,406,40,Maharashtra,2021,conviction,Legal case involving labor matter under section 406,IPC-406
+CASE-2016-0994,civil,weak,none,experienced,67,magistrate,153,74,Delhi,2016,acquittal,Legal case involving civil matter under section 153,IPC-153
+CASE-2018-0995,labor,weak,minor,experienced,118,magistrate,376,78,Uttar Pradesh,2018,acquittal,Legal case involving labor matter under section 376,IPC-376
+CASE-2015-0996,civil,strong,none,none,94,high_court,323,45,Uttar Pradesh,2015,settlement,Legal case involving civil matter under section 323,IPC-323
+CASE-2023-0997,consumer,moderate,minor,none,112,sessions,500,83,Tamil Nadu,2023,acquittal,Legal case involving consumer matter under section 500,IPC-500
+CASE-2022-0998,family,weak,major,experienced,35,high_court,500,36,Maharashtra,2022,acquittal,Legal case involving family matter under section 500,IPC-500
+CASE-2022-0999,consumer,weak,major,none,40,sessions,279,80,Karnataka,2022,acquittal,Legal case involving consumer matter under section 279,IPC-279
