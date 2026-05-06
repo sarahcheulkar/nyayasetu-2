@@ -6,7 +6,7 @@ Open **Windows Terminal / Command Prompt / PowerShell** and run:
 
 ```bash
 # Step 1 — Go to project directory
-cd C:\Users\shruti\.gemini\antigravity\scratch\nyayasetu
+cd C:\Users\sarah\documents\final year project\nyayasetu2
 
 # Step 2 — Install dependencies (first time only, ~60 seconds)
 npm install
