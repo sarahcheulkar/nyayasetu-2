@@ -5,7 +5,11 @@ import { LanguageProvider } from './context/LanguageContext';
 import { GlobalStateProvider } from './context/GlobalStateContext';
 import Navbar from './components/layout/Navbar';
 import Sidebar from './components/layout/Sidebar';
+import MobileBottomNav from './components/layout/MobileBottomNav';
 import ChatbotWidget from './components/ui/ChatbotWidget';
+import DynamicDOMTranslator from './components/ui/DynamicDOMTranslator';
+import PWAInstallPrompt from './components/ui/PWAInstallPrompt';
+import UpdatePrompt from './components/ui/UpdatePrompt';
 import { useState } from 'react';
 
 // Core Pages
@@ -38,6 +42,8 @@ import LegalDNA from './pages/LegalDNA';
 import WitnessAnalyzer from './pages/WitnessAnalyzer';
 import LegalDeadlineCalc from './pages/LegalDeadlineCalc';
 import CourtFeeCalc from './pages/CourtFeeCalc';
+import ComingSoon from './pages/ComingSoon';
+import AdminDashboard from './pages/AdminDashboard';
 
 function AppLayout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -49,23 +55,48 @@ function AppLayout({ children }) {
   if (noLayout) {
     return (
       <>
+        <DynamicDOMTranslator />
         <Navbar onMenuToggle={() => setSidebarOpen(o => !o)} sidebarOpen={sidebarOpen} />
+        
+        <div className="mobile-only-sidebar">
+          {sidebarOpen && (
+            <div 
+              className="sidebar-backdrop" 
+              onClick={() => setSidebarOpen(false)} 
+            />
+          )}
+          <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+        </div>
+
         <main style={{ paddingTop: 'var(--navbar-height)' }}>{children}</main>
+        <MobileBottomNav />
         <ChatbotWidget />
+        <PWAInstallPrompt />
+        <UpdatePrompt />
       </>
     );
   }
 
   return (
     <>
+      <DynamicDOMTranslator />
       <Navbar onMenuToggle={() => setSidebarOpen(o => !o)} sidebarOpen={sidebarOpen} />
       <div className="app-layout">
         <div className="app-sidebar">
-          <Sidebar open={sidebarOpen} />
+          {sidebarOpen && (
+            <div 
+              className="sidebar-backdrop" 
+              onClick={() => setSidebarOpen(false)} 
+            />
+          )}
+          <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
         </div>
         <main className="app-main">{children}</main>
       </div>
+      <MobileBottomNav />
       <ChatbotWidget />
+      <PWAInstallPrompt />
+      <UpdatePrompt />
     </>
   );
 }
@@ -74,8 +105,8 @@ export default function App() {
   return (
     <ThemeProvider>
       <LanguageProvider>
-        <GlobalStateProvider>
-          <AuthProvider>
+        <AuthProvider>
+          <GlobalStateProvider>
             <BrowserRouter>
               <AppLayout>
                 <Routes>
@@ -118,14 +149,17 @@ export default function App() {
                 <Route path="/deadline-calc"     element={<LegalDeadlineCalc />} />
                 <Route path="/court-fee-calc"    element={<CourtFeeCalc />} />
 
+                <Route path="/admin"             element={<AdminDashboard />} />
+                <Route path="/coming-soon"       element={<ComingSoon />} />
+
                 {/* ── Fallback ── */}
                 <Route path="*" element={<Landing />} />
               </Routes>
             </AppLayout>
           </BrowserRouter>
+          </GlobalStateProvider>
         </AuthProvider>
-      </GlobalStateProvider>
-    </LanguageProvider>
-  </ThemeProvider>
-);
+      </LanguageProvider>
+    </ThemeProvider>
+  );
 }

@@ -19,20 +19,22 @@ export default function Navbar({ onMenuToggle, sidebarOpen }) {
   const navigate = useNavigate();
 
   const roleColors = { citizen: '#0d9488', lawyer: '#7c3aed', court_officer: '#1d4ed8' };
-  const roleLabels = { citizen: 'Citizen', lawyer: 'Advocate', court_officer: 'Court Officer' };
+  const roleLabels = { citizen: t('citizen'), lawyer: t('lawyer'), court_officer: t('courtOfficer') };
 
   return (
     <>
       <nav className="navbar">
-        <button className="btn btn-ghost btn-icon" onClick={onMenuToggle} id="navbar-menu-toggle" style={{ display: 'none' }}>
+        <button className="btn btn-ghost btn-icon" onClick={onMenuToggle} id="navbar-menu-toggle" style={{ display: window.innerWidth <= 768 ? 'flex' : 'none' }}>
           {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
 
         <Link to="/" className="navbar-brand" id="navbar-brand">
-          <div className="navbar-logo">⚖️</div>
+          <div className="navbar-logo" style={{ background: 'transparent' }}>
+            <img src="/nyayasetu-logo.png" alt="NyayaSetu Logo" style={{ width: '28px', height: '28px', borderRadius: '6px' }} />
+          </div>
           <div>
             <div className="navbar-title">{t('appName')}</div>
-            <div className="navbar-subtitle">न्यायसेतु • Bridge to Justice</div>
+            <div className="navbar-subtitle">{t('appName')} • {t('tagline')}</div>
           </div>
         </Link>
 
@@ -50,42 +52,43 @@ export default function Navbar({ onMenuToggle, sidebarOpen }) {
             {t('emergency')}
           </button>
 
-          {/* Language Switcher */}
-          <div style={{ position: 'relative' }}>
-            <button
-              id="navbar-lang-btn"
-              className="btn btn-ghost btn-icon"
-              onClick={() => setLangOpen(!langOpen)}
-              title="Change Language"
-            >
-              <Globe size={18} />
-            </button>
-            {langOpen && (
-              <div className="glass-card" style={{ position: 'absolute', right: 0, top: '110%', minWidth: 140, padding: '0.5rem', zIndex: 200, border: '1px solid var(--border-light)' }}>
-                {[['en', 'English'], ['hi', 'हिंदी'], ['mr', 'मराठी']].map(([code, label]) => (
-                  <button
-                    key={code}
-                    id={`lang-${code}`}
-                    className={`nav-item ${lang === code ? 'active' : ''}`}
-                    onClick={() => { setLang(code); setLangOpen(false); }}
-                    style={{ width: '100%' }}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
+          {/* Language & Theme - Hidden on Mobile */}
+          <div className="desktop-only" style={{ display: 'flex', gap: 'var(--space-2)' }}>
+            <div style={{ position: 'relative' }}>
+              <button
+                id="navbar-lang-btn"
+                className="btn btn-ghost btn-icon"
+                onClick={() => setLangOpen(!langOpen)}
+                title="Change Language"
+              >
+                <Globe size={18} />
+              </button>
+              {langOpen && (
+                <div className="glass-card" style={{ position: 'absolute', right: 0, top: '110%', minWidth: 140, padding: '0.5rem', zIndex: 200, border: '1px solid var(--border-light)' }}>
+                  {[['en', 'English'], ['hi', 'हिंदी'], ['mr', 'मराठी']].map(([code, label]) => (
+                    <button
+                      key={code}
+                      id={`lang-${code}`}
+                      className={`nav-item ${lang === code ? 'active' : ''}`}
+                      onClick={() => { setLang(code); setLangOpen(false); }}
+                      style={{ width: '100%' }}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
 
-          {/* Theme Toggle */}
-          <button
-            id="navbar-theme-toggle"
-            className="btn btn-ghost btn-icon"
-            onClick={toggleTheme}
-            title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-          >
-            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
+            <button
+              id="navbar-theme-toggle"
+              className="btn btn-ghost btn-icon"
+              onClick={toggleTheme}
+              title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            >
+              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+          </div>
 
           {/* Notifications */}
           {user && (
@@ -127,7 +130,7 @@ export default function Navbar({ onMenuToggle, sidebarOpen }) {
                     </span>
                   </div>
                   <button className="nav-item" id="navbar-profile-link" onClick={() => { navigate('/dashboard'); setUserOpen(false); }}>
-                    <User size={16} /> My Profile
+                    <User size={16} /> {t('myDashboard')}
                   </button>
                   <button className="nav-item" id="navbar-logout-btn" onClick={() => { logout(); navigate('/'); setUserOpen(false); }}
                     style={{ color: 'var(--color-danger)' }}>

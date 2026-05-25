@@ -27,7 +27,15 @@ class SituationClassifier:
             4: SituationType.tenant_landlord,
             5: SituationType.traffic_accident,
             6: SituationType.employment_issue,
-            7: SituationType.property_dispute
+            7: SituationType.property_dispute,
+            8: SituationType.consumer_complaint,
+            9: SituationType.medical_negligence,
+            10: SituationType.caste_discrimination,
+            11: SituationType.child_abuse,
+            12: SituationType.environmental_pollution,
+            13: SituationType.loan_harassment,
+            14: SituationType.rti_denial,
+            15: SituationType.cyberbullying,
         }
         self.reverse_label_map = {v: k for k, v in self.label_map.items()}
 
@@ -120,7 +128,95 @@ class SituationClassifier:
                     "Consider mediation"
                 ],
                 "emergency_contacts": ["Local Civil Court"]
-            }
+            },
+            SituationType.consumer_complaint: {
+                "priority": "medium",
+                "applicable_laws": ["Consumer Protection Act 2019", "CPA-35"],
+                "recommended_steps": [
+                    "Keep all receipts and proof of purchase",
+                    "Send written complaint to the company",
+                    "File at District Consumer Commission (edaakhil.nic.in)",
+                    "Call National Consumer Helpline: 1800-11-4000"
+                ],
+                "emergency_contacts": ["National Consumer Helpline: 1800-11-4000"]
+            },
+            SituationType.medical_negligence: {
+                "priority": "high",
+                "applicable_laws": ["Consumer Protection Act 2019", "NMC Act 2020"],
+                "recommended_steps": [
+                    "Collect all medical records immediately",
+                    "Get a second opinion from another doctor",
+                    "File complaint with District Consumer Commission",
+                    "Also complain to State Medical Council"
+                ],
+                "emergency_contacts": ["National Consumer Helpline: 1800-11-4000", "Police: 100 (for death cases)"]
+            },
+            SituationType.caste_discrimination: {
+                "priority": "critical",
+                "applicable_laws": ["SC/ST PoA Act 1989", "Article 17", "PCR Act 1955"],
+                "recommended_steps": [
+                    "File FIR at police station (they cannot refuse under SC/ST Act)",
+                    "Contact SC/ST Cell in your district",
+                    "Apply for victim compensation from District Collector",
+                    "Contact National SC/ST Commission"
+                ],
+                "emergency_contacts": ["Police: 100", "SC/ST Commission: 011-23354969", "NALSA: 15100"]
+            },
+            SituationType.child_abuse: {
+                "priority": "critical",
+                "applicable_laws": ["POCSO Act 2012", "JJ Act 2015", "Child Labour Act"],
+                "recommended_steps": [
+                    "File FIR immediately at nearest police station",
+                    "Call Childline: 1098 (free, 24/7)",
+                    "Case must be tried in Special POCSO Court",
+                    "Apply for interim compensation from DLSA"
+                ],
+                "emergency_contacts": ["Childline: 1098", "Police: 100", "NCPCR: 1800-121-2830"]
+            },
+            SituationType.environmental_pollution: {
+                "priority": "medium",
+                "applicable_laws": ["EPA 1986", "NGT Act 2010", "Air Act 1981"],
+                "recommended_steps": [
+                    "Document pollution with photos and health impact evidence",
+                    "File complaint with State Pollution Control Board",
+                    "File petition at National Green Tribunal (NGT)",
+                    "Contact local Municipal Corporation for noise/dumping"
+                ],
+                "emergency_contacts": ["CPCB Helpline: 1800-11-4455"]
+            },
+            SituationType.loan_harassment: {
+                "priority": "medium",
+                "applicable_laws": ["RBI Fair Practices Code", "NI Act Section 138"],
+                "recommended_steps": [
+                    "Document all harassing calls with dates/times",
+                    "File complaint with bank Grievance Redressal Officer",
+                    "File at RBI Banking Ombudsman: bankingombudsman.rbi.org.in",
+                    "For threatening behavior: file FIR at police station"
+                ],
+                "emergency_contacts": ["RBI Ombudsman: bankingombudsman.rbi.org.in", "Cyber Crime: 1930"]
+            },
+            SituationType.rti_denial: {
+                "priority": "medium",
+                "applicable_laws": ["RTI Act 2005", "Prevention of Corruption Act 1988"],
+                "recommended_steps": [
+                    "File RTI online at rtionline.gov.in",
+                    "If no response in 30 days: file First Appeal to First Appellate Authority",
+                    "File Second Appeal to CIC/SIC within 90 days",
+                    "For bribery: report to Anti-Corruption Bureau (ACB)"
+                ],
+                "emergency_contacts": ["CVC Hotline: 011-24600200"]
+            },
+            SituationType.cyberbullying: {
+                "priority": "high",
+                "applicable_laws": ["IT Act-66", "IT Act-67", "BNS-78"],
+                "recommended_steps": [
+                    "Screenshot and preserve ALL evidence before blocking",
+                    "Report to cybercrime.gov.in",
+                    "Call Cyber Crime Helpline: 1930 (24/7)",
+                    "File FIR at local police station"
+                ],
+                "emergency_contacts": ["Cyber Crime Helpline: 1930", "Women Helpline: 1091"]
+            },
         }
 
     def train(self, data_path: str = "app/data/situations.csv"):

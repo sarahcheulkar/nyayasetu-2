@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useLang } from '../context/LanguageContext';
 import {
   ShieldCheck, Search, BookOpen, Brain, FileText, Lock,
   Users, Gavel, Newspaper, Map, Scale, Zap, Star,
@@ -7,38 +8,40 @@ import {
   ArrowRight, CheckCircle, PhoneCall
 } from 'lucide-react';
 
-const stats = [
-  { value: '5,400+', label: 'IPC / BNS Sections', color: '#0d9488' },
-  { value: '1.2Cr+', label: 'Cases Tracked', color: '#7c3aed' },
-  { value: '15,000+', label: 'Verified Lawyers', color: '#d97706' },
-  { value: '28', label: 'States Covered', color: '#1d4ed8' },
-];
-
-const features = [
-  { icon: ShieldCheck, title: 'Situation Analyzer', desc: 'Describe your situation in plain language. AI instantly identifies your rights, applicable laws, and next steps.', link: '/situation', color: '#0d9488', gradient: 'linear-gradient(135deg, #0d9488, #14b8a6)' },
-  { icon: Brain, title: 'Case Outcome Predictor', desc: 'ML-powered prediction of case outcomes based on evidence strength, legal representation, and historical data.', link: '/outcome-predictor', color: '#7c3aed', gradient: 'linear-gradient(135deg, #7c3aed, #a78bfa)' },
-  { icon: FileText, title: 'Smart FIR Generator', desc: 'Step-by-step FIR drafting with automatic IPC/BNS section suggestion. Print-ready legal document.', link: '/smart-fir', color: '#d97706', gradient: 'linear-gradient(135deg, #d97706, #f59e0b)' },
-  { icon: Gavel, title: 'Judge Decision Analyzer', desc: 'Analytics on judicial decisions — conviction rates, bail grant patterns, case duration by judge.', link: '/judge-analyzer', color: '#ef4444', gradient: 'linear-gradient(135deg, #ef4444, #f87171)' },
-  { icon: BookOpen, title: 'IPC / BNS Explorer', desc: 'Complete IPC & BNS sections with side-by-side comparison. Know exactly what changed in the 2024 reform.', link: '/ipc-bns', color: '#1d4ed8', gradient: 'linear-gradient(135deg, #1d4ed8, #3b82f6)' },
-  { icon: Users, title: 'Lawyer & Pro Bono Connect', desc: 'Connect with verified advocates. Filter by location, specialization, and free (pro bono) availability.', link: '/lawyer-connect', color: '#059669', gradient: 'linear-gradient(135deg, #059669, #10b981)' },
-  { icon: Lock, title: 'Evidence Locker', desc: 'Secure, encrypted local storage for your case evidence — photos, documents, audio, video. AES-256 protected.', link: '/evidence-locker', color: '#4f46e5', gradient: 'linear-gradient(135deg, #4f46e5, #818cf8)' },
-  { icon: Map, title: 'Government Procedures Hub', desc: 'Step-by-step guides for Aadhaar, PAN, Passport, Visa, Land Records, Voter ID — all in one place.', link: '/gov-procedures', color: '#0891b2', gradient: 'linear-gradient(135deg, #0891b2, #06b6d4)' },
-  { icon: Newspaper, title: 'Real-Time Court Updates', desc: 'Supreme Court and High Court judgment summaries. Cases that affect your life — explained simply.', link: '/court-updates', color: '#dc2626', gradient: 'linear-gradient(135deg, #dc2626, #f87171)' },
-  { icon: Star, title: 'ELI5 Law Mode', desc: '"Explain Like I\'m 10" — Any law, any section, explained in simple Hindi/English. No jargon.', link: '/eli5', color: '#b45309', gradient: 'linear-gradient(135deg, #b45309, #f59e0b)' },
-  { icon: Play, title: 'Legal Scenario Simulator', desc: 'Interactive real-life legal scenarios with right/wrong choices. Learn law by making decisions.', link: '/scenarios', color: '#7c3aed', gradient: 'linear-gradient(135deg, #7c3aed, #c026d3)' },
-  { icon: AlertTriangle, title: 'Cyber Crime Assistant', desc: 'Guidance for UPI fraud, cyberbullying, data breach, digital harassment. Step-by-step reporting.', link: '/cyber-crime', color: '#be185d', gradient: 'linear-gradient(135deg, #be185d, #ec4899)' },
-];
-
-const steps = [
-  { num: '01', title: 'Describe Your Situation', desc: 'In plain language or voice — tell us what\'s happening' },
-  { num: '02', title: 'AI Analyzes & Explains', desc: 'Our NLP engine identifies your rights and applicable laws instantly' },
-  { num: '03', title: 'Get a Clear Action Plan', desc: 'Step-by-step guidance on exactly what to do next' },
-  { num: '04', title: 'Connect to Justice', desc: 'File FIR, connect with a lawyer, or track your case online' },
-];
-
 export default function Landing() {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const { t, lang } = useLang();
+
+  const stats = [
+    { value: '5,400+', label: t('heroStat0Label'), color: '#FF9933' },
+    { value: '1.2Cr+', label: t('heroStat1Label'), color: '#7c3aed' },
+    { value: '15,000+', label: t('heroStat2Label'), color: '#d97706' },
+    { value: '28',     label: t('heroStat3Label'), color: '#000080' },
+  ];
+
+  const features = [
+    { icon: ShieldCheck,   title: t('feature0Title'),  desc: t('feature0Desc'),  link: '/situation',       color: '#FF9933', gradient: 'linear-gradient(135deg, #FF9933, #ffa033)' },
+    { icon: Brain,         title: t('feature1Title'),  desc: t('feature1Desc'),  link: '/outcome-predictor',color: '#7c3aed', gradient: 'linear-gradient(135deg, #7c3aed, #a78bfa)' },
+    { icon: FileText,      title: t('feature2Title'),  desc: t('feature2Desc'),  link: '/smart-fir',       color: '#d97706', gradient: 'linear-gradient(135deg, #d97706, #f59e0b)' },
+    { icon: Gavel,         title: t('feature3Title'),  desc: t('feature3Desc'),  link: '/judge-analyzer',  color: '#ef4444', gradient: 'linear-gradient(135deg, #ef4444, #f87171)' },
+    { icon: BookOpen,      title: t('feature4Title'),  desc: t('feature4Desc'),  link: '/ipc-bns',         color: '#000080', gradient: 'linear-gradient(135deg, #000080, #3b82f6)' },
+    { icon: Users,         title: t('feature5Title'),  desc: t('feature5Desc'),  link: '/lawyer-connect',  color: '#138808', gradient: 'linear-gradient(135deg, #138808, #10b981)' },
+    { icon: Lock,          title: t('feature6Title'),  desc: t('feature6Desc'),  link: '/evidence-locker', color: '#4f46e5', gradient: 'linear-gradient(135deg, #4f46e5, #818cf8)' },
+    { icon: Map,           title: t('feature7Title'),  desc: t('feature7Desc'),  link: '/gov-procedures',  color: '#0891b2', gradient: 'linear-gradient(135deg, #0891b2, #06b6d4)' },
+    { icon: Newspaper,     title: t('feature8Title'),  desc: t('feature8Desc'),  link: '/court-updates',   color: '#dc2626', gradient: 'linear-gradient(135deg, #dc2626, #f87171)' },
+    { icon: Star,          title: t('feature9Title'),  desc: t('feature9Desc'),  link: '/eli5',            color: '#b45309', gradient: 'linear-gradient(135deg, #b45309, #f59e0b)' },
+    { icon: Play,          title: t('feature10Title'), desc: t('feature10Desc'), link: '/scenarios',       color: '#7c3aed', gradient: 'linear-gradient(135deg, #7c3aed, #c026d3)' },
+    { icon: AlertTriangle, title: t('feature11Title'), desc: t('feature11Desc'), link: '/cyber-crime',     color: '#be185d', gradient: 'linear-gradient(135deg, #be185d, #ec4899)' },
+  ];
+
+  const steps = [
+    { num: '01', title: t('step1Title'), desc: t('step1Desc') },
+    { num: '02', title: t('step2Title'), desc: t('step2Desc') },
+    { num: '03', title: t('step3Title'), desc: t('step3Desc') },
+    { num: '04', title: t('step4Title'), desc: t('step4Desc') },
+  ];
+
 
   return (
     <div style={{ minHeight: '100vh' }}>
@@ -50,7 +53,7 @@ export default function Landing() {
           <div className="hero-inner animate-slideUp">
             <div className="hero-eyebrow">
               <Scale size={14} />
-              India's First AI-Powered Legal Super-Platform
+              {t('heroEyebrow')}
             </div>
             <h1>
               <span className="hero-devanagari">न्यायसेतु</span>
@@ -63,13 +66,13 @@ export default function Landing() {
             </p>
             <div className="hero-cta">
               <Link to={user ? '/dashboard' : '/auth'} className="btn btn-primary btn-lg" id="hero-cta-primary">
-                {user ? 'Go to Dashboard' : 'Get Started Free'}
+                {user ? t('myDashboard') : t('getStartedFree')}
                 <ArrowRight size={18} />
               </Link>
               <Link to="/situation" className="btn btn-ghost btn-lg" id="hero-cta-analyzer"
                 style={{ color: 'white', borderColor: 'rgba(255,255,255,0.3)', backdropFilter: 'blur(10px)' }}>
                 <ShieldCheck size={18} />
-                Know Your Rights Now
+                {t('knowYourRights')}
               </Link>
             </div>
             <div className="hero-stats">
@@ -88,9 +91,9 @@ export default function Landing() {
       <section style={{ padding: 'var(--space-20) var(--space-8)', background: 'var(--bg-secondary)' }}>
         <div className="page-container">
           <div className="text-center mb-8">
-            <div className="badge badge-primary mb-3" style={{ fontSize: '0.8rem' }}>How It Works</div>
-            <h2>From Confusion to Clarity in Minutes</h2>
-            <p style={{ maxWidth: 500, margin: '1rem auto 0' }}>No legal degree needed. No jargon. Just describe your situation and let NyayaSetu guide you.</p>
+            <div className="badge badge-primary mb-3" style={{ fontSize: '0.8rem' }}>{t('howItWorksTitle')}</div>
+            <h2>{t('howItWorksTitle')}</h2>
+            <p style={{ maxWidth: 500, margin: '1rem auto 0' }}>{t('howItWorksSubtitle')}</p>
           </div>
           <div className="process-steps" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '2rem' }}>
             {steps.map((s, i) => (
@@ -108,9 +111,9 @@ export default function Landing() {
       <section className="feature-section">
         <div className="page-container">
           <div className="text-center mb-8">
-            <div className="badge badge-primary mb-3">Comprehensive Platform</div>
-            <h2>Everything You Need for Legal Empowerment</h2>
-            <p style={{ maxWidth: 600, margin: '1rem auto 0' }}>25+ AI-powered features covering every aspect of India's legal system — from filing FIRs to tracking Supreme Court judgments.</p>
+            <div className="badge badge-primary mb-3">{t('comprehensivePlatform')}</div>
+            <h2>{t('featureSectionTitle')}</h2>
+            <p style={{ maxWidth: 600, margin: '1rem auto 0' }}>{t('featureSectionSubtitle')}</p>
           </div>
           <div className="grid-auto">
             {features.map((f, i) => (
@@ -121,7 +124,7 @@ export default function Landing() {
                 <h3>{f.title}</h3>
                 <p>{f.desc}</p>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '1rem', color: f.color, fontSize: '0.875rem', fontWeight: 600 }}>
-                  Explore <ChevronRight size={16} />
+                  {t('explore')} <ChevronRight size={16} />
                 </div>
               </Link>
             ))}
@@ -130,10 +133,10 @@ export default function Landing() {
       </section>
 
       {/* MULTILINGUAL BANNER */}
-      <section style={{ padding: 'var(--space-16) var(--space-8)', background: 'linear-gradient(135deg, var(--teal-900), var(--teal-700))' }}>
+      <section style={{ padding: 'var(--space-16) var(--space-8)', background: 'linear-gradient(135deg, var(--india-navy), #1a237e)' }}>
         <div className="page-container text-center">
           <Globe size={40} color="var(--teal-300)" style={{ marginBottom: '1rem' }} />
-          <h2 style={{ color: 'white', marginBottom: '1rem' }}>Available in English • हिंदी • मराठी</h2>
+          <h2 style={{ color: 'white', marginBottom: '1rem' }}>{t('allLanguages')} — English • हिंदी • मराठी</h2>
           <p style={{ color: 'rgba(255,255,255,0.8)', maxWidth: 500, margin: '0 auto 2rem', fontSize: '1rem' }}>
             All features, legal guides, and AI responses available in English, Hindi and Marathi.
             More languages coming soon — because justice speaks every language.
@@ -152,8 +155,8 @@ export default function Landing() {
       <section style={{ padding: 'var(--space-20) var(--space-8)', background: 'var(--bg-primary)' }}>
         <div className="page-container">
           <div className="text-center mb-8">
-            <h2>Built for Every Indian</h2>
-            <p>From farmers to founders, students to seniors — NyayaSetu serves all.</p>
+            <h2>{t('builtForEveryIndian')}</h2>
+            <p>{t('builtForEveryIndianSubtitle')}</p>
           </div>
           <div className="grid-3">
             {[
@@ -182,20 +185,20 @@ export default function Landing() {
       {/* CTA SECTION */}
       <section style={{ padding: 'var(--space-16) var(--space-8)', background: 'var(--bg-secondary)' }}>
         <div className="page-container text-center">
-          <div className="card" style={{ maxWidth: 700, margin: '0 auto', padding: 'var(--space-12)', background: 'linear-gradient(135deg, var(--teal-600), var(--teal-800))' }}>
+          <div className="card" style={{ maxWidth: 700, margin: '0 auto', padding: 'var(--space-12)', background: 'linear-gradient(135deg, var(--saffron-500), var(--india-green))' }}>
             <Scale size={48} color="white" style={{ marginBottom: '1rem' }} />
-            <h2 style={{ color: 'white', marginBottom: '1rem' }}>Start Your Journey to Justice</h2>
+            <h2 style={{ color: 'white', marginBottom: '1rem' }}>{t('startJourney')}</h2>
             <p style={{ color: 'rgba(255,255,255,0.85)', marginBottom: '2rem', fontSize: '1rem' }}>
-              Free. Secure. Available 24/7. No need for a lawyer to understand your basic rights.
+              {t('startJourneySubtitle')}
             </p>
             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
               <Link to="/auth" className="btn btn-primary btn-lg" id="landing-final-cta"
-                style={{ background: 'white', color: 'var(--teal-700)' }}>
-                Create Free Account <ArrowRight size={18} />
+                style={{ background: 'white', color: 'var(--saffron-600)' }}>
+                {t('getStarted')} <ArrowRight size={18} />
               </Link>
               <Link to="/situation" className="btn btn-ghost btn-lg" id="landing-analyzer-cta"
                 style={{ color: 'white', borderColor: 'rgba(255,255,255,0.4)' }}>
-                <ShieldCheck size={18} /> Analyze Situation
+                <ShieldCheck size={18} /> {t('situationAnalyzer')}
               </Link>
             </div>
           </div>
@@ -233,8 +236,8 @@ export default function Landing() {
             </div>
           </div>
           <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 'var(--space-6)', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem', fontSize: '0.8rem' }}>
-            <span>© 2026 NyayaSetu. Empowering India's 140 Crore Citizens.</span>
-            <span>Disclaimer: For informational purposes. Consult a qualified advocate for legal advice.</span>
+            <span>© 2026 NyayaSetu. {t('for140CroreIndians')}.</span>
+            <span>{t('disclaimer')}: {t('disclaimerText')}</span>
           </div>
         </div>
       </footer>

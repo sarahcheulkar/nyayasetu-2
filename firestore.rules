@@ -1,0 +1,88 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helper Functions ──
+    function isAuth() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuth() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuth() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+
+    // ══════════════════════════════════════════
+    // USER PROFILES
+    // ══════════════════════════════════════════
+    match /users/{userId} {
+      // Users can read their own profile; admins can read any
+      allow read: if isOwner(userId) || isAdmin();
+      // Users can create their own profile
+      allow create: if isOwner(userId);
+      // Users can update their own profile (but NOT change isAdmin)
+      allow update: if isOwner(userId) && !('isAdmin' in request.resource.data && request.resource.data.isAdmin != resource.data.isAdmin)
+                    || isAdmin();
+      // Only admins can delete user profiles
+      allow delete: if isAdmin();
+
+      // ── User's sub-collections (cases, clients, tasks, notifications) ──
+      match /cases/{caseId} {
+        allow read, write: if isOwner(userId);
+      }
+      match /clients/{clientId} {
+        allow read, write: if isOwner(userId);
+      }
+      match /tasks/{taskId} {
+        allow read, write: if isOwner(userId);
+      }
+      match /notifications/{notifId} {
+        allow read, write: if isOwner(userId);
+        // Admins can push notifications to any user
+        allow create: if isAdmin();
+      }
+    }
+
+    // ══════════════════════════════════════════
+    // PUBLIC CONTENT (laws, news, procedures)
+    // ══════════════════════════════════════════
+    match /public_laws/{docId} {
+      allow read: if true;             // Anyone can read
+      allow write: if isAdmin();        // Only admins can modify
+    }
+    match /public_news/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /public_procedures/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /lawyers/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ══════════════════════════════════════════
+    // ANALYTICS (write-only for users, read for admins)
+    // ══════════════════════════════════════════
+    match /analytics_pageviews/{docId} {
+      allow create: if isAuth();        // Users can log page views
+      allow read: if isAdmin();         // Only admins can read analytics
+    }
+    match /analytics_features/{docId} {
+      allow create, update: if isAuth();
+      allow read: if isAdmin();
+    }
+
+    // ══════════════════════════════════════════
+    // ADMIN — Catch all for admin-managed collections
+    // ══════════════════════════════════════════
+    match /admin_notifications/{docId} {
+      allow read, write: if isAdmin();
+    }
+  }
+}

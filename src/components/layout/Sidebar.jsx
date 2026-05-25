@@ -1,13 +1,14 @@
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useLang } from '../../context/LanguageContext';
+import { useTheme } from '../../context/ThemeContext';
 import {
   Home, LayoutDashboard, ShieldCheck, Search, BookOpen, Briefcase,
   Gavel, Brain, Eye, Clock, Calculator,
   Newspaper, Scale, FileText, Lock, Users, Rss, PlaySquare,
   Map, BookMarked, MapPin, FileSignature, AlertCircle, Star,
   Building2, DollarSign, Calendar, CheckSquare, BarChart2,
-  List, UserCheck, Archive, TrendingUp
+  List, UserCheck, Archive, TrendingUp, Sun, Moon, Globe
 } from 'lucide-react';
 
 
@@ -59,10 +60,10 @@ const navByRole = {
       { to: '/dashboard', label: 'My Dashboard', icon: LayoutDashboard },
     ]},
     { label: 'Practice', items: [
-      { to: '/dashboard', label: 'My Cases',     icon: Briefcase },
-      { to: '/dashboard', label: 'My Clients',   icon: Users },
-      { to: '/dashboard', label: 'Calendar',     icon: Calendar },
-      { to: '/dashboard', label: 'Time & Fees',  icon: DollarSign },
+      { to: '/coming-soon', label: 'My Cases',     icon: Briefcase },
+      { to: '/coming-soon', label: 'My Clients',   icon: Users },
+      { to: '/coming-soon', label: 'Calendar',     icon: Calendar },
+      { to: '/coming-soon', label: 'Time & Fees',  icon: DollarSign },
     ]},
     { label: 'Research', items: [
       { to: '/law-search',        label: 'Law Search',      icon: Search },
@@ -85,11 +86,11 @@ const navByRole = {
       { to: '/dashboard', label: 'Firm Hub',     icon: Building2 },
     ]},
     { label: 'Firm Management', items: [
-      { to: '/dashboard', label: 'Case Portfolio', icon: Briefcase },
-      { to: '/dashboard', label: 'Client Base',    icon: Users },
-      { to: '/dashboard', label: 'Team',           icon: UserCheck },
-      { to: '/dashboard', label: 'Billing',        icon: DollarSign },
-      { to: '/dashboard', label: 'Documents',      icon: Archive },
+      { to: '/coming-soon', label: 'Case Portfolio', icon: Briefcase },
+      { to: '/coming-soon', label: 'Client Base',    icon: Users },
+      { to: '/coming-soon', label: 'Team',           icon: UserCheck },
+      { to: '/coming-soon', label: 'Billing',        icon: DollarSign },
+      { to: '/coming-soon', label: 'Documents',      icon: Archive },
     ]},
     { label: 'Analytics', items: [
       { to: '/judge-analyzer',    label: 'Judge Analytics', icon: BarChart2 },
@@ -110,11 +111,11 @@ const navByRole = {
       { to: '/dashboard', label: 'Court Console', icon: Gavel },
     ]},
     { label: 'Court Functions', items: [
-      { to: '/dashboard', label: 'Cause List',    icon: List },
-      { to: '/dashboard', label: 'Case Registry', icon: Archive },
-      { to: '/dashboard', label: 'Record Orders', icon: FileText },
-      { to: '/dashboard', label: 'Statistics',    icon: BarChart2 },
-      { to: '/dashboard', label: 'Scheduling',    icon: Calendar },
+      { to: '/coming-soon', label: 'Cause List',    icon: List },
+      { to: '/coming-soon', label: 'Case Registry', icon: Archive },
+      { to: '/coming-soon', label: 'Record Orders', icon: FileText },
+      { to: '/coming-soon', label: 'Statistics',    icon: BarChart2 },
+      { to: '/coming-soon', label: 'Scheduling',    icon: Calendar },
     ]},
     { label: 'Legal Reference', items: [
       { to: '/law-search',      label: 'Law Search',     icon: Search },
@@ -130,24 +131,101 @@ const navByRole = {
 };
 
 const roleColors = {
-  citizen:       'var(--teal-600)',
-  lawyer:        '#7c3aed',
-  law_firm:      '#1d4ed8',
-  court_officer: '#b45309',
+  citizen:       '#FF9933',   /* Saffron — for the people */
+  lawyer:        '#000080',   /* Navy Blue — authority & law */
+  law_firm:      '#138808',   /* India Green — justice & growth */
+  court_officer: '#c4680a',   /* Deep Saffron — judicial power */
 };
 
-const roleLabels = {
-  citizen:       '👤 Citizen',
-  lawyer:        '⚖️ Advocate',
-  law_firm:      '🏢 Law Firm',
-  court_officer: '🏛️ Court Officer',
+const groupKeys = {
+  'Overview': 'overview',
+  'AI Tools': 'aiTools',
+  'Law Database': 'lawDatabase',
+  'Services': 'services',
+  'Awareness': 'awareness',
+  '⚡ USP Features': 'uspFeatures',
+  'Practice': 'practice',
+  'Research': 'research',
+  'Tools': 'tools',
+  'Firm Management': 'firmManagement',
+  'Analytics': 'analytics',
+  'Legal Tools': 'legalTools',
+  'Court Functions': 'courtFunctions',
+  'Legal Reference': 'legalReference',
+  'Updates': 'updates',
 };
 
-export default function Sidebar({ open }) {
-  const { t } = useLang();
+const itemKeys = {
+  'Home': 'home',
+  'My Dashboard': 'myDashboard',
+  'Situation Analyzer': 'situationAnalyzer',
+  'Outcome Predictor': 'outcomePredictor',
+  'Contract Analyzer': 'contractAnalyzer',
+  'Legal Scenarios': 'scenarios',
+  'Law Search': 'lawSearch',
+  'IPC / BNS': 'ipcBns',
+  'Landmark Cases': 'caseReference',
+  'ELI5 Mode 👶': 'eli5',
+  'Smart FIR': 'smartFir',
+  'Evidence Locker': 'evidenceLocker',
+  'Find Lawyer': 'lawyerConnect',
+  'RTI Generator': 'rtiGenerator',
+  'Cyber Crime': 'cyberCrime',
+  'Court Updates': 'courtUpdates',
+  'Legal Feed': 'legalFeed',
+  'Gov Procedures': 'govProcedures',
+  'State Laws': 'locationLaw',
+  'Case Tracker': 'caseTracker',
+  'AI Court Simulator': 'courtSimulator',
+  'Legal DNA Profiler': 'legalDna',
+  'Witness Analyzer': 'witnessAnalyzer',
+  'Deadline Calculator': 'deadlineCalc',
+  'Court Fee Calc': 'courtFeeCalc',
+  'My Cases': 'myCases',
+  'My Clients': 'myClients',
+  'Calendar': 'calendar',
+  'Time & Fees': 'timeAndFees',
+  'Case Predictor': 'outcomePredictor',
+  'Judge Analyzer': 'judgeAnalyzer',
+  'Contract Check': 'contractAnalyzer',
+  'FIR Drafting': 'smartFir',
+  'Firm Hub': 'firmHub',
+  'Case Portfolio': 'casePortfolio',
+  'Client Base': 'clientBase',
+  'Team': 'team',
+  'Billing': 'billing',
+  'Documents': 'documents',
+  'Judge Analytics': 'judgeAnalyzer',
+  'Court Console': 'courtConsole',
+  'Cause List': 'causeList',
+  'Case Registry': 'caseRegistry',
+  'Record Orders': 'recordOrders',
+  'Statistics': 'statistics',
+  'Scheduling': 'scheduling',
+  'Legal Reference': 'legalReference',
+  'SC/HC Updates': 'courtUpdates',
+  'Legal News': 'legalFeed',
+};
+
+const getRoleLabel = (role, t) => {
+  const emojis = { citizen: '👤', lawyer: '⚖️', law_firm: '🏢', court_officer: '🏛️' };
+  const keys = { citizen: 'citizen', lawyer: 'lawyer', law_firm: 'lawFirm', court_officer: 'courtOfficer' };
+  return `${emojis[role] || ''} ${t(keys[role] || role)}`;
+};
+
+export default function Sidebar({ open, onClose }) {
+  const { t, lang, setLang } = useLang();
   const { user } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const role = user?.role || 'citizen';
-  const groups = navByRole[role] || navByRole.citizen;
+  const groups = [...(navByRole[role] || navByRole.citizen)];
+  if (user?.isAdmin) {
+    groups.push({
+      label: 'Administration', items: [
+        { to: '/admin', label: 'Host Dashboard', icon: ShieldCheck }
+      ]
+    });
+  }
   const accentColor = roleColors[role] || 'var(--teal-600)';
 
   return (
@@ -160,7 +238,7 @@ export default function Sidebar({ open }) {
           </div>
           <div style={{ overflow: 'hidden' }}>
             <div style={{ fontWeight: 700, fontSize: '0.8rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user.name?.split(' ')[0]}</div>
-            <div style={{ fontSize: '0.65rem', color: accentColor, fontWeight: 600 }}>{roleLabels[role]}</div>
+            <div style={{ fontSize: '0.65rem', color: accentColor, fontWeight: 600 }}>{getRoleLabel(role, t)}</div>
           </div>
         </div>
       )}
@@ -168,7 +246,7 @@ export default function Sidebar({ open }) {
       {groups.map(group => (
         <div key={group.label}>
           <div className="sidebar-section">
-            <span className="sidebar-section-label">{group.label}</span>
+            <span className="sidebar-section-label">{t(groupKeys[group.label] || group.label)}</span>
           </div>
           {group.items.map(({ to, label, icon: Icon, exact, badge }) => (
             <NavLink
@@ -178,9 +256,10 @@ export default function Sidebar({ open }) {
               id={`nav-${label.replace(/\s/g, '-').toLowerCase()}`}
               className={({ isActive }) => `nav-item ${isActive && exact ? 'active' : isActive && !exact && to !== '/' ? 'active' : ''}`}
               style={({ isActive }) => isActive && to !== '/' ? { '--nav-accent': accentColor } : {}}
+              onClick={onClose}
             >
               <Icon className="nav-item-icon" size={17} />
-              <span style={{ flex: 1, fontSize: '0.875rem' }}>{label}</span>
+              <span style={{ flex: 1, fontSize: '0.875rem' }}>{t(itemKeys[label] || label)}</span>
               {badge && (
                 <span className="badge badge-danger" style={{ fontSize: '0.55rem', padding: '0.1rem 0.35rem' }}>{badge}</span>
               )}
@@ -188,6 +267,41 @@ export default function Sidebar({ open }) {
           ))}
         </div>
       ))}
+
+      {/* Mobile Settings Section (Visible only when sidebar is open, highly useful for mobile) */}
+      <div className="sidebar-section" style={{ marginTop: 'auto', paddingTop: '1rem' }}>
+        <span className="sidebar-section-label">{t('settings') || 'Settings'}</span>
+      </div>
+      
+      {/* Theme Toggle */}
+      <button className="nav-item" onClick={toggleTheme} style={{ width: '100%', justifyContent: 'space-between' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+          {theme === 'dark' ? <Moon className="nav-item-icon" size={17} /> : <Sun className="nav-item-icon" size={17} />}
+          <span style={{ fontSize: '0.875rem' }}>{theme === 'dark' ? 'Dark Mode' : 'Light Mode'}</span>
+        </div>
+        <div style={{ width: 36, height: 20, borderRadius: 10, background: theme === 'dark' ? 'var(--color-primary)' : 'var(--bg-card)', border: '1px solid var(--border-light)', position: 'relative', transition: 'all 0.3s' }}>
+          <div style={{ position: 'absolute', top: 2, left: theme === 'dark' ? 18 : 2, width: 14, height: 14, borderRadius: '50%', background: theme === 'dark' ? '#fff' : 'var(--color-primary)', transition: 'all 0.3s' }} />
+        </div>
+      </button>
+
+      {/* Language Switcher */}
+      <div style={{ padding: '0.5rem', display: 'flex', gap: '0.25rem', marginTop: '0.25rem' }}>
+        {[['en', 'EN'], ['hi', 'HI'], ['mr', 'MR']].map(([code, label]) => (
+          <button
+            key={code}
+            onClick={() => setLang(code)}
+            style={{
+              flex: 1, padding: '0.35rem', borderRadius: '0.5rem', fontSize: '0.75rem', fontWeight: 600,
+              background: lang === code ? 'var(--color-primary)' : 'var(--bg-card)',
+              color: lang === code ? '#fff' : 'var(--text-secondary)',
+              border: `1px solid ${lang === code ? 'var(--color-primary)' : 'var(--border-light)'}`
+            }}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div style={{ height: '80px' }} /> {/* Spacing for MobileBottomNav */}
     </aside>
   );
 }

@@ -1,9 +1,24 @@
 // AI Engine for NyayaSetu — Simulated NLP, Situation Analysis, and Chatbot responses
+// Supports English, Hindi (हिंदी), and Marathi (मराठी) keyword matching
 
-// Situation Analysis Rules — NLP keyword matching
+// ── Multilingual keyword helper ──────────────────────────────────────────────
+// Each rule has both English and Indic-script keywords so voice dictation in
+// Hindi / Marathi triggers the correct rule even before the ML backend responds.
+// ────────────────────────────────────────────────────────────────────────────
+
 const situationRules = [
+  // ── 1. ARREST / POLICE DETENTION ──────────────────────────────────────────
   {
-    keywords: ['arrested', 'police', 'taken into custody', 'detained', 'handcuffed', 'lockup', 'custody', 'arrested me'],
+    keywords: [
+      // English
+      'arrested', 'police', 'taken into custody', 'detained', 'handcuffed',
+      'lockup', 'custody', 'arrested me', 'police came', 'false case',
+      // Hindi
+      'गिरफ्तार', 'पुलिस', 'हिरासत', 'पुलिस ने पकड़', 'झूठा केस',
+      'कस्टडी', 'हथकड़ी', 'लॉकअप',
+      // Marathi
+      'अटक', 'पोलीस', 'ताब्यात', 'पोलिसांनी पकडले', 'खोटा गुन्हा',
+    ],
     rights: [
       { title: 'Right to Know Reason for Arrest', article: 'Article 22(1)', desc: 'You must be told the grounds of arrest immediately. Ask: "Mujhe kyun pakda gaya?" Police must answer.' },
       { title: 'Right to Consult a Lawyer', article: 'Article 22(1)', desc: 'You have the right to choose and consult your lawyer immediately. Police cannot deny this.' },
@@ -11,95 +26,494 @@ const situationRules = [
       { title: 'Right Against Self-Incrimination', article: 'Article 20(3)', desc: 'You cannot be compelled to be a witness against yourself. You can remain silent.' },
       { title: 'Right to Bail', article: 'Sections 436-450 BNSS', desc: 'For bailable offences, bail is a right. For non-bailable offences, apply to Magistrate/Sessions Court.' },
     ],
-    sections: ['BNS-101', 'IPC-302'],
+    sections: ['Article 22', 'BNS-Section 35', 'BNSS-436', 'DK Basu Guidelines'],
     eli5: 'If police takes you, they must tell you WHY. You can call a lawyer immediately. They must take you to a judge in 24 hours. You don\'t have to answer their questions. These are YOUR rights by law!',
-    steps: ['Stay calm. Do not resist arrest.', 'Ask police the reason for arrest (you have every right)', 'Ask to inform a family member or lawyer', 'Do not sign any blank papers', 'Remember: Silence is YOUR right. Don\'t confess without a lawyer.'],
-    emergencyAction: 'Call NALSA Legal Aid: 15100',
-    severity: 'high'
+    steps: [
+      'Stay calm. Do not resist arrest.',
+      'Ask police the reason for arrest — it is your constitutional right',
+      'Ask to inform a family member or lawyer immediately',
+      'Do not sign any blank papers or confessions',
+      'Silence is YOUR right — do not confess without a lawyer present',
+      'If bail-eligible, apply for bail at the police station itself',
+    ],
+    emergencyAction: 'NALSA Legal Aid: 15100 | Police Complaint: 100',
+    severity: 'high',
   },
+
+  // ── 2. DOMESTIC VIOLENCE ───────────────────────────────────────────────────
   {
-    keywords: ['domestic violence', 'husband beating', 'wife beating', 'physical abuse', 'husband hitting', 'beating me', 'abuse at home', 'marital abuse', 'husband torturing'],
+    keywords: [
+      // English
+      'domestic violence', 'husband beating', 'wife beating', 'physical abuse',
+      'husband hitting', 'beating me', 'abuse at home', 'marital abuse',
+      'husband torturing', 'in-laws harassment', 'dowry harassment',
+      // Hindi
+      'घरेलू हिंसा', 'पति मार रहा है', 'मारपीट', 'घर में मार', 'पति ने मारा',
+      'दहेज उत्पीड़न', 'ससुराल वाले परेशान', 'प्रताड़ना',
+      // Marathi
+      'घरगुती हिंसा', 'नवरा मारतो', 'घरात मार', 'हुंडा छळ', 'सासरचे त्रास',
+    ],
     rights: [
       { title: 'Right Under Protection of Women from DV Act 2005', article: 'DV Act 2005', desc: 'File complaint before Protection Officer, Magistrate or Police. DV includes physical, sexual, emotional, verbal and economic abuse.' },
       { title: 'Right to Residence', article: 'Section 17, DV Act', desc: 'You cannot be evicted from the shared household. You have right to stay even in in-laws\' house.' },
       { title: 'Right to Protection Order', article: 'Section 18, DV Act', desc: 'Magistrate can issue Protection Order stopping abuser from committing further violence.' },
       { title: 'Right to Maintenance', article: 'Section 20, DV Act', desc: 'You are entitled to monetary relief for medical expenses, loss of earnings, damage, maintenance.' },
-      { title: 'Zero FIR Right', article: 'Criminal Law Amendment', desc: 'You can file FIR at ANY police station regardless of jurisdiction. Zero FIR transferred to correct station later.' },
+      { title: 'Zero FIR Right', article: 'Criminal Law Amendment', desc: 'You can file FIR at ANY police station regardless of jurisdiction.' },
     ],
-    sections: ['IPC-498A', 'IPC-304B', 'IPC-323', 'BNS-85'],
-    eli5: 'If someone at home hurts you — that\'s WRONG and ILLEGAL. Go to police or a Protection Officer. The law will protect you and make sure you stay safe at home. You can also contact the NCW helpline anytime!',
-    steps: ['Call Women Helpline: 1091 (immediate)', 'Go to nearest police station — file a Zero FIR', 'Contact Protection Officer (appointed in every district)', 'Collect evidence: photographs, medical records, witnesses', 'Apply for Protection Order from local Magistrate', 'Contact NALSA for free legal aid: 15100'],
-    emergencyAction: 'Women Helpline: 1091 | Emergency: 112',
-    severity: 'critical'
+    sections: ['IPC-498A', 'BNS-85', 'DV Act 2005', 'IPC-304B'],
+    eli5: 'If someone at home hurts you — that\'s WRONG and ILLEGAL. Go to police or a Protection Officer. The law will protect you and make sure you stay safe at home!',
+    steps: [
+      'Call Women Helpline: 1091 (immediate, free, 24/7)',
+      'Go to nearest police station — file a Zero FIR',
+      'Contact Protection Officer (appointed in every district)',
+      'Collect evidence: photographs, medical records, witnesses',
+      'Apply for Protection Order from local Magistrate',
+      'Contact NALSA for free legal aid: 15100',
+    ],
+    emergencyAction: 'Women Helpline: 1091 | Emergency: 112 | NCW: 7827-170-170',
+    severity: 'critical',
   },
+
+  // ── 3. FRAUD / FINANCIAL CHEATING ─────────────────────────────────────────
   {
-    keywords: ['cheated', 'fraud', 'scam', 'money stolen', 'online fraud', 'upi fraud', 'cyber fraud', 'fake', 'deceived', 'stolen money'],
+    keywords: [
+      // English
+      'cheated', 'fraud', 'scam', 'money stolen', 'online fraud', 'upi fraud',
+      'cyber fraud', 'fake', 'deceived', 'stolen money', 'investment fraud',
+      'ponzi', 'chit fund fraud',
+      // Hindi
+      'धोखाधड़ी', 'ठगी', 'पैसे गए', 'यूपीआई फ्रॉड', 'ऑनलाइन ठगी',
+      'चीटिंग', 'नकली', 'निवेश घोटाला',
+      // Marathi
+      'फसवणूक', 'पैसे गेले', 'यूपीआय फसवणूक', 'ऑनलाइन फसवणूक',
+      'घोटाळा', 'बनावट',
+    ],
     rights: [
-      { title: 'Right to File Police Complaint', article: 'Section 173 BNSS', desc: 'File FIR for cognizable offences like fraud (Section 318 BNS/420 IPC). Police MUST register your complaint.' },
+      { title: 'Right to File Police Complaint', article: 'Section 173 BNSS', desc: 'File FIR for cognizable offences like fraud. Police MUST register your complaint.' },
       { title: 'Right to File Cyber Complaint', article: 'IT Act 2000', desc: 'Online fraud: File at cybercrime.gov.in. For UPI/banking fraud, report to your bank and RBI Banking Ombudsman immediately.' },
       { title: 'Right to Compensation', article: 'Section 357 BNSS', desc: 'Court can award compensation from convict. Also apply for victim compensation scheme.' },
       { title: 'Right Against Cheating', article: 'Section 318 BNS / 420 IPC', desc: 'Cheating with dishonest inducement to deliver property is punishable up to 7 years + fine.' },
     ],
-    sections: ['IPC-420', 'BNS-318'],
-    eli5: 'Someone tricked you and took your money? That\'s called FRAUD and it\'s a crime! Go to the police immediately and tell them everything. Also call your bank right away if it was online so they can freeze the transaction!',
-    steps: ['For UPI/banking fraud: Call your bank IMMEDIATELY to reverse', 'Report at cybercrime.gov.in within 24 hours', 'File FIR at local police station', 'Keep all evidence: screenshots, messages, receipts', 'File complaint at RBI Ombudsman for banking-related fraud', 'Contact consumer forum if seller cheated you'],
-    emergencyAction: 'Cyber Crime Helpline: 1930 | RBI Banking Ombudsman: 14448',
-    severity: 'medium'
-  },
-  {
-    keywords: ['data privacy', 'my data leaked', 'privacy violation', 'phone tapped', 'surveillance', 'personal information misused', 'data breach'],
-    rights: [
-      { title: 'Fundamental Right to Privacy', article: 'Article 21 (Puttaswamy Judgment 2017)', desc: 'Privacy is a fundamental right. Unauthorized surveillance, data collection or breach violates your core rights.' },
-      { title: 'DPDP Act 2023 Rights', article: 'Digital Personal Data Protection Act, 2023', desc: 'Right to access your data, correct it, erase it, and know what is being collected. Complain to Data Protection Board.' },
-      { title: 'IT Act 2000 — Section 43A', article: 'Section 43A, IT Act 2000', desc: 'Companies holding sensitive personal data must maintain reasonable security. Breach = civil liability.' },
+    sections: ['IPC-420', 'BNS-318', 'IT Act-66D'],
+    eli5: 'Someone tricked you and took your money? That\'s FRAUD — a crime! Call 1930 (cyber helpline) and your bank immediately. The faster you report, the higher chance of getting money back!',
+    steps: [
+      'For UPI/banking fraud: Call your bank IMMEDIATELY to freeze/reverse',
+      'Call Cyber Crime Helpline: 1930 (24/7)',
+      'Report at cybercrime.gov.in within 24 hours',
+      'File FIR at local police station',
+      'Keep all evidence: screenshots, messages, receipts, transaction IDs',
+      'File complaint at RBI Ombudsman for banking-related fraud',
     ],
-    sections: [],
-    eli5: 'Your personal information (like your phone number, photos, address) belongs to YOU. No one can use it or share it without your permission. If they do, it\'s illegal and you can complain!',
-    steps: ['Document what data was breached and when', 'Report to the company involved demanding deletion', 'File complaint at cybercrime.gov.in', 'Report to Data Protection Board of India (DPBI)', 'If banking data — inform RBI and file police complaint'],
-    emergencyAction: 'Cyber Crime Helpline: 1930',
-    severity: 'medium'
+    emergencyAction: 'Cyber Crime Helpline: 1930 | RBI Ombudsman: 14448',
+    severity: 'medium',
   },
+
+  // ── 4. DATA PRIVACY / SURVEILLANCE ───────────────────────────────────────
   {
-    keywords: ['evicted', 'landlord', 'throwing out', 'vacate notice', 'tenant rights', 'illegal eviction', 'rent not returned'],
+    keywords: [
+      'data privacy', 'my data leaked', 'privacy violation', 'phone tapped',
+      'surveillance', 'personal information misused', 'data breach',
+      'डेटा लीक', 'प्राइवेसी', 'डेटा चोरी',
+      'डेटा लीक', 'गोपनीयता उल्लंघन',
+    ],
     rights: [
-      { title: 'Right Against Illegal Eviction', article: 'State Rent Control Acts', desc: 'Landlord cannot forcibly evict you without Court order. Forced eviction is illegal even if rent is unpaid.' },
-      { title: 'Notice Period Rights', article: 'Rent Agreement + State Law', desc: 'Landlord must give minimum 1 month notice (check your agreement). For residential: 15-30 days typically.' },
-      { title: 'Security Deposit Protection', article: 'State-specific + Consumer Law', desc: 'Security deposit must be returned within reasonable time after vacating. Non-return = consumer complaint.' },
+      { title: 'Fundamental Right to Privacy', article: 'Article 21 (Puttaswamy 2017)', desc: 'Privacy is a fundamental right. Unauthorized surveillance or data breach violates your core rights.' },
+      { title: 'DPDP Act 2023 Rights', article: 'Digital Personal Data Protection Act, 2023', desc: 'Right to access, correct, erase your data and know what is collected. Complain to Data Protection Board.' },
+      { title: 'IT Act — Section 43A', article: 'Section 43A, IT Act 2000', desc: 'Companies holding sensitive data must maintain reasonable security. Breach = civil liability.' },
+    ],
+    sections: ['IT Act-43A', 'DPDP Act 2023', 'Article 21'],
+    eli5: 'Your personal info belongs to YOU. No one can share it without permission. If they do, it\'s illegal and you can complain to cybercrime and get compensation!',
+    steps: [
+      'Document what data was breached and when',
+      'Report to the company demanding immediate deletion',
+      'File complaint at cybercrime.gov.in',
+      'Report to Data Protection Board of India',
+      'If banking data — inform RBI and file police complaint',
+    ],
+    emergencyAction: 'Cyber Crime Helpline: 1930',
+    severity: 'medium',
+  },
+
+  // ── 5. TENANT / ILLEGAL EVICTION ──────────────────────────────────────────
+  {
+    keywords: [
+      'evicted', 'landlord', 'throwing out', 'vacate notice', 'tenant rights',
+      'illegal eviction', 'rent not returned', 'security deposit',
+      // Hindi
+      'मकान मालिक', 'किरायेदार', 'बेदखल', 'किराया', 'जमा वापस नहीं',
+      'खाली करने को कह रहा', 'अवैध बेदखली',
+      // Marathi
+      'मालक', 'भाडेकरू', 'बेदखल', 'घर खाली', 'डिपॉझिट परत नाही',
+    ],
+    rights: [
+      { title: 'Right Against Illegal Eviction', article: 'State Rent Control Acts', desc: 'Landlord cannot forcibly evict you without a Court order. Forced eviction is illegal even if rent is unpaid.' },
+      { title: 'Notice Period Rights', article: 'Rent Agreement + State Law', desc: 'Landlord must give minimum 1 month notice. For residential: 15-30 days typically.' },
+      { title: 'Security Deposit Protection', article: 'State law + Consumer Law', desc: 'Security deposit must be returned within reasonable time after vacating. Non-return = consumer complaint.' },
       { title: 'Right to Court Process', article: 'CPC / Rent Control Act', desc: 'Any eviction must go through proper court eviction proceedings. Courts protect bonafide tenants.' },
     ],
-    sections: [],
-    eli5: 'If you live in a rented house, your landlord cannot just throw you out. They must give you proper notice and go through the court. Your deposit money must come back to you!',
-    steps: ['Don\'t vacate immediately — know your rights', 'Review your rent agreement carefully', 'Send written reply disputing illegal eviction', 'Approach Rent Controller/Civil Court for protection', 'File police complaint if forcible eviction attempted', 'Check state-specific Rent Control Act for your city'],
+    sections: ['State Rent Control Act', 'CPC Order 39', 'Transfer of Property Act'],
+    eli5: 'If you live in a rented house, your landlord cannot just throw you out. They must give proper notice and go through court. Your deposit money must come back to you!',
+    steps: [
+      'Do NOT vacate immediately — know your rights first',
+      'Review your rent agreement carefully',
+      'Send written reply disputing illegal eviction via registered post',
+      'Approach Rent Controller/Civil Court for protection order',
+      'File police complaint if forcible eviction attempted',
+      'Contact NALSA for free legal aid: 15100',
+    ],
     emergencyAction: 'Contact Rent Control Officer of your city/district',
-    severity: 'medium'
+    severity: 'medium',
   },
+
+  // ── 6. ROAD ACCIDENT ──────────────────────────────────────────────────────
   {
-    keywords: ['accident', 'road accident', 'car accident', 'bike accident', 'hit by vehicle', 'motor accident', 'MACT claim'],
-    rights: [
-      { title: 'Right to Compensation (MACT)', article: 'Motor Vehicles Act 1988 / 2019', desc: 'Victim of road accident can claim compensation from Motor Accident Claims Tribunal (MACT) — often within 6 months.' },
-      { title: 'Right to Emergency Medical Treatment', article: 'RBI Circular / MV Act 2019', desc: 'Any hospital MUST give emergency treatment to accident victims. Cashless treatment at empanelled hospitals. Cannot be denied on payment grounds.' },
-      { title: 'Hit & Run Compensation', article: 'Section 161, MV Act 2019', desc: 'Even if vehicle owner unknown, you get ₹50,000 compensation for serious injuries, ₹2 lakh for death from Solatium Fund.' },
-      { title: 'Right to FIR & Insurance Claim', article: 'Section 154 BNSS / Insurance Act', desc: 'File FIR immediately. Notify your insurance company within 24 hours. Third-party insurance covers victim compensation.' },
+    keywords: [
+      'accident', 'road accident', 'car accident', 'bike accident',
+      'hit by vehicle', 'motor accident', 'MACT claim', 'hit and run',
+      // Hindi
+      'दुर्घटना', 'सड़क हादसा', 'गाड़ी ने मारा', 'एक्सीडेंट',
+      // Marathi
+      'अपघात', 'रस्ता अपघात', 'गाडी लागली',
     ],
-    sections: ['IPC-279'],
-    eli5: 'If a car or bike hits you, the hospital MUST treat you — they can\'t ask for money first in emergencies! You can also get money to pay for your treatment and losses from the court or government fund!',
-    steps: ['Call ambulance: 108', 'File FIR at nearest police station', 'Get complete medical treatment — hospital cannot deny', 'Photograph the scene, vehicle number, injuries', 'File claim at MACT within 6 months', 'For hit-and-run: Apply to MACT for Solatium Fund'],
+    rights: [
+      { title: 'Right to Compensation (MACT)', article: 'Motor Vehicles Act 1988/2019', desc: 'Victim can claim compensation from Motor Accident Claims Tribunal (MACT) within 6 months.' },
+      { title: 'Right to Emergency Medical Treatment', article: 'MV Act 2019', desc: 'Any hospital MUST give emergency treatment. Cannot be denied on payment grounds.' },
+      { title: 'Hit & Run Compensation', article: 'Section 161, MV Act 2019', desc: '₹50,000 for serious injuries, ₹2 lakh for death from government Solatium Fund even if driver unknown.' },
+      { title: 'Right to FIR & Insurance Claim', article: 'Section 154 BNSS / Insurance Act', desc: 'File FIR immediately. Notify insurance company within 24 hours.' },
+    ],
+    sections: ['IPC-279', 'MV Act-161', 'MV Act-166'],
+    eli5: 'If a car or bike hits you, the hospital MUST treat you first — they cannot ask for money! You can also get compensation money from the court or government even if the driver ran away!',
+    steps: [
+      'Call ambulance: 108 immediately',
+      'File FIR at nearest police station',
+      'Get complete medical treatment — hospital cannot deny emergency care',
+      'Photograph the scene, vehicle number, injuries',
+      'File MACT claim within 6 months',
+      'For hit-and-run: Apply to MACT for Solatium Fund',
+    ],
     emergencyAction: 'Ambulance: 108 | Emergency: 112',
-    severity: 'high'
+    severity: 'high',
   },
+
+  // ── 7. WORKPLACE / LABOUR RIGHTS ──────────────────────────────────────────
   {
-    keywords: ['job lost', 'wrongfully terminated', 'fired illegally', 'workplace harassment', 'harassment at work', 'sexual harassment at workplace', 'posh act', 'employer not paying'],
-    rights: [
-      { title: 'Right Against Wrongful Termination', article: 'Industrial Disputes Act 1947 / BNS', desc: 'Illegal termination: file complaint with Labour Commissioner within 3 years. Entitled to reinstatement and back wages.' },
-      { title: 'POSH Act Protection (Sexual Harassment)', article: 'POSH Act 2013', desc: 'Every company with 10+ employees must have Internal Complaints Committee (ICC). File complaint within 3 months of incident.' },
-      { title: 'Right to PF and Gratuity', article: 'EPF Act 1952 / Payment of Gratuity Act 1972', desc: 'Employer MUST pay Provident Fund (PF) and Gratuity (after 5 years). Non-payment = criminal offence.' },
-      { title: 'Right to Salary Payment', article: 'Payment of Wages Act 1936', desc: 'Employer must pay salary by 7th (small org) or 10th (large org) of next month. Non-payment: Labour Court complaint.' },
+    keywords: [
+      'job lost', 'wrongfully terminated', 'fired illegally', 'workplace harassment',
+      'harassment at work', 'sexual harassment at workplace', 'posh act',
+      'employer not paying', 'salary not paid', 'no salary',
+      // Hindi
+      'नौकरी गई', 'वेतन नहीं मिला', 'काम से निकाला', 'कार्यस्थल उत्पीड़न',
+      'यौन उत्पीड़न', 'पीएफ नहीं मिला',
+      // Marathi
+      'नोकरी गेली', 'पगार नाही', 'कामावरून काढले', 'कामाच्या ठिकाणी छळ',
     ],
-    sections: [],
-    eli5: 'If your boss fires you unfairly, doesn\'t pay your salary, or someone harasses you at work — that\'s WRONG and the law protects you! You can complain to the Labour Office and they will help you get your money and rights back.',
-    steps: ['Document everything: letters, messages, salary slips', 'File complaint with Labour Commissioner of your district', 'For POSH: File with ICC or Magistrate if no ICC', 'For PF issues: File complaint at EPFO regional office', 'Contact Labour Court for wrongful termination', 'NALSA provides free legal aid for labour disputes'],
-    emergencyAction: 'Labour Department Helpline: 1800-419-5090 | POSH ICC complaint',
-    severity: 'medium'
+    rights: [
+      { title: 'Right Against Wrongful Termination', article: 'Industrial Disputes Act 1947', desc: 'Illegal termination: file complaint with Labour Commissioner. Entitled to reinstatement and back wages.' },
+      { title: 'POSH Act Protection (Sexual Harassment)', article: 'POSH Act 2013', desc: 'Every company with 10+ employees must have ICC. File complaint within 3 months.' },
+      { title: 'Right to PF and Gratuity', article: 'EPF Act 1952 / Gratuity Act 1972', desc: 'Employer MUST pay PF and Gratuity (after 5 years). Non-payment = criminal offence.' },
+      { title: 'Right to Salary Payment', article: 'Payment of Wages Act 1936', desc: 'Employer must pay salary by 7th/10th of next month. Non-payment: Labour Court complaint.' },
+    ],
+    sections: ['Payment of Wages Act', 'Industrial Disputes Act', 'POSH Act 2013', 'EPF Act'],
+    eli5: 'If your boss fires you unfairly or doesn\'t pay salary — the law protects you! You can complain to the Labour Office and they will help you get your money and job back.',
+    steps: [
+      'Document everything: letters, messages, salary slips, appointment letter',
+      'File complaint with Labour Commissioner of your district',
+      'For POSH: File with ICC or Magistrate if no ICC exists',
+      'For PF issues: File complaint at EPFO regional office: 1800-118-005',
+      'Contact Labour Court for wrongful termination',
+      'NALSA provides free legal aid for labour disputes: 15100',
+    ],
+    emergencyAction: 'Labour Department Helpline: 1800-419-5090',
+    severity: 'medium',
+  },
+
+  // ── 8. CONSUMER COMPLAINTS ────────────────────────────────────────────────
+  {
+    keywords: [
+      'defective product', 'consumer complaint', 'bad service', 'refund not given',
+      'product damaged', 'cheated by company', 'fake goods', 'adulterated',
+      'consumer court', 'consumer forum',
+      // Hindi
+      'उपभोक्ता शिकायत', 'खराब सामान', 'वापसी नहीं मिली', 'मिलावट',
+      'कंपनी ने ठगा', 'नकली माल',
+      // Marathi
+      'ग्राहक तक्रार', 'खराब माल', 'परतावा नाही', 'भेसळ',
+      'कंपनीने फसवले',
+    ],
+    rights: [
+      { title: 'Right Under Consumer Protection Act 2019', article: 'Consumer Protection Act 2019', desc: 'You can file complaint in District Consumer Commission for claims up to ₹50 lakh. State Commission up to ₹2 crore. NCDRC above ₹2 crore.' },
+      { title: 'Right to Refund & Replacement', article: 'Section 35, Consumer Protection Act', desc: 'You are entitled to replacement, repair, or full refund for defective goods or deficient services.' },
+      { title: 'Right Against Unfair Trade Practices', article: 'Section 2(47), CPA 2019', desc: 'False advertisement, misleading claims, restrictive practices are unfair trade practices actionable under law.' },
+      { title: 'Right to Product Liability Compensation', article: 'Chapter VI, CPA 2019', desc: 'Manufacturer and seller are jointly liable for harm caused by defective product. You can claim compensation.' },
+    ],
+    sections: ['Consumer Protection Act 2019', 'CPA-35', 'CPA-89'],
+    eli5: 'If a company sold you something broken or didn\'t give a service they promised — you can complain to the Consumer Court! They will make the company give you back your money or replace the product.',
+    steps: [
+      'Keep all receipts, bills, warranty cards, and communication',
+      'Send written complaint to company demanding resolution',
+      'If no response in 30 days, file at District Consumer Commission',
+      'You can file online at edaakhil.nic.in',
+      'No lawyer needed for claims up to ₹5 lakh',
+      'National Consumer Helpline: 1800-11-4000',
+    ],
+    emergencyAction: 'National Consumer Helpline: 1800-11-4000 | Online: edaakhil.nic.in',
+    severity: 'medium',
+  },
+
+  // ── 9. MEDICAL NEGLIGENCE ─────────────────────────────────────────────────
+  {
+    keywords: [
+      'doctor negligence', 'hospital negligence', 'wrong treatment', 'medical error',
+      'operation went wrong', 'doctor mistake', 'wrong medicine', 'hospital refused',
+      'medical negligence',
+      // Hindi
+      'डॉक्टर की गलती', 'अस्पताल की लापरवाही', 'गलत इलाज', 'मेडिकल नेग्लिजेंस',
+      'ऑपरेशन में गड़बड़ी',
+      // Marathi
+      'डॉक्टरांची चूक', 'रुग्णालयाची निष्काळजीपणा', 'चुकीचे उपचार',
+    ],
+    rights: [
+      { title: 'Right to File Consumer Complaint', article: 'Consumer Protection Act 2019', desc: 'Medical services fall under CPA. File complaint against doctor/hospital in Consumer Commission.' },
+      { title: 'Right to MCI/NMC Complaint', article: 'National Medical Commission Act', desc: 'File complaint against doctor with State Medical Council or NMC for ethical violations.' },
+      { title: 'Right to Hospital Records', article: 'MCI Regulations / RTI', desc: 'You have the right to access all medical records, discharge summaries, and test reports immediately.' },
+      { title: 'Right to Compensation', article: 'Law of Torts / CPA 2019', desc: 'Compensation for death, injury or aggravation due to doctor negligence can be claimed in Consumer Commission or Civil Court.' },
+    ],
+    sections: ['Consumer Protection Act 2019', 'NMC Act 2020', 'Indian Medical Council'],
+    eli5: 'If a doctor or hospital made a mistake that hurt you — you don\'t have to accept it! You can file a complaint and get compensation. The consumer court handles medical negligence cases!',
+    steps: [
+      'Collect all medical records, prescriptions, bills, test reports',
+      'Get a second opinion from another qualified doctor',
+      'File complaint with District Consumer Commission (edaakhil.nic.in)',
+      'Also file complaint with State Medical Council',
+      'For death cases: file FIR for culpable homicide',
+      'NALSA provides free legal aid: 15100',
+    ],
+    emergencyAction: 'National Consumer Helpline: 1800-11-4000 | Police: 100 (for death cases)',
+    severity: 'high',
+  },
+
+  // ── 10. PROPERTY DISPUTE ──────────────────────────────────────────────────
+  {
+    keywords: [
+      'property dispute', 'land grabbed', 'encroachment', 'illegal construction',
+      'property fraud', 'fake sale deed', 'benami property', 'inheritance dispute',
+      'zameen', 'land dispute',
+      // Hindi
+      'ज़मीन विवाद', 'संपत्ति विवाद', 'जमीन पर कब्जा', 'अवैध निर्माण',
+      'विरासत विवाद', 'बेनामी संपत्ति', 'नकली रजिस्ट्री',
+      // Marathi
+      'जमीन वाद', 'मालमत्ता वाद', 'अतिक्रमण', 'बनावट दस्तऐवज',
+      'वारसा वाद',
+    ],
+    rights: [
+      { title: 'Right to Approach Civil Court', article: 'Code of Civil Procedure', desc: 'File civil suit for declaration of title, possession, injunction against encroachment.' },
+      { title: 'Right Against Benami Transactions', article: 'Benami Transactions Prohibition Act 1988', desc: 'Benami property transactions are prohibited and punishable with up to 7 years imprisonment.' },
+      { title: 'Right to Revenue Records', article: 'State Revenue Laws / RTI', desc: 'Right to access land records (7/12 extract, mutation records) from Tehsildar or online portals.' },
+      { title: 'Right to Injunction', article: 'Specific Relief Act / CPC Order 39', desc: 'Approach court for temporary injunction to stop illegal construction or encroachment immediately.' },
+    ],
+    sections: ['Specific Relief Act', 'Transfer of Property Act', 'CPC', 'Registration Act 1908'],
+    eli5: 'If someone is taking your land or property without permission — you can go to court and get it back! The court can also stop them immediately with an injunction order.',
+    steps: [
+      'Collect all property documents: sale deed, mutation, property tax receipts',
+      'Get land records (7/12) from Tehsildar or state land portal',
+      'Send legal notice to encroacher via registered post',
+      'File civil suit for declaration, possession, and injunction',
+      'File police complaint if criminal trespass (IPC 441/BNS)',
+      'For revenue matters: approach Sub-Divisional Magistrate (SDM)',
+    ],
+    emergencyAction: 'Police: 100 (for criminal trespass) | Civil Court (for possession)',
+    severity: 'medium',
+  },
+
+  // ── 11. CASTE DISCRIMINATION / SC-ST ATROCITY ─────────────────────────────
+  {
+    keywords: [
+      'caste discrimination', 'untouchability', 'caste abuse', 'dalit harassment',
+      'sc st atrocity', 'caste violence', 'atrocity act', 'caste slur',
+      // Hindi
+      'जाति उत्पीड़न', 'छुआछूत', 'दलित', 'अत्याचार अधिनियम', 'जातिगत हिंसा',
+      'जाति गाली', 'एससी एसटी',
+      // Marathi
+      'जातीय भेदभाव', 'अस्पृश्यता', 'दलित', 'अत्याचार कायदा',
+      'जातीय हिंसा',
+    ],
+    rights: [
+      { title: 'Protection Under SC/ST (PoA) Act 1989', article: 'SC/ST Prevention of Atrocities Act 1989', desc: 'Comprehensive protection against atrocities. Special courts, special public prosecutors, and mandatory registration of FIR.' },
+      { title: 'Right Against Untouchability', article: 'Article 17 + Protection of Civil Rights Act', desc: 'Untouchability is abolished and its practice is an offence punishable under law.' },
+      { title: 'Right to Victim Compensation', article: 'SC/ST PoA Act — Rule 12(4)', desc: 'State government must provide relief and compensation to atrocity victims. Interim relief to be paid within 7 days.' },
+      { title: 'Mandatory FIR Registration', article: 'SC/ST PoA Act', desc: 'Police cannot refuse to register FIR under SC/ST Act. Refusal is itself an offence.' },
+    ],
+    sections: ['SC/ST PoA Act 1989', 'Article 17', 'Protection of Civil Rights Act 1955'],
+    eli5: 'Treating someone badly because of their caste is ILLEGAL in India. If it happens to you, the police MUST register a case. The government also provides compensation to you as a victim.',
+    steps: [
+      'File FIR at the police station — they CANNOT refuse under SC/ST Act',
+      'Contact SC/ST Cell in your district (special police unit)',
+      'Apply for immediate victim relief/compensation from District Collector',
+      'Contact State SC/ST Commission for independent oversight',
+      'For non-registration: approach SP or Magistrate',
+      'National SC Commission Helpline: 011-23354969',
+    ],
+    emergencyAction: 'Police: 100 | SC/ST Commission: 011-23354969 | NALSA: 15100',
+    severity: 'critical',
+  },
+
+  // ── 12. CHILD RIGHTS / CHILD ABUSE ────────────────────────────────────────
+  {
+    keywords: [
+      'child abuse', 'child sexual abuse', 'pocso', 'child labour', 'minor abuse',
+      'child trafficking', 'missing child', 'child harassment',
+      // Hindi
+      'बाल शोषण', 'बच्चे के साथ दुर्व्यवहार', 'बाल मजदूरी', 'लापता बच्चा',
+      'नाबालिग', 'पोक्सो',
+      // Marathi
+      'बाल अत्याचार', 'मुलाचे शोषण', 'बालमजुरी', 'हरवलेले मूल',
+    ],
+    rights: [
+      { title: 'POCSO Act Protection', article: 'POCSO Act 2012', desc: 'Any sexual act with or against a child (under 18) is a serious offence. Mandatory reporting by anyone who knows.' },
+      { title: 'Right to Special POCSO Court', article: 'POCSO Act 2012 — Section 28', desc: 'Cases must be tried in designated special courts, with child-friendly procedures and trial in 1 year.' },
+      { title: 'Right Against Child Labour', article: 'Child Labour (Prohibition) Act 1986', desc: 'Employment of children under 14 in hazardous occupations is prohibited. Report to Labour Commissioner.' },
+      { title: 'Right to Compensation', article: 'POCSO Act / NALSA Scheme', desc: 'Child victims are entitled to compensation from the state under Section 33(8) POCSO and NALSA schemes.' },
+    ],
+    sections: ['POCSO Act 2012', 'Child Labour Act', 'JJ Act 2015'],
+    eli5: 'No one is allowed to hurt a child. If someone does, it\'s a very serious crime. ANY adult who knows about child abuse must report it to the police. The child will be protected and the abuser will be punished.',
+    steps: [
+      'File FIR immediately at nearest police station',
+      'Call Childline: 1098 (24/7 free, multilingual)',
+      'Child Crime must be tried in Special POCSO Court',
+      'Apply for interim compensation from District Legal Services Authority',
+      'Child\'s identity must be kept confidential — notify media if they report',
+      'Contact NCPCR: 1800-121-2830',
+    ],
+    emergencyAction: 'Childline: 1098 | Police: 100 | NCPCR: 1800-121-2830',
+    severity: 'critical',
+  },
+
+  // ── 13. ENVIRONMENTAL POLLUTION / NUISANCE ─────────────────────────────────
+  {
+    keywords: [
+      'pollution', 'factory pollution', 'noise pollution', 'air pollution',
+      'water contamination', 'environmental damage', 'illegal dumping',
+      'chemical waste', 'industrial waste',
+      // Hindi
+      'प्रदूषण', 'फैक्टरी प्रदूषण', 'शोर प्रदूषण', 'गंदा पानी',
+      'पर्यावरण नुकसान', 'रासायनिक कचरा',
+      // Marathi
+      'प्रदूषण', 'कारखाना प्रदूषण', 'आवाज प्रदूषण', 'दूषित पाणी',
+    ],
+    rights: [
+      { title: 'Right to Clean Environment', article: 'Article 21 (Subhash Kumar 1991)', desc: 'Right to life includes right to a clean environment. Environmental damage can be challenged in court.' },
+      { title: 'Right to Complain to CPCB/SPCB', article: 'Environment Protection Act 1986', desc: 'Complain to Central/State Pollution Control Board. They have power to shut down polluting industries.' },
+      { title: 'Right to NGT Petition', article: 'National Green Tribunal Act 2010', desc: 'File petition in National Green Tribunal for any environmental grievance. No court fee for affected individuals.' },
+      { title: 'Right to Compensation', article: 'Environment Protection Act / NGT', desc: 'NGT can award compensation to individuals and communities harmed by environmental damage.' },
+    ],
+    sections: ['EPA 1986', 'Air Act 1981', 'Water Act 1974', 'NGT Act 2010'],
+    eli5: 'Clean air and clean water are your rights! If a factory or anyone is polluting your area, you can complain to the Pollution Board. You can also go to the National Green Tribunal and get compensation!',
+    steps: [
+      'Document pollution with photos, videos, and health impact evidence',
+      'File complaint with State Pollution Control Board (SPCB)',
+      'Approach local Municipal Corporation for noise/dumping complaints',
+      'File petition at National Green Tribunal (NGT): ngtnational.nic.in',
+      'For water contamination: contact local Jal Board and Health Department',
+      'File PIL in High Court if large scale environmental damage',
+    ],
+    emergencyAction: 'CPCB Helpline: 1800-11-4455 | NGT: ngtnational.nic.in',
+    severity: 'medium',
+  },
+
+  // ── 14. LOAN HARASSMENT / BANKING ISSUES ──────────────────────────────────
+  {
+    keywords: [
+      'loan harassment', 'recovery agent', 'bank harassing', 'debt collector',
+      'threatening for loan', 'illegal recovery', 'bank fraud', 'cheque bounce',
+      'emi issue', 'loan app fraud',
+      // Hindi
+      'लोन उत्पीड़न', 'रिकवरी एजेंट', 'बैंक परेशान', 'धमकी दे रहा है',
+      'चेक बाउंस', 'ऑनलाइन लोन ऐप',
+      // Marathi
+      'कर्ज छळ', 'रिकव्हरी एजंट', 'बँक त्रास', 'चेक बाऊंस',
+    ],
+    rights: [
+      { title: 'RBI Fair Practices Code', article: 'RBI Guidelines', desc: 'Recovery agents cannot call before 8 AM or after 7 PM. Cannot threaten, abuse or harass. Violations = complaint to RBI.' },
+      { title: 'Right to Complain to RBI Ombudsman', article: 'RBI Integrated Ombudsman', desc: 'For all bank-related complaints: file at bankingombudsman.rbi.org.in. Free, time-bound resolution.' },
+      { title: 'Right Against Illegal Loan App', article: 'IT Act / RBI Circular', desc: 'Loan apps not registered with RBI are illegal. Threatening messages and data theft by loan apps is criminal.' },
+      { title: 'Section 138 NI Act — Cheque Bounce', article: 'Negotiable Instruments Act', desc: 'Cheque dishonour is criminal offence punishable up to 2 years. Complainant must send demand notice within 30 days.' },
+    ],
+    sections: ['RBI Fair Practices Code', 'NI Act Section 138', 'IT Act'],
+    eli5: 'If a bank or recovery agent is threatening you — that\'s illegal! They cannot call you at odd hours or abuse you. You can file a complaint with RBI Ombudsman and the police!',
+    steps: [
+      'Document all harassing calls, messages, and visits with dates/times',
+      'Send written complaint to the bank\'s Grievance Redressal Officer',
+      'File complaint at RBI Banking Ombudsman: bankingombudsman.rbi.org.in',
+      'For threatening behavior: file FIR at police station',
+      'For illegal loan apps: report to cybercrime.gov.in and call 1930',
+      'For cheque bounce: send legal demand notice within 30 days of dishonour',
+    ],
+    emergencyAction: 'RBI Ombudsman: bankingombudsman.rbi.org.in | Cyber Crime: 1930',
+    severity: 'medium',
+  },
+
+  // ── 15. RTI DENIAL / GOVERNMENT INACTION ──────────────────────────────────
+  {
+    keywords: [
+      'rti denied', 'government not responding', 'rti rejected', 'government corruption',
+      'bribe demanded', 'official not working', 'public servant', 'rti appeal',
+      // Hindi
+      'आरटीआई अस्वीकृत', 'सरकारी भ्रष्टाचार', 'रिश्वत मांगी', 'सरकार जवाब नहीं दे रही',
+      'सरकारी अधिकारी', 'आरटीआई अपील',
+      // Marathi
+      'आरटीआय नाकारले', 'सरकारी भ्रष्टाचार', 'लाच मागितली',
+      'सरकारी अधिकारी काम करत नाही',
+    ],
+    rights: [
+      { title: 'Right to Information (RTI)', article: 'RTI Act 2005', desc: 'Every citizen can seek information from any public authority. Response must come within 30 days (48 hours for life/liberty matters).' },
+      { title: 'Right to First and Second Appeal', article: 'RTI Act — Section 19', desc: 'If PIO doesn\'t respond: First Appeal to senior officer within 30 days. Second Appeal to CIC/SIC within 90 days.' },
+      { title: 'Right Against Demanding Bribe', article: 'Prevention of Corruption Act 1988', desc: 'Demanding a bribe is a criminal offence. Report to Anti-Corruption Bureau (ACB). You can conduct sting operation.' },
+      { title: 'Whistleblower Protection', article: 'Whistle Blowers Protection Act 2014', desc: 'Persons exposing corruption are protected. File disclosure with CVC, Lokpal, or CBI.' },
+    ],
+    sections: ['RTI Act 2005', 'Prevention of Corruption Act 1988', 'Lokpal Act 2013'],
+    eli5: 'You have the right to ask the government anything! If they don\'t answer your RTI in 30 days, you can appeal. If someone in government asks for a bribe — that\'s a crime and you can get them arrested!',
+    steps: [
+      'File RTI online at rtionline.gov.in',
+      'If no response in 30 days: file First Appeal to First Appellate Authority',
+      'If First Appeal fails: file Second Appeal to CIC/SIC within 90 days',
+      'For bribery: report to Anti-Corruption Bureau (ACB) of your state',
+      'File complaint with Lokpal (central): lokpal.nic.in',
+      'CVC Complaint: cvc.gov.in',
+    ],
+    emergencyAction: 'CVC Hotline: 011-24600200 | ACB (Anti-Corruption): varies by state',
+    severity: 'medium',
+  },
+
+  // ── 16. CYBERBULLYING / ONLINE HARASSMENT ─────────────────────────────────
+  {
+    keywords: [
+      'cyberbullying', 'online harassment', 'trolling', 'morphed photo',
+      'threatening online', 'fake profile', 'identity theft online', 'revenge porn',
+      'sextortion', 'blackmail online', 'deepfake',
+      // Hindi
+      'साइबर बुलिंग', 'ऑनलाइन उत्पीड़न', 'नकली प्रोफाइल', 'मॉर्फ्ड फोटो',
+      'ब्लैकमेल', 'सेक्सटॉर्शन',
+      // Marathi
+      'सायबर बुलिंग', 'ऑनलाइन छळ', 'बनावट प्रोफाइल', 'ब्लॅकमेल',
+    ],
+    rights: [
+      { title: 'Right Under IT Act Section 66A/67', article: 'IT Act 2000 + 2008', desc: 'Sending threatening/offensive messages online is punishable. Sharing obscene material is punishable up to 5 years.' },
+      { title: 'Right Against Stalking/Harassment (Women)', article: 'BNS Section 78 / IPC 354D', desc: 'Cyberstalking by following/monitoring a woman online is a criminal offence punishable with imprisonment.' },
+      { title: 'Right to Report Morphed Images', article: 'IT Act Section 66E/67A', desc: 'Publishing private photos without consent is punishable up to 3 years. Report to cybercrime immediately.' },
+      { title: 'Right to Have Content Removed', article: 'IT Act Section 79 + Intermediary Guidelines', desc: 'Social media platforms must remove reported content within 24-36 hours. File complaint directly with platform and police.' },
+    ],
+    sections: ['IT Act-66', 'IT Act-67', 'BNS-78', 'DPDP Act 2023'],
+    eli5: 'If someone is being mean to you online, sending fake pictures of you, or threatening you — that\'s a crime! You can report it to the cyber police. They have special teams just for online crimes!',
+    steps: [
+      'Screenshot and preserve ALL evidence before blocking/reporting',
+      'Report to cybercrime.gov.in — choose "Women/Children Related Crime"',
+      'Call Cyber Crime Helpline: 1930 (24/7)',
+      'Report the account/content on the platform directly',
+      'File FIR at local police station',
+      'For women: contact Cyber Crime Cell for Women in your state',
+    ],
+    emergencyAction: 'Cyber Crime Helpline: 1930 | Women Helpline: 1091',
+    severity: 'high',
   },
 ];
 

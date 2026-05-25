@@ -89,6 +89,15 @@ class SituationType(str, Enum):
     traffic_accident = "traffic_accident"
     employment_issue = "employment_issue"
     property_dispute = "property_dispute"
+    # New categories (v2)
+    consumer_complaint = "consumer_complaint"
+    medical_negligence = "medical_negligence"
+    caste_discrimination = "caste_discrimination"
+    child_abuse = "child_abuse"
+    environmental_pollution = "environmental_pollution"
+    loan_harassment = "loan_harassment"
+    rti_denial = "rti_denial"
+    cyberbullying = "cyberbullying"
 
 class SituationClassificationResponse(BaseModel):
     situation_type: SituationType

@@ -1,4 +1,5 @@
 import { useAuth } from '../context/AuthContext';
+import { useLang } from '../context/LanguageContext';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ShieldCheck, Scale, FileText, Lock, Users, Briefcase,
@@ -15,6 +16,7 @@ import CourtDashboard from './CourtDashboard';
 // CITIZEN DASHBOARD
 // ──────────────────────────────────────────────
 function CitizenDashboard({ user }) {
+  const { t, lang } = useLang();
   const scorecard = user?.legalScorecard || { rightsKnowledge: 0, firReadiness: 0, overallScore: 0 };
 
   const quickActions = [
@@ -36,13 +38,17 @@ function CitizenDashboard({ user }) {
           {user?.avatar || 'U'}
         </div>
         <div style={{ flex: 1 }}>
-          <h2 style={{ margin: 0, fontSize: '1.3rem' }}>Welcome, {user?.name?.split(' ')[0] || 'Citizen'}! 🙏</h2>
+          <h2 style={{ margin: 0, fontSize: '1.3rem' }}>
+            {lang === 'hi' ? `स्वागत है, ${user?.name?.split(' ')[0] || 'नागरिक'}! 🙏` :
+             lang === 'mr' ? `स्वागत आहे, ${user?.name?.split(' ')[0] || 'नागरिक'}! 🙏` :
+             `Welcome, ${user?.name?.split(' ')[0] || 'Citizen'}! 🙏`}
+          </h2>
           <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
             {user?.occupation && <span>{user.occupation} • </span>}
             {user?.location && <span>{user.location}</span>}
           </div>
           <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.5rem', flexWrap: 'wrap' }}>
-            <span className="badge badge-primary">Citizen</span>
+            <span className="badge badge-primary">{t('citizen')}</span>
             {user?.kycVerified && <span className="badge badge-success">✓ KYC Verified</span>}
             <span className="badge badge-gray">Member since {user?.joinedDate?.slice(0, 7) || '2025'}</span>
           </div>
@@ -50,8 +56,8 @@ function CitizenDashboard({ user }) {
         {/* Legal Scorecard */}
         <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
           {[
-            { label: 'Rights Knowledge', value: scorecard.rightsKnowledge, color: '#0d9488' },
-            { label: 'Legal Readiness', value: scorecard.overallScore, color: '#7c3aed' },
+            { label: lang === 'hi' ? 'अधिकारों का ज्ञान' : lang === 'mr' ? 'अधिकार ज्ञान' : 'Rights Knowledge', value: scorecard.rightsKnowledge, color: '#0d9488' },
+            { label: lang === 'hi' ? 'कानूनी तैयारी' : lang === 'mr' ? 'कायदेशीर तयारी' : 'Legal Readiness', value: scorecard.overallScore, color: '#7c3aed' },
           ].map(s => (
             <div key={s.label} style={{ textAlign: 'center', minWidth: 80 }}>
               <div style={{ fontSize: '1.5rem', fontWeight: 900, color: s.color }}>{s.value}%</div>
@@ -68,15 +74,17 @@ function CitizenDashboard({ user }) {
       <div style={{ padding: '0.875rem 1.25rem', background: 'linear-gradient(90deg, rgba(239,68,68,0.1), rgba(239,68,68,0.05))', borderRadius: '0.875rem', border: '1px solid rgba(239,68,68,0.2)', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.875rem', flexWrap: 'wrap' }}>
         <AlertCircle size={20} color="#ef4444" style={{ flexShrink: 0 }} />
         <div style={{ flex: 1 }}>
-          <span style={{ fontWeight: 700, color: '#ef4444', fontSize: '0.9rem' }}>Emergency?</span>
+          <span style={{ fontWeight: 700, color: '#ef4444', fontSize: '0.9rem' }}>
+            {lang === 'hi' ? 'आपातकालीन?' : lang === 'mr' ? 'आणीबाणी?' : 'Emergency?'}
+          </span>
           <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginLeft: '0.5rem' }}>Call 112 (Police) • 1091 (Women) • 15100 (Free Legal Aid) • 1930 (Cyber Crime)</span>
         </div>
-        <Link to="/situation" className="btn btn-sm" style={{ background: '#ef4444', color: 'white', flexShrink: 0 }}><Zap size={13} /> Know My Rights NOW</Link>
+        <Link to="/situation" className="btn btn-sm" style={{ background: '#ef4444', color: 'white', flexShrink: 0 }}><Zap size={13} /> {lang === 'hi' ? 'अभी मेरे अधिकार जानें' : lang === 'mr' ? 'आता माझे अधिकार जाणून घ्या' : 'Know My Rights NOW'}</Link>
       </div>
 
       {/* Quick Actions Grid */}
       <h3 className="mb-3" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-        <Zap size={18} color="var(--teal-600)" /> Quick Actions
+        <Zap size={18} color="var(--teal-600)" /> {t('quickActions')}
       </h3>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '0.875rem', marginBottom: '2rem' }}>
         {quickActions.map(a => (
@@ -95,7 +103,7 @@ function CitizenDashboard({ user }) {
         {/* My Cases */}
         <div>
           <h3 className="mb-3" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Briefcase size={18} color="var(--teal-600)" /> My Cases
+            <Briefcase size={18} color="var(--teal-600)" /> {t('myCases')}
           </h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             {mockCases.slice(0, 3).map(c => (
@@ -119,7 +127,7 @@ function CitizenDashboard({ user }) {
                 </div>
               </div>
             ))}
-            <Link to="/cases" className="btn btn-secondary" style={{ justifyContent: 'center' }}>View All Cases <ChevronRight size={16} /></Link>
+            <Link to="/cases" className="btn btn-secondary" style={{ justifyContent: 'center' }}>{lang === 'hi' ? 'सभी मामले देखें' : lang === 'mr' ? 'सर्व खटले पहा' : 'View All Cases'} <ChevronRight size={16} /></Link>
           </div>
         </div>
 
@@ -127,7 +135,7 @@ function CitizenDashboard({ user }) {
         <div>
           {/* Latest SC Updates */}
           <h3 className="mb-3" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Rss size={18} color="var(--teal-600)" /> Supreme Court Updates
+            <Rss size={18} color="var(--teal-600)" /> {t('supremeCourtUpdates')}
             <span className="badge badge-danger" style={{ fontSize: '0.6rem' }}>LIVE</span>
           </h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.625rem', marginBottom: '1.5rem' }}>
@@ -140,12 +148,12 @@ function CitizenDashboard({ user }) {
                 </div>
               </div>
             ))}
-            <Link to="/court-updates" className="btn btn-secondary btn-sm" style={{ justifyContent: 'center' }}>View All Updates <ChevronRight size={14} /></Link>
+            <Link to="/court-updates" className="btn btn-secondary btn-sm" style={{ justifyContent: 'center' }}>{lang === 'hi' ? 'सभी अपडेट देखें' : lang === 'mr' ? 'सर्व अपडेट्स पहा' : 'View All Updates'} <ChevronRight size={14} /></Link>
           </div>
 
           {/* Saved Laws */}
           <h3 className="mb-3" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <BookOpen size={18} color="var(--teal-600)" /> My Saved Sections
+            <BookOpen size={18} color="var(--teal-600)" /> {lang === 'hi' ? 'मेरे सहेजे गए अनुभाग' : lang === 'mr' ? 'माझे जतन केलेले कलम' : 'My Saved Sections'}
           </h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1.5rem' }}>
             {(user?.savedSections || ['IPC-302', 'BNS-318']).map(s => (
@@ -155,14 +163,18 @@ function CitizenDashboard({ user }) {
                 <Link to="/ipc-bns" className="btn btn-ghost btn-icon btn-sm"><ChevronRight size={14} /></Link>
               </div>
             ))}
-            <Link to="/ipc-bns" className="btn btn-secondary btn-sm" style={{ justifyContent: 'center' }}><BookOpen size={14} /> Explore All Sections</Link>
+            <Link to="/ipc-bns" className="btn btn-secondary btn-sm" style={{ justifyContent: 'center' }}><BookOpen size={14} /> {lang === 'hi' ? 'सभी अनुभागों का पता लगाएं' : lang === 'mr' ? 'सर्व कलमांचे अन्वेषण करा' : 'Explore All Sections'}</Link>
           </div>
 
           {/* Legal Score Improvement */}
           <div className="card" style={{ background: 'linear-gradient(135deg, rgba(13,148,136,0.08), rgba(13,148,136,0.02))', borderColor: 'var(--border-primary)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
               <Star size={20} color="var(--teal-600)" />
-              <h4 style={{ margin: 0 }}>Improve Your Legal Scorecard</h4>
+              <h4 style={{ margin: 0 }}>
+                {lang === 'hi' ? 'अपने कानूनी स्कोरकार्ड में सुधार करें' :
+                 lang === 'mr' ? 'तुमचे कायदेशीर गुणपत्रक सुधारा' :
+                 'Improve Your Legal Scorecard'}
+              </h4>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.625rem' }}>
               {[

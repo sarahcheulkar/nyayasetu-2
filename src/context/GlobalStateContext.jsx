@@ -1,37 +1,182 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+// ── GlobalStateContext with Firestore Integration ──
+// NyayaSetu — Hybrid state: Firestore when online, local fallback
+import { createContext, useContext, useState, useEffect, useRef } from 'react';
+import { useAuth } from './AuthContext';
 import { myLawyerData } from '../data/dashboard_data';
+
+// Lazy-load Firestore collections to avoid crashes if Firebase isn't ready
+let Collections = null;
+const getCollections = async () => {
+  if (!Collections) {
+    try {
+      Collections = await import('../firebase/collections');
+    } catch (e) {
+      console.warn('[State] Could not load Firestore collections:', e);
+    }
+  }
+  return Collections;
+};
 
 const GlobalStateContext = createContext();
 
 export function GlobalStateProvider({ children }) {
-  // Initialize with dummy data from the data files
+  const { user, isFirebase } = useAuth();
+
+  // ── State ──
   const [cases, setCases] = useState(myLawyerData.cases || []);
   const [clients, setClients] = useState(myLawyerData.clients || []);
   const [tasks, setTasks] = useState(myLawyerData.upcomingTasks || []);
   const [notifications, setNotifications] = useState([
-    { id: 1, title: 'Hearing Scheduled', desc: 'Case #CN-9201 has been scheduled for tomorrow.', type: 'info', time: '10m ago' },
-    { id: 2, title: 'Fee Received', desc: '₹45,000 received for Property Dispute.', type: 'success', time: '2h ago' }
+    { id: 1, title: 'Welcome to NyayaSetu!', desc: 'Your AI-powered legal companion is ready.', type: 'info', time: 'Just now' },
   ]);
 
-  const addCase = (newCase) => {
-    setCases(prev => [{ ...newCase, id: `CN-${Math.floor(Math.random() * 9000) + 1000}` }, ...prev]);
-    addNotification({ title: 'New Case Added', desc: `Case "${newCase.title}" has been registered.`, type: 'success' });
+  // ── Real-time Firestore listeners when authenticated with Firebase ──
+  useEffect(() => {
+    if (!user?.id || !isFirebase) return;
+
+    let unsubscribers = [];
+
+    const setupListeners = async () => {
+      const C = await getCollections();
+      if (!C) return; // Firestore not available
+
+      try {
+        // Cases listener
+        unsubscribers.push(
+          C.onCases(user.id, (firestoreCases) => {
+            if (firestoreCases.length > 0) setCases(firestoreCases);
+          })
+        );
+
+        // Clients listener (for lawyers)
+        if (user.role === 'lawyer' || user.role === 'law_firm') {
+          unsubscribers.push(
+            C.onClients(user.id, (firestoreClients) => {
+              if (firestoreClients.length > 0) setClients(firestoreClients);
+            })
+          );
+        }
+
+        // Tasks listener
+        unsubscribers.push(
+          C.onTasks(user.id, (firestoreTasks) => {
+            if (firestoreTasks.length > 0) setTasks(firestoreTasks);
+          })
+        );
+
+        // Notifications listener
+        unsubscribers.push(
+          C.onNotifications(user.id, (firestoreNotifs) => {
+            if (firestoreNotifs.length > 0) {
+              setNotifications(firestoreNotifs.map(n => ({
+                ...n,
+                time: n.createdAt ? formatTimeAgo(n.createdAt.toDate?.() || new Date()) : 'Just now',
+              })));
+            }
+          })
+        );
+      } catch (e) {
+        console.warn('[State] Failed to set up Firestore listeners:', e);
+      }
+    };
+
+    setupListeners();
+    return () => unsubscribers.forEach(unsub => { try { unsub(); } catch {} });
+  }, [user?.id, isFirebase]);
+
+  // ── Actions ──
+
+  const addCase = async (newCase) => {
+    if (isFirebase && user?.id) {
+      try {
+        const C = await getCollections();
+        if (C) await C.addCase(user.id, newCase);
+        await addNotification({
+          title: 'New Case Added',
+          desc: `Case "${newCase.title}" has been registered.`,
+          type: 'success',
+        });
+        return;
+      } catch (e) {
+        console.error('[State] Firestore addCase failed, using local:', e);
+      }
+    }
+    // Local fallback
+    setCases(prev => [{
+      ...newCase,
+      id: `CN-${Math.floor(Math.random() * 9000) + 1000}`,
+    }, ...prev]);
+    addNotification({
+      title: 'New Case Added',
+      desc: `Case "${newCase.title}" has been registered.`,
+      type: 'success',
+    });
   };
 
-  const addClient = (newClient) => {
-    setClients(prev => [{ ...newClient, id: `CL-${Math.floor(Math.random() * 9000) + 1000}`, cases: 0, outstanding: 0 }, ...prev]);
-    addNotification({ title: 'New Client Added', desc: `${newClient.name} has been added to your client list.`, type: 'info' });
+  const addClient = async (newClient) => {
+    if (isFirebase && user?.id) {
+      try {
+        const C = await getCollections();
+        if (C) await C.addClient(user.id, newClient);
+        await addNotification({
+          title: 'New Client Added',
+          desc: `${newClient.name} has been added to your client list.`,
+          type: 'info',
+        });
+        return;
+      } catch (e) {
+        console.error('[State] Firestore addClient failed, using local:', e);
+      }
+    }
+    setClients(prev => [{
+      ...newClient,
+      id: `CL-${Math.floor(Math.random() * 9000) + 1000}`,
+      cases: 0,
+      outstanding: 0,
+    }, ...prev]);
+    addNotification({
+      title: 'New Client Added',
+      desc: `${newClient.name} has been added to your client list.`,
+      type: 'info',
+    });
   };
 
-  const addTask = (newTask) => {
+  const addTask = async (newTask) => {
+    if (isFirebase && user?.id) {
+      try {
+        const C = await getCollections();
+        if (C) await C.addTask(user.id, newTask);
+        return;
+      } catch (e) {
+        console.error('[State] Firestore addTask failed, using local:', e);
+      }
+    }
     setTasks(prev => [{ ...newTask, id: Date.now() }, ...prev]);
   };
 
-  const addNotification = (notif) => {
+  const addNotification = async (notif) => {
+    if (isFirebase && user?.id) {
+      try {
+        const C = await getCollections();
+        if (C) await C.addNotification(user.id, notif);
+        return;
+      } catch (e) {
+        console.error('[State] Firestore addNotification failed, using local:', e);
+      }
+    }
     setNotifications(prev => [{ ...notif, id: Date.now(), time: 'Just now' }, ...prev]);
   };
 
-  const updateCaseStatus = (caseId, newStatus) => {
+  const updateCaseStatus = async (caseId, newStatus) => {
+    if (isFirebase && user?.id) {
+      try {
+        const C = await getCollections();
+        if (C) await C.updateCase(user.id, caseId, { stage: newStatus });
+        return;
+      } catch (e) {
+        console.error('[State] Firestore updateCase failed, using local:', e);
+      }
+    }
     setCases(prev => prev.map(c => c.id === caseId ? { ...c, stage: newStatus } : c));
   };
 
@@ -40,7 +185,7 @@ export function GlobalStateProvider({ children }) {
       cases, addCase, updateCaseStatus,
       clients, addClient,
       tasks, addTask,
-      notifications, addNotification
+      notifications, addNotification,
     }}>
       {children}
     </GlobalStateContext.Provider>
@@ -48,3 +193,16 @@ export function GlobalStateProvider({ children }) {
 }
 
 export const useGlobalState = () => useContext(GlobalStateContext);
+
+// ── Helper: Format timestamp to "Xm ago" ──
+function formatTimeAgo(date) {
+  const now = new Date();
+  const diffMs = now - date;
+  const diffMins = Math.floor(diffMs / 60000);
+  if (diffMins < 1) return 'Just now';
+  if (diffMins < 60) return `${diffMins}m ago`;
+  const diffHours = Math.floor(diffMins / 60);
+  if (diffHours < 24) return `${diffHours}h ago`;
+  const diffDays = Math.floor(diffHours / 24);
+  return `${diffDays}d ago`;
+}
