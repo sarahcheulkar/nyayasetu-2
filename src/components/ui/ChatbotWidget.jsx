@@ -33,11 +33,16 @@ export default function ChatbotWidget() {
   const sendMessage = async (text) => {
     if (!text.trim()) return;
     const userMsg = { id: Date.now(), role: 'user', text };
+    // Snapshot the conversation so far as {role, content} history for context.
+    const history = messages.map(m => ({
+      role: m.role === 'user' ? 'user' : 'assistant',
+      content: m.text,
+    }));
     setMessages(prev => [...prev, userMsg]);
     setInput('');
     setTyping(true);
     setTimeout(() => {
-      const response = chatbotResponse(text);
+      const response = chatbotResponse(text, history);
       setTyping(false);
       setMessages(prev => [...prev, { id: Date.now() + 1, role: 'bot', text: response }]);
     }, 1200 + Math.random() * 600);

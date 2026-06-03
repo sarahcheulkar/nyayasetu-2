@@ -1,6 +1,9 @@
 // AI Engine for NyayaSetu — Simulated NLP, Situation Analysis, and Chatbot responses
 // Supports English, Hindi (हिंदी), and Marathi (मराठी) keyword matching
 
+import { tokenMatches, tokenize } from './textMatch.js';
+import { retrieveSections, formatSectionAnswer, RETRIEVAL_MIN_SCORE, RETRIEVAL_HIGH_SCORE } from './legalRetrieval.js';
+
 // ── Multilingual keyword helper ──────────────────────────────────────────────
 // Each rule has both English and Indic-script keywords so voice dictation in
 // Hindi / Marathi triggers the correct rule even before the ML backend responds.
@@ -68,7 +71,7 @@ const situationRules = [
     keywords: [
       // English
       'domestic violence', 'husband beating', 'wife beating', 'physical abuse',
-      'husband hitting', 'beating me', 'abuse at home', 'marital abuse',
+      'husband hitting', 'beating me', 'beat me', 'beats me', 'hit me', 'abuse at home', 'marital abuse',
       'husband torturing', 'in-laws harassment', 'dowry harassment',
       // Hindi
       'घरेलू हिंसा', 'पति मार रहा है', 'मारपीट', 'घर में मार', 'पति ने मारा',
@@ -607,26 +610,203 @@ const chatbotKnowledge = [
   { patterns: ['nalsa', 'free lawyer', 'legal aid', 'no money lawyer', 'free legal help'], response: '**Free Legal Aid in India ⚖️**\n\n**NALSA (National Legal Services Authority)**\n📞 Helpline: **15100**\n🌐 nalsa.gov.in\n\n**Who is eligible for free legal aid?**\n- Women and children\n- SC/ST communities\n- Persons with disabilities\n- Victims of trafficking\n- Industrial workers\n- Anyone with income < ₹3 Lakh/year\n- Under-trial prisoners\n\n**How to access:**\n1. Call 15100\n2. Visit DLSA office in your district\n3. Apply online at nalsa.gov.in\n\n*All services are 100% FREE!*' },
   { patterns: ['498a', '498 a', 'domestic violence ipc', 'cruelty husband'], response: '**IPC Section 498A / BNS Section 85 — Cruelty by Husband or Relatives**\n\nPunishment: Up to **3 years + Fine**\n\nA woman can file complaint if subjected to:\n- Physical violence\n- Mental harassment\n- Dowry demands\n- Economic abuse\n\n**Important:** SC has ruled that arrest under 498A should NOT be automatic. FWC (Family Welfare Committee) should look into it first.\n\n**Related Protection:**\n- Protection of Women from DV Act 2005 (civil remedies: protection order, maintenance, residence)\n\n📞 Women Helpline: **1091** | Domestic Violence Hotline: **181**' },
   { patterns: ['bns', 'bharatiya nyaya sanhita', 'new law', 'ipc replaced'], response: '**Bharatiya Nyaya Sanhita (BNS), 2023 🆕**\n\nBNS replaced the 163-year-old Indian Penal Code (IPC) on **July 1, 2024**.\n\n**Key Changes:**\n- IPC 302 → BNS 101 (Murder)\n- IPC 376 → BNS 63 (Rape, enhanced to 20yr min for gang rape)\n- IPC 420 → BNS 318 (Cheating)\n- IPC 498A → BNS 85 (Cruelty)\n- NEW: BNS 111 (Organised Crime — not in IPC)\n- NEW: BNS 113 (Terror Acts)\n- NEW: BNS 69 (False promise of marriage)\n- NEW: BNS 106 (Hit & Run — 10 years)\n\n*Use our IPC/BNS Explorer for full comparison!*' },
-  { patterns: ['hello', 'hi', 'hey', 'namaste', 'helo', 'who are you'], response: '**Namaste! 🙏 I\'m Nyaya AI**\n\nYour intelligent legal assistant powered by NyayaSetu.\n\nI can help you with:\n⚖️ Understanding Indian laws (IPC, BNS, CrPC)\n🔍 Know your rights in any situation\n📋 Guide you on filing FIR, RTI, legal complaints\n🏛️ Explain Supreme Court judgments\n🤝 Connect you with lawyers\n\n*Just ask me anything in plain language — no legal jargon needed!*\n\nWhat can I help you with today?' },
+  { patterns: ['hello', 'hi', 'hey', 'namaste', 'who are you'], response: '**Namaste! 🙏 I\'m Nyaya AI**\n\nYour intelligent legal assistant powered by NyayaSetu.\n\nI can help you with:\n⚖️ Understanding Indian laws (IPC, BNS, CrPC)\n🔍 Know your rights in any situation\n📋 Guide you on filing FIR, RTI, legal complaints\n🏛️ Explain Supreme Court judgments\n🤝 Connect you with lawyers\n\n*Just ask me anything in plain language — no legal jargon needed!*\n\nWhat can I help you with today?' },
   { patterns: ['supreme court', 'sc judgment', 'high court', 'court news'], response: '**Track Real-Time Court Updates 📰**\n\nCheck our **Court Updates** section for latest:\n- Supreme Court judgments\n- High Court orders\n- Important constitutional matters\n- Upcoming hearing dates\n\nI can also tell you about specific landmark cases! Ask me about:\n- Kesavananda Bharati Case\n- Puttaswamy Privacy Case\n- Maneka Gandhi Case\n- Vishaka Guidelines\n\n*Which judgment would you like to know about?*' },
   { patterns: ['writ petition', 'article 32', 'article 226', 'approach high court', 'petition'], response: '**Writ Petitions in India — Your Constitutional Remedies 🏛️**\n\n**5 Types of Writs:**\n1. **Habeas Corpus** — "Produce the Body" — for illegal detention\n2. **Mandamus** — Order a public official to do their duty\n3. **Certiorari** — Quash an inferior court/tribunal order\n4. **Prohibition** — Stop an inferior court from exceeding power\n5. **Quo Warranto** — Challenge unlawful holding of public office\n\n**Where to file:**\n- SC: Fundamental Rights (Art 32) — ₹500\n- HC: Any right (Art 226) — ₹200-500\n\n*These petitions are your DIRECT constitutional weapons!*' },
 ];
 
-export function chatbotResponse(message) {
-  const lower = message.toLowerCase();
-  for (const item of chatbotKnowledge) {
-    if (item.patterns.some(p => lower.includes(p))) {
-      return item.response;
-    }
+// ── System prompt (governs the offline chatbot's behaviour) ──────────────────
+// Kept as a constant so the rules are explicit and easy to tune. The offline
+// engine below enforces these rules deterministically; if a real LLM is wired
+// in later, pass SYSTEM_PROMPT straight through as the system message.
+export const SYSTEM_PROMPT = `You are Nyaya AI, a legal assistant restricted strictly to INDIAN LAW.
+- Answer only questions about Indian legal matters: rights, procedures, and applicable BNS / BNSS / IPC (and allied Indian statutes) sections.
+- Cite the relevant section(s) wherever possible (prefer the current BNS/BNSS naming, noting the old IPC/CrPC equivalent).
+- If the user asks anything that is NOT a legal matter, politely refuse with: "I only assist with Indian legal matters."
+- Never give medical, financial, coding, or general-knowledge advice. Stay in the legal domain.`;
+
+// Refusal message for out-of-domain questions.
+const NON_LEGAL_REFUSAL =
+  'I only assist with Indian legal matters. ⚖️\n\nI can explain your rights, the applicable **BNS / BNSS / IPC** sections, or guide you on filing an FIR, RTI or other complaints. Please ask me a law-related question.';
+
+// Courtesy phrases (greetings / thanks) get a friendly nudge instead of a refusal.
+const COURTESY_PATTERNS = ['thank', 'thanks', 'dhanyavad', 'shukriya', 'bye', 'goodbye', 'good night', 'ok thanks', 'great help'];
+
+// Broad lexicon of legal-domain signal words. If a query (with recent context)
+// contains none of these — and isn't a known topic — it is treated as
+// out-of-domain and refused.
+const LEGAL_LEXICON = [
+  // statutes & codes
+  'law', 'legal', 'illegal', 'act', 'section', 'article', 'ipc', 'bns', 'bnss', 'crpc', 'constitution',
+  'clause', 'statute', 'ordinance', 'amendment', 'penal',
+  // people & places
+  'court', 'judge', 'magistrate', 'lawyer', 'advocate', 'tribunal', 'police', 'sessions', 'supreme court', 'high court',
+  // procedures & documents
+  'fir', 'bail', 'arrest', 'warrant', 'summons', 'notice', 'petition', 'appeal', 'complaint', 'case',
+  'charge', 'custody', 'detained', 'remand', 'sue', 'lawsuit', 'litigation', 'verdict', 'judgment', 'hearing',
+  'rti', 'affidavit', 'plea', 'prosecution', 'accused', 'witness', 'evidence', 'jurisdiction', 'maintenance', 'alimony',
+  // offence / rights vocabulary
+  'rights', 'crime', 'criminal', 'offence', 'offense', 'punishment', 'fine', 'imprisonment', 'jail', 'sentence',
+  'fraud', 'theft', 'stolen', 'murder', 'rape', 'assault', 'cheating', 'harassment', 'abuse', 'violence', 'dowry',
+  'divorce', 'custody', 'inheritance', 'property', 'tenant', 'landlord', 'eviction', 'contract', 'defamation',
+  'negligence', 'compensation', 'consumer', 'refund', 'cybercrime', 'pocso', 'atrocity', 'discrimination',
+  'detention', 'trespass', 'nalsa', 'legal aid', 'ombudsman', 'pil',
+  // Hindi / common transliterations
+  'kanoon', 'kanun', 'adalat', 'vakeel', 'gunah', 'जमानत', 'पुलिस', 'अदालत', 'कानून', 'धारा', 'गिरफ्तार',
+];
+
+const GENERIC_LEGAL_REPLIES = [
+  'Under Indian law you have clear remedies here. To point you to the exact **BNS / BNSS** section, tell me a bit more — is this a *Criminal*, *Civil*, *Family*, *Property* or *Labour* matter?',
+  'That is a genuine legal question. Are you looking for the **applicable section**, your **fundamental rights**, or the **procedure** (FIR / complaint / court)? Tell me which and I\'ll give you the specifics.',
+  'Indian law (the BNS/BNSS, which replaced IPC/CrPC in 2024) covers this. Describe what happened in a sentence or two and I\'ll identify the relevant sections and your next steps.',
+];
+
+// ── Fuzzy matching (typo tolerance) ──────────────────────────────────────────
+// editDistance / tokenMatches / tokenize now live in ./textMatch.js (shared
+// with the retrieval index). They are imported at the top of this file.
+
+// Does the text (already tokenized) contain a pattern, allowing typos?
+// Multi-word patterns require every word to fuzzy-match some token.
+function patternMatches(tokens, rawText, pattern) {
+  // Raw-substring shortcut only for phrases / long patterns — otherwise a short
+  // pattern like "hi" would match inside "child". Short patterns need a token.
+  if ((pattern.includes(' ') || pattern.length >= 5) && rawText.includes(pattern)) {
+    return true;
   }
-  // Contextual generic response
-  const generics = [
-    'I understand your query. Under Indian law, you have the right to seek legal counsel for any situation. Could you specify the type of issue — Criminal, Civil, Family, Property, or Labour? I\'ll give you a precise answer.',
-    'That\'s an important legal matter. To give you the most accurate guidance, could you tell me more? Is this related to an FIR, civil dispute, rights violation, or something else?',
-    'Great question! Indian law has robust provisions for this. Let me direct you — are you looking at IPC/BNS sections, your fundamental rights, or court procedures? This helps me give you the most relevant answer.',
-    'Under the Constitution of India and the BNS/BNSS (which replaced IPC/CrPC in 2024), every citizen has comprehensive rights. Please describe your situation and I\'ll analyze it for you!',
-  ];
-  return generics[Math.floor(Math.random() * generics.length)];
+  const words = pattern.split(/\s+/);
+  return words.every(w => tokens.some(t => tokenMatches(t, w)));
+}
+
+// Find a knowledge-base topic that matches the given text (typo-tolerant).
+function matchKnowledge(rawText) {
+  const tokens = tokenize(rawText);
+  return chatbotKnowledge.find(item =>
+    item.patterns.some(p => patternMatches(tokens, rawText, p))
+  ) || null;
+}
+
+// Find the best-matching situationRule and synthesize a grounded legal answer
+// from the project's own data (sections + plain-language explainer + steps).
+function matchSituation(rawText) {
+  const tokens = tokenize(rawText);
+  let best = null, bestScore = 0;
+  for (const rule of situationRules) {
+    let score = 0;
+    for (const kw of rule.keywords) {
+      const k = kw.toLowerCase();
+      if ((k.includes(' ') || k.length >= 5) && rawText.includes(k)) {
+        score += 2; continue;                                // exact phrase
+      }
+      const words = k.split(/\s+/);
+      if (words.every(w => tokens.some(t => tokenMatches(t, w)))) score += 1;
+    }
+    if (score > bestScore) { bestScore = score; best = rule; }
+  }
+  return bestScore > 0 ? best : null;
+}
+
+function formatRuleResponse(rule) {
+  const sections = rule.sections?.length
+    ? `**Applicable Sections:** ${rule.sections.join(', ')}\n\n` : '';
+  const eli5 = rule.eli5 ? `${rule.eli5}\n\n` : '';
+  const steps = rule.steps?.length
+    ? `**What you can do:**\n${rule.steps.map((s, i) => `${i + 1}. ${s}`).join('\n')}\n\n` : '';
+  const emergency = rule.emergencyAction ? `📞 ${rule.emergencyAction}` : '';
+  return `${sections}${eli5}${steps}${emergency}`.trim();
+}
+
+function isLegalQuery(rawText) {
+  const tokens = tokenize(rawText);
+  return LEGAL_LEXICON.some(term => patternMatches(tokens, rawText, term));
+}
+
+// "Definitional" intent = the user is asking ABOUT a law/section (punishment,
+// sentence, definition…) rather than reporting a situation they're living.
+// For these, a precise cited section beats a situation/help answer.
+const DEFINITIONAL_PHRASES = /\b(what is|what are|how many years|tell me about|jail term)\b/;
+const DEFINITIONAL_CUES = ['punishment', 'punishable', 'sentence', 'section', 'define',
+  'definition', 'meaning', 'penalty', 'imprisonment', 'explain'];
+function isDefinitional(text) {
+  if (DEFINITIONAL_PHRASES.test(text)) return true;
+  const toks = tokenize(text);                       // typo-tolerant cue match
+  return toks.some(t => DEFINITIONAL_CUES.some(c => tokenMatches(t, c)));
+}
+
+/**
+ * Contextual, domain-restricted, typo-tolerant chatbot engine (offline).
+ * @param {string} message            The user's latest message.
+ * @param {Array<{role:string,content:string}>} history  Prior turns, oldest→newest.
+ */
+export function chatbotResponse(message, history = []) {
+  const lower = message.toLowerCase().trim();
+
+  // Rolling context window from the last few USER turns, so vague follow-ups
+  // ("what is the punishment?") retrieve against what was being discussed.
+  const recentUser = history
+    .filter(m => m.role === 'user')
+    .slice(-3)
+    .map(m => (m.content || '').toLowerCase());
+  const contextText = [...recentUser, lower].join(' ');
+
+  // Domain gate: only serve a retrieved section when the query has a genuine
+  // legal signal. Stops out-of-domain words that merely fuzzy-collide with rare
+  // legal vocab (e.g. "python function" → "functions" in IPC-186) from leaking.
+  const legal = isLegalQuery(contextText);
+
+  // Rank the BNS/IPC corpus once, context-aware (the offline RAG retrieval step).
+  const hits = retrieveSections(contextText, 3);
+  const strongHit = legal && hits.length && hits[0].score >= RETRIEVAL_HIGH_SCORE;
+
+  // 1. Definitional question + a strong section hit → the REAL cited section,
+  //    even ahead of situation rules (so "punishment for robbery" gives the
+  //    robbery section, not the broader theft-situation help).
+  if (isDefinitional(lower) && strongHit) {
+    return formatSectionAnswer(hits);
+  }
+
+  // 2. Distress / actionable situations — these carry helplines and step-by-step
+  //    guidance, so "my husband beats me" surfaces the DV helpline (1091)
+  //    rather than a dry cruelty-section citation.
+  const situation = matchSituation(lower);
+  if (situation) return formatRuleResponse(situation);
+
+  // 3. Any other clearly section-specific question → cited section, ahead of
+  //    coarse curated keywords ("attempt to murder" ≠ the generic "murder" blurb).
+  if (strongHit) return formatSectionAnswer(hits);
+
+  // 4. Curated hand-written topics (bail, FIR, legal aid, greetings…).
+  const direct = matchKnowledge(lower);
+  if (direct) return direct.response;
+
+  // 5. Follow-up to an earlier topic — answer in that context.
+  const contextualSituation = matchSituation(contextText);
+  if (contextualSituation) {
+    return '*(Continuing on your earlier question)*\n\n' + formatRuleResponse(contextualSituation);
+  }
+  const contextual = matchKnowledge(contextText);
+  if (contextual) {
+    return '*(Continuing on your earlier question)*\n\n' + contextual.response;
+  }
+
+  // 6. A moderately relevant section (above noise, below the high bar).
+  if (legal && hits.length && hits[0].score >= RETRIEVAL_MIN_SCORE) {
+    return formatSectionAnswer(hits);
+  }
+
+  // 7. Greetings / courtesy.
+  if (COURTESY_PATTERNS.some(p => lower.includes(p))) {
+    return 'You\'re welcome! 🙏 Ask me anything about Indian law — your rights, the relevant BNS/BNSS/IPC section, or how to file an FIR/RTI.';
+  }
+
+  // 8. Legal but unmatched topic — give a focused legal nudge.
+  if (isLegalQuery(contextText)) {
+    // Deterministic pick (no Math.random) so behaviour is stable & testable.
+    const idx = lower.length % GENERIC_LEGAL_REPLIES.length;
+    return GENERIC_LEGAL_REPLIES[idx];
+  }
+
+  // 9. Out of domain — refuse.
+  return NON_LEGAL_REFUSAL;
 }
 
 // Case Outcome Predictor ML integration
