@@ -7,6 +7,29 @@
 // ────────────────────────────────────────────────────────────────────────────
 
 const situationRules = [
+  // ── 0. THEFT / STOLEN PROPERTY (BNS-Centric) ──────────────────────────────
+  {
+    keywords: [
+      'stolen', 'theft', 'motorcycle', 'bike stolen', 'robbery', 'snatched', 'phone stolen', 'car stolen',
+      'चोरी', 'चुरा लिया', 'बाइक', 'फोन चोरी',
+      'चोरी', 'बाईक', 'फोन चोरी'
+    ],
+    rights: [
+      { title: 'Right to Register FIR', article: 'Section 173 BNSS', desc: 'Police must register an FIR for cognizable offences like theft.' }
+    ],
+    sections: ['BNS Section 303 (Theft)', 'BNS Section 305 (Theft in dwelling house)'],
+    reason: 'The incident described involves the taking of movable property out of your possession without your consent, which constitutes Theft under BNS Section 303.',
+    firTemplate: 'To The Officer-in-Charge, [Police Station Name]. \n\nSubject: FIR regarding theft of [Item/Motorcycle] \n\nRespected Sir/Madam,\nI, [Your Name], residing at [Your Address], wish to report the theft of my [Item Details, e.g., Motorcycle, Make, Model, Registration No]. The incident occurred on [Date] at approximately [Time] near [Location]. I parked the vehicle securely but upon returning, it was missing. I request you to register an FIR under BNS Section 303 and initiate an investigation. \n\nYours faithfully,\n[Your Signature]',
+    eli5: 'Someone taking your property without permission is theft. You need to report this to the police immediately so they can start searching.',
+    steps: [
+      'Call 112 to report the incident immediately.',
+      'Go to the jurisdiction police station and file an FIR.',
+      'Provide vehicle registration, chassis number, or IMEI (if phone).',
+      'Inform your insurance company within 24 hours.'
+    ],
+    emergencyAction: 'Police Control Room: 112',
+    severity: 'medium',
+  },
   // ── 1. ARREST / POLICE DETENTION ──────────────────────────────────────────
   {
     keywords: [

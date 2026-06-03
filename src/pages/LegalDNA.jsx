@@ -176,6 +176,9 @@ export default function LegalDNA() {
         <h1 className="page-title">🧬 Legal DNA Profiler</h1>
         <p className="page-subtitle">Discover your personalized Legal Awareness Blueprint. 10 real-world questions across 10 legal categories. Get a detailed radar profile, vulnerability report, and customized learning plan.</p>
       </div>
+      <div className="alert alert-info mb-6">
+        <p style={{ margin: 0, fontSize: '0.85rem' }}>📊 <strong>Notice:</strong> This tool uses historical litigation patterns and generalized scenarios to suggest tendencies, not definitive behaviors. It is designed for educational purposes and self-assessment, not formal legal profiling.</p>
+      </div>
       <div className="grid-auto" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', marginBottom: '2rem' }}>
         {dimensions.slice(0, 5).map((d, i) => (
           <div key={i} className="card" style={{ padding: '1rem', textAlign: 'center', fontSize: '0.85rem', fontWeight: 600 }}>

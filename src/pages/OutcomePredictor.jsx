@@ -61,12 +61,12 @@ export default function OutcomePredictor() {
     <div className="page-container animate-fadeIn">
       <div className="page-header">
         <div className="page-header-icon"><Brain size={28} /></div>
-        <h1 className="page-title">AI Case Outcome Predictor</h1>
-        <p className="page-subtitle">ML-powered prediction based on case type, evidence strength, legal representation, and Indian court historical data.</p>
+        <h1 className="page-title">AI Decision Support System</h1>
+        <p className="page-subtitle">Statistical trend analysis and decision support based on case type, evidence strength, legal representation, and historical court data.</p>
       </div>
 
       <div className="alert alert-warning mb-6">
-        <p style={{ margin: 0, fontSize: '0.85rem' }}>⚠️ <strong>Disclaimer:</strong> This is an AI-based prediction tool for educational purposes only. Indian court outcomes depend on many unique factors. Always consult a qualified advocate. No AI can replace legal expertise.</p>
+        <p style={{ margin: 0, fontSize: '0.85rem' }}>⚠️ <strong>Disclaimer:</strong> This is a <strong>Decision Support System</strong>, not a definitive outcome predictor. It relies on a sample dataset of historical court trends to provide statistical probabilities. It may contain biases, false positives, and cannot account for all nuances of a case. This tool is for educational analysis only and cannot replace human judicial discretion or expert legal counsel.</p>
       </div>
 
       <div className="grid-2">
@@ -131,7 +131,7 @@ export default function OutcomePredictor() {
 
             <button id="outcome-predict-btn" className="btn btn-primary btn-lg w-full" onClick={handlePredict}
               disabled={loading || !form.caseType || !form.evidenceStrength}>
-              {loading ? <><div className="spinner" /> Running ML Model...</> : <><Brain size={18} /> Predict Outcome</>}
+              {loading ? <><div className="spinner" /> Analyzing Trends...</> : <><Brain size={18} /> Analyze Case Statistics</>}
             </button>
           </div>
         </div>
@@ -141,14 +141,14 @@ export default function OutcomePredictor() {
           {!result && !loading && (
             <div className="card text-center" style={{ padding: 'var(--space-12)', opacity: 0.6 }}>
               <Brain size={48} color="var(--text-muted)" style={{ margin: '0 auto 1rem' }} />
-              <p>Fill in case parameters and click Predict to see AI analysis</p>
+              <p>Fill in case parameters and click Analyze to see historical statistical trends</p>
             </div>
           )}
           {loading && (
             <div className="card text-center" style={{ padding: 'var(--space-12)' }}>
               <div className="spinner spinner-lg" style={{ margin: '0 auto 1.5rem' }} />
-              <h4>Analyzing with ML Model...</h4>
-              <p className="text-sm">Processing case parameters against Indian court historical data...</p>
+              <h4>Analyzing Historical Trends...</h4>
+              <p className="text-sm">Comparing case parameters against our dataset of Indian court historical data...</p>
             </div>
           )}
           {result && !loading && (

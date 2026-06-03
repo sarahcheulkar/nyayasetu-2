@@ -448,7 +448,7 @@ export default function LawyerDashboard() {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                 {[
                   { label: 'IPC / BNS Section Explorer', link: '/ipc-bns', icon: '📜', desc: 'Browse all IPC and BNS sections' },
-                  { label: 'AI Case Outcome Predictor', link: '/outcome-predictor', icon: '🧠', desc: 'ML prediction for your cases' },
+                  { label: 'AI Decision Support System', link: '/outcome-predictor', icon: '🧠', desc: 'ML prediction for your cases' },
                   { label: 'Contract Analyzer', link: '/contract-analyzer', icon: '📝', desc: 'Analyze contracts for risky clauses' },
                   { label: 'Landmark Case Reference', link: '/case-reference', icon: '🏛️', desc: '8 major SC landmark judgments' },
                   { label: 'Judge Decision Analyzer', link: '/judge-analyzer', icon: '⚖️', desc: 'Judge stats, bail rates, verdicts' },

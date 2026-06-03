@@ -17,7 +17,7 @@ const translations = {
     caseTracker: 'Case Tracker',
     courtUpdates: 'Court Updates',
     judgeAnalyzer: 'Judge Analyzer',
-    outcomePredictor: 'Outcome Predictor',
+    outcomePredictor: 'Decision Support System',
     smartFir: 'Smart FIR',
     evidenceLocker: 'Evidence Locker',
     lawyerConnect: 'Lawyer Connect',
@@ -189,8 +189,8 @@ const translations = {
     forIndianCitizens: "Empowering India's 140 Crore Citizens",
     feature0Title: 'Situation Analyzer',
     feature0Desc: 'Describe your situation in plain language. AI instantly identifies your rights, applicable laws, and next steps.',
-    feature1Title: 'Case Outcome Predictor',
-    feature1Desc: 'ML-powered prediction of case outcomes based on evidence strength, legal representation, and historical data.',
+    feature1Title: 'AI Decision Support System',
+    feature1Desc: 'Statistical trend analysis and predictions based on Indian court historical data',
     feature2Title: 'Smart FIR Generator',
     feature2Desc: 'Step-by-step FIR drafting with automatic IPC/BNS section suggestion. Print-ready legal document.',
     feature3Title: 'Judge Decision Analyzer',
@@ -296,8 +296,8 @@ const translations = {
     timestamped: 'Timestamped',
     encrypted: 'Encrypted',
 
-    /* ── Outcome Predictor ── */
-    outcomePredictorTitle: 'Case Outcome Predictor',
+    /* ── Decision Support System ── */
+    outcomePredictorTitle: 'AI Decision Support System',
     outcomePredictorSubtitle: 'AI-powered prediction based on historical Indian court data and case factors',
     caseType: 'Case Type',
     evidenceStrength: 'Evidence Strength',

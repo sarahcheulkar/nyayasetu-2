@@ -410,6 +410,40 @@ export default function SituationAnalyzer() {
             </div>
           )}
 
+          {/* AI Reasoning Block */}
+          {result.reason && (
+            <div className="card mb-4" style={{ background: 'var(--bg-overlay)' }}>
+              <h3 style={{ marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--india-navy)' }}>
+                🧠 Why am I seeing this?
+              </h3>
+              <p style={{ fontSize: '0.95rem', lineHeight: 1.6, margin: 0, color: 'var(--text-secondary)' }}>
+                {result.reason}
+              </p>
+            </div>
+          )}
+
+          {/* FIR Template Block */}
+          {result.firTemplate && (
+            <div className="card mb-4">
+              <h3 style={{ marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#16a34a' }}>
+                📄 Draft FIR Template
+              </h3>
+              <div style={{
+                background: 'var(--bg-code)',
+                padding: '1.25rem',
+                borderRadius: '0.5rem',
+                fontFamily: 'monospace',
+                fontSize: '0.85rem',
+                lineHeight: 1.6,
+                whiteSpace: 'pre-wrap',
+                color: 'var(--text-primary)',
+                border: '1px solid var(--border-light)'
+              }}>
+                {result.firTemplate}
+              </div>
+            </div>
+          )}
+
           {/* Disclaimer */}
           <div className="alert alert-info">
             <p style={{ fontSize: '0.8rem', margin: 0 }}>

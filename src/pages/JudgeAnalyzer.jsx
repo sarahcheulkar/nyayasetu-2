@@ -66,7 +66,7 @@ export default function JudgeAnalyzer() {
       </div>
 
       <div className="alert alert-info mb-6">
-        <p style={{ margin: 0, fontSize: '0.85rem' }}>📊 <strong>Data Notice:</strong> Statistics shown are illustrative and based on publicly available judgment records. For official data, refer to National Judicial Data Grid (njdg.gov.in).</p>
+        <p style={{ margin: 0, fontSize: '0.85rem' }}>📊 <strong>Data Notice:</strong> The system presents historical statistical trends and not definitive character assessments. Statistics shown are illustrative and based on publicly available judgment records. For official data, refer to National Judicial Data Grid (njdg.gov.in).</p>
       </div>
 
       <div className="grid-4 mb-6">

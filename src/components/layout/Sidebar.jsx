@@ -21,7 +21,7 @@ const navByRole = {
     ]},
     { label: 'AI Tools', items: [
       { to: '/situation',          label: 'Situation Analyzer', icon: ShieldCheck },
-      { to: '/outcome-predictor',  label: 'Outcome Predictor',  icon: Brain },
+      { to: '/outcome-predictor',  label: 'Decision Support System',  icon: Brain },
       { to: '/contract-analyzer',  label: 'Contract Analyzer',  icon: FileSignature },
       { to: '/scenarios',          label: 'Legal Scenarios',    icon: PlaySquare },
     ]},
@@ -159,7 +159,7 @@ const itemKeys = {
   'Home': 'home',
   'My Dashboard': 'myDashboard',
   'Situation Analyzer': 'situationAnalyzer',
-  'Outcome Predictor': 'outcomePredictor',
+  'Decision Support System': 'outcomePredictor',
   'Contract Analyzer': 'contractAnalyzer',
   'Legal Scenarios': 'scenarios',
   'Law Search': 'lawSearch',

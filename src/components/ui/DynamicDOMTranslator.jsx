@@ -14,6 +14,13 @@ export default function DynamicDOMTranslator() {
       const trimmed = text.trim();
       if (!trimmed) return text;
 
+      const PROTECTED_TERMS = ['IPC', 'BNS', 'BNSS', 'FIR', 'RTI', 'Habeas Corpus', 'Mandamus', 'Certiorari', 'Quo Warranto', 'PIL', 'SC', 'HC'];
+      
+      // If the entire text is just a protected term, don't translate
+      if (PROTECTED_TERMS.includes(trimmed.toUpperCase()) || PROTECTED_TERMS.includes(trimmed)) {
+        return text;
+      }
+
       // 1. Exact match check
       if (dict[trimmed]) {
         return text.replace(trimmed, dict[trimmed]);
@@ -71,7 +78,13 @@ export default function DynamicDOMTranslator() {
     const translateNode = (node) => {
       // Ignore scripts, styles, textareas, inputs, and other non-text elements
       const parentTagName = node.parentNode?.tagName?.toUpperCase();
-      if (['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'NOSCRIPT'].includes(parentTagName)) {
+      const parentClassName = node.parentNode?.className || '';
+      
+      if (
+        ['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'NOSCRIPT', 'CODE'].includes(parentTagName) || 
+        parentClassName.includes('notranslate') || 
+        parentClassName.includes('legal-term')
+      ) {
         return;
       }
 
