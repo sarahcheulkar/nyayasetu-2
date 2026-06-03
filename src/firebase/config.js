@@ -24,6 +24,10 @@ try {
   auth = getAuth(app);
   db = getFirestore(app);
   storage = getStorage(app);
+  if (storage) {
+    storage.maxUploadRetryTime = 8000;
+    storage.maxOperationRetryTime = 8000;
+  }
   console.log('[Firebase] Initialized successfully ✅');
 } catch (error) {
   console.error('[Firebase] Failed to initialize:', error);

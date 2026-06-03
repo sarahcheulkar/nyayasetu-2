@@ -270,3 +270,59 @@ export async function logFeatureUsage(featureName) {
     await setDoc(ref, { count: 1, lastUsed: serverTimestamp(), feature: featureName });
   }
 }
+
+// ══════════════════════════════════════════════════════════
+// EVIDENCE & AUDIT LOGS (E2EE Vault)
+// ══════════════════════════════════════════════════════════
+
+/** Upload file metadata to Firestore */
+export async function uploadEvidenceMetadata(uid, fileMetadata) {
+  const docRef = await addDoc(collection(db, 'evidence'), {
+    ...fileMetadata,
+    ownerId: uid,
+    createdAt: serverTimestamp(),
+  });
+  return docRef.id;
+}
+
+/** Get all evidence metadata for a user from Firestore */
+export async function getEvidenceList(uid) {
+  const snap = await getDocs(
+    query(
+      collection(db, 'evidence'),
+      where('ownerId', '==', uid),
+      orderBy('createdAt', 'desc')
+    )
+  );
+  return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+}
+
+/** Delete evidence metadata from Firestore */
+export async function deleteEvidenceMetadata(fileId) {
+  await deleteDoc(doc(db, 'evidence', fileId));
+}
+
+/** Log a chain of custody audit event */
+export async function logAuditEvent(uid, fileId, fileName, action) {
+  await addDoc(collection(db, 'audit_logs'), {
+    userId: uid,
+    fileId,
+    fileName,
+    action, // 'UPLOADED' | 'VIEWED' | 'DELETED'
+    timestamp: Date.now(),
+    userAgent: navigator.userAgent,
+  });
+}
+
+/** Fetch all audit logs for a specific file */
+export async function getAuditLogsForFile(fileId) {
+  const snap = await getDocs(
+    query(
+      collection(db, 'audit_logs'),
+      where('fileId', '==', fileId),
+      orderBy('timestamp', 'desc')
+    )
+  );
+  return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+}
+
