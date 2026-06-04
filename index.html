@@ -1,82 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
 
-    <!-- ── SEO ── -->
-    <title>NyayaSetu — न्यायसेतु | Bridge to Justice</title>
-    <meta name="description" content="NyayaSetu — India's AI-powered Legal Super-Platform. Know your rights, file FIRs, connect with lawyers, track cases. Bridge to Justice." />
-    <meta name="keywords" content="India legal AI, IPC BNS, know your rights, FIR generator, case tracker, legal chatbot, lawyer connect, NyayaSetu" />
-    <meta property="og:title" content="NyayaSetu — Bridge to Justice" />
-    <meta property="og:description" content="India's first AI-powered legal super-platform connecting citizens, lawyers and courts." />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="/icons/icon-512x512.png?v=2" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
 
-    <!-- ── PWA ── -->
-    <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#FF9933" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="NyayaSetu" />
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <!-- ── SEO ── -->
+  <title>NyayaSetu — न्यायसेतु | Bridging the Gap to Justice</title>
+  <meta name="description"
+    content="NyayaSetu — India's AI-powered Legal Super-Platform. Know your rights, file FIRs, connect with lawyers, track cases. Bridge to Justice." />
+  <meta name="keywords"
+    content="India legal AI, IPC BNS, know your rights, FIR generator, case tracker, legal chatbot, lawyer connect, NyayaSetu" />
+  <meta property="og:title" content="NyayaSetu — Bridge to Justice" />
+  <meta property="og:description"
+    content="India's first AI-powered legal super-platform connecting citizens, lawyers and courts." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/icons/icon-512x512.png?v=2" />
 
-    <!-- ── Favicon ── -->
-    <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192x192.png?v=2" />
-    <link rel="icon" type="image/png" sizes="96x96" href="/icons/icon-96x96.png?v=2" />
+  <!-- ── PWA ── -->
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#FF9933" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NyayaSetu" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
 
-    <!-- ── Fonts ── -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- ── Favicon ── -->
+  <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192x192.png?v=2" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/icons/icon-96x96.png?v=2" />
 
-    <!-- ── Mobile Splash Screens (iOS) ── -->
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="format-detection" content="telephone=yes" />
-  </head>
-  <body>
-    <script>
-      window.addEventListener('error', function(event) {
-        var errorDiv = document.createElement('div');
-        errorDiv.style.position = 'fixed';
-        errorDiv.style.top = '0';
-        errorDiv.style.left = '0';
-        errorDiv.style.width = '100vw';
-        errorDiv.style.padding = '20px';
-        errorDiv.style.background = 'red';
-        errorDiv.style.color = 'white';
-        errorDiv.style.zIndex = '999999';
-        errorDiv.style.fontFamily = 'monospace';
-        errorDiv.innerHTML = '<h3>CRITICAL ERROR</h3>' + 
-          '<p>' + event.message + '</p>' + 
-          '<p>Line: ' + event.lineno + ' Col: ' + event.colno + '</p>' +
-          '<p>File: ' + event.filename + '</p>';
-        if (event.error && event.error.stack) {
-          errorDiv.innerHTML += '<pre style="white-space:pre-wrap;font-size:12px;">' + event.error.stack + '</pre>';
-        }
-        document.body.appendChild(errorDiv);
-      });
-      window.addEventListener('unhandledrejection', function(event) {
-        var errorDiv = document.createElement('div');
-        errorDiv.style.position = 'fixed';
-        errorDiv.style.top = '50%';
-        errorDiv.style.left = '0';
-        errorDiv.style.width = '100vw';
-        errorDiv.style.padding = '20px';
-        errorDiv.style.background = 'orange';
-        errorDiv.style.color = 'black';
-        errorDiv.style.zIndex = '999999';
-        errorDiv.style.fontFamily = 'monospace';
-        errorDiv.innerHTML = '<h3>UNHANDLED PROMISE REJECTION</h3>' + 
-          '<p>' + (event.reason ? event.reason.toString() : 'Unknown reason') + '</p>';
-        if (event.reason && event.reason.stack) {
-          errorDiv.innerHTML += '<pre style="white-space:pre-wrap;font-size:12px;">' + event.reason.stack + '</pre>';
-        }
-        document.body.appendChild(errorDiv);
-      });
-    </script>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+  <!-- ── Fonts ── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- ── Mobile Splash Screens (iOS) ── -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=yes" />
+</head>
+
+<body>
+  <script>
+    window.addEventListener('error', function (event) {
+      var errorDiv = document.createElement('div');
+      errorDiv.style.position = 'fixed';
+      errorDiv.style.top = '0';
+      errorDiv.style.left = '0';
+      errorDiv.style.width = '100vw';
+      errorDiv.style.padding = '20px';
+      errorDiv.style.background = 'red';
+      errorDiv.style.color = 'white';
+      errorDiv.style.zIndex = '999999';
+      errorDiv.style.fontFamily = 'monospace';
+      errorDiv.innerHTML = '<h3>CRITICAL ERROR</h3>' +
+        '<p>' + event.message + '</p>' +
+        '<p>Line: ' + event.lineno + ' Col: ' + event.colno + '</p>' +
+        '<p>File: ' + event.filename + '</p>';
+      if (event.error && event.error.stack) {
+        errorDiv.innerHTML += '<pre style="white-space:pre-wrap;font-size:12px;">' + event.error.stack + '</pre>';
+      }
+      document.body.appendChild(errorDiv);
+    });
+    window.addEventListener('unhandledrejection', function (event) {
+      var errorDiv = document.createElement('div');
+      errorDiv.style.position = 'fixed';
+      errorDiv.style.top = '50%';
+      errorDiv.style.left = '0';
+      errorDiv.style.width = '100vw';
+      errorDiv.style.padding = '20px';
+      errorDiv.style.background = 'orange';
+      errorDiv.style.color = 'black';
+      errorDiv.style.zIndex = '999999';
+      errorDiv.style.fontFamily = 'monospace';
+      errorDiv.innerHTML = '<h3>UNHANDLED PROMISE REJECTION</h3>' +
+        '<p>' + (event.reason ? event.reason.toString() : 'Unknown reason') + '</p>';
+      if (event.reason && event.reason.stack) {
+        errorDiv.innerHTML += '<pre style="white-space:pre-wrap;font-size:12px;">' + event.reason.stack + '</pre>';
+      }
+      document.body.appendChild(errorDiv);
+    });
+  </script>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
 </html>
