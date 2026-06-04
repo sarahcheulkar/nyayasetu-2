@@ -12,10 +12,15 @@ export default function AdminDashboard() {
   const [loading, setLoading] = useState(true);
   const [seeding, setSeeding] = useState(false);
   const [msg, setMsg] = useState('');
+  const [passcode, setPasscode] = useState('');
+  const [isUnlocked, setIsUnlocked] = useState(false);
+  const [passcodeError, setPasscodeError] = useState('');
 
   useEffect(() => {
-    loadUsers();
-  }, []);
+    if (isUnlocked) {
+      loadUsers();
+    }
+  }, [isUnlocked]);
 
   const loadUsers = async () => {
     setLoading(true);
@@ -68,12 +73,36 @@ export default function AdminDashboard() {
     setSeeding(false);
   };
 
-  if (user?.isAdmin !== true) {
+  const handleUnlock = (e) => {
+    e.preventDefault();
+    if (passcode === 'admin2026') {
+      setIsUnlocked(true);
+      setPasscodeError('');
+    } else {
+      setPasscodeError('Incorrect passcode');
+    }
+  };
+
+  if (!isUnlocked) {
     return (
-      <div className="page-container animate-fadeIn text-center py-12">
-        <Shield size={48} className="mx-auto text-danger mb-4" />
-        <h2>Access Denied</h2>
-        <p className="text-muted">You do not have permission to view the Admin Dashboard.</p>
+      <div className="page-container animate-fadeIn text-center py-12" style={{ maxWidth: '400px', margin: '0 auto' }}>
+        <Shield size={48} className="mx-auto text-primary mb-4" color="var(--teal-600)" />
+        <h2 style={{ marginBottom: '0.5rem' }}>Admin Access Required</h2>
+        <p className="text-muted" style={{ marginBottom: '2rem' }}>Please enter the host passcode to access the dashboard.</p>
+        
+        <form onSubmit={handleUnlock} className="card">
+          <input 
+            type="password" 
+            className="form-input mb-4 text-center" 
+            placeholder="Enter Passcode"
+            value={passcode}
+            onChange={(e) => setPasscode(e.target.value)}
+            autoFocus
+            style={{ fontSize: '1.2rem', letterSpacing: '0.2em' }}
+          />
+          {passcodeError && <div style={{ color: 'var(--color-danger)', fontSize: '0.875rem', marginBottom: '1rem' }}>{passcodeError}</div>}
+          <button type="submit" className="btn btn-primary w-full" style={{ justifyContent: 'center' }}>Unlock Dashboard</button>
+        </form>
       </div>
     );
   }

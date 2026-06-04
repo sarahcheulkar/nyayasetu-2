@@ -1,7 +1,7 @@
 import { useState, useMemo, useEffect } from 'react';
 import { Search, Star, Phone, Mail, MessageCircle, Filter, MapPin, Scale, CheckCircle, UserCheck, Loader2 } from 'lucide-react';
 import { specializations, locations } from '../data/lawyers';
-import { collection, onSnapshot, query, orderBy } from 'firebase/firestore';
+import { collection, onSnapshot, query, orderBy, addDoc } from 'firebase/firestore';
 import { db } from '../firebase/config';
 
 export default function LawyerConnect() {
@@ -11,6 +11,33 @@ export default function LawyerConnect() {
   const [spec, setSpec] = useState('All');
   const [loc, setLoc] = useState('All');
   const [proBono, setProBono] = useState(false);
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [newLawyer, setNewLawyer] = useState({ name: '', specialization: 'Criminal Law', location: 'Delhi', phone: '', email: '', fee: '₹0 / hearing', proBono: false, experience: 5, rating: 5.0, reviews: 0 });
+
+  const handleAddLawyer = async (e) => {
+    e.preventDefault();
+    if (!db) return;
+    try {
+      await addDoc(collection(db, 'lawyers'), { ...newLawyer, cases: 0, verified: true, courts: ['High Court'] });
+      setShowAddModal(false);
+      setNewLawyer({ name: '', specialization: 'Criminal Law', location: 'Delhi', phone: '', email: '', fee: '₹0 / hearing', proBono: false, experience: 5, rating: 5.0, reviews: 0 });
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const seedFamousLawyers = async () => {
+    if (!db) return;
+    const famous = [
+      { name: 'Harish Salve', specialization: 'Constitutional Law', location: 'Delhi', phone: '+91 98111 22233', email: 'office@hsalve.in', fee: '₹5L+ / hearing', proBono: false, experience: 45, rating: 4.9, reviews: 1520, verified: true, courts: ['Supreme Court', 'International Court of Justice'], cases: 5400 },
+      { name: 'Mukul Rohatgi', specialization: 'Corporate Law', location: 'Delhi', phone: '+91 98111 33344', email: 'contact@mrohatgi.com', fee: '₹4L+ / hearing', proBono: false, experience: 40, rating: 4.8, reviews: 1200, verified: true, courts: ['Supreme Court', 'Delhi High Court'], cases: 4800 },
+      { name: 'Abhishek Manu Singhvi', specialization: 'Constitutional Law', location: 'Delhi', phone: '+91 98111 44455', email: 'ams@singhvichambers.in', fee: '₹3.5L+ / hearing', proBono: false, experience: 38, rating: 4.8, reviews: 980, verified: true, courts: ['Supreme Court'], cases: 4200 },
+      { name: 'Indira Jaising', specialization: 'Human Rights Law', location: 'Mumbai', phone: '+91 98222 55566', email: 'office@lawyerscollective.org', fee: 'Pro Bono Available', proBono: true, experience: 45, rating: 4.9, reviews: 2100, verified: true, courts: ['Supreme Court', 'Bombay High Court'], cases: 6100 }
+    ];
+    for (let l of famous) {
+      await addDoc(collection(db, 'lawyers'), l);
+    }
+  };
 
   useEffect(() => {
     if (!db) {
@@ -49,13 +76,41 @@ export default function LawyerConnect() {
         <p className="page-subtitle">Find verified advocates across India. Filter by specialization, location, and pro bono availability. NALSA provides completely FREE legal aid.</p>
       </div>
 
-      <div className="alert alert-success mb-6" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-        <CheckCircle size={20} color="var(--color-success)" />
-        <p style={{ margin: 0, fontSize: '0.875rem' }}>
-          <strong>Free Legal Aid:</strong> If you cannot afford a lawyer, NALSA provides 100% FREE legal assistance.
-          Call <strong style={{ fontFamily: 'monospace' }}>15100</strong> anytime. Women, children, SC/ST, disabled, and income &lt; ₹3 Lakh/year are eligible.
-        </p>
+      <div className="alert alert-success mb-6" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', justifyContent: 'space-between' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+          <CheckCircle size={20} color="var(--color-success)" />
+          <p style={{ margin: 0, fontSize: '0.875rem' }}>
+            <strong>Free Legal Aid:</strong> If you cannot afford a lawyer, NALSA provides 100% FREE legal assistance.
+            Call <strong style={{ fontFamily: 'monospace' }}>15100</strong> anytime.
+          </p>
+        </div>
+        <button onClick={() => setShowAddModal(true)} className="btn btn-primary btn-sm" style={{ whiteSpace: 'nowrap' }}>+ Add Lawyer</button>
       </div>
+
+      {/* Add Lawyer Modal */}
+      {showAddModal && (
+        <div className="modal-overlay" onClick={() => setShowAddModal(false)} style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div className="modal-content card" onClick={e => e.stopPropagation()} style={{ padding: '2rem', width: '90%', maxWidth: '500px', maxHeight: '90vh', overflowY: 'auto' }}>
+            <h2 style={{ marginTop: 0, marginBottom: '1.5rem' }}>Add Personal Lawyer</h2>
+            <form onSubmit={handleAddLawyer} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              <div><label>Name</label><input required className="form-input" value={newLawyer.name} onChange={e => setNewLawyer({...newLawyer, name: e.target.value})} placeholder="Advocate Name" /></div>
+              <div><label>Phone</label><input required className="form-input" value={newLawyer.phone} onChange={e => setNewLawyer({...newLawyer, phone: e.target.value})} placeholder="+91..." /></div>
+              <div><label>Email</label><input required type="email" className="form-input" value={newLawyer.email} onChange={e => setNewLawyer({...newLawyer, email: e.target.value})} placeholder="lawyer@example.com" /></div>
+              <div style={{ display: 'flex', gap: '1rem' }}>
+                <div style={{ flex: 1 }}><label>Specialization</label><select className="form-select" value={newLawyer.specialization} onChange={e => setNewLawyer({...newLawyer, specialization: e.target.value})}>{specializations.map(s => <option key={s}>{s}</option>)}</select></div>
+                <div style={{ flex: 1 }}><label>Location</label><select className="form-select" value={newLawyer.location} onChange={e => setNewLawyer({...newLawyer, location: e.target.value})}>{locations.map(l => <option key={l}>{l}</option>)}</select></div>
+              </div>
+              <div style={{ display: 'flex', gap: '1rem', marginTop: '1rem' }}>
+                <button type="submit" className="btn btn-primary" style={{ flex: 1 }}>Save Lawyer</button>
+                <button type="button" onClick={() => setShowAddModal(false)} className="btn btn-secondary" style={{ flex: 1 }}>Cancel</button>
+              </div>
+              <div style={{ marginTop: '1rem', borderTop: '1px solid var(--border-light)', paddingTop: '1rem', textAlign: 'center' }}>
+                <button type="button" onClick={seedFamousLawyers} className="btn btn-ghost btn-sm" style={{ color: 'var(--teal-600)' }}>Seed Famous Lawyers (Demo)</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       {/* Search & Filters */}
       <div className="card mb-6">

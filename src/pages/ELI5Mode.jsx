@@ -1,6 +1,6 @@
-import { Star } from 'lucide-react';
+import { Star, Search } from 'lucide-react';
 import { ipcSections } from '../data/ipc_bns';
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 
 const eli5Translations = {
   'IPC-302': { emoji: '⚔️', simple: 'Killing someone on purpose is the WORST crime. The judge can give the biggest punishment — either you spend your whole life in jail 🏚️ OR the judge can give the death penalty. It\'s called MURDER.', example: 'Like in movies — if someone plans to kill another person and does it, that\'s IPC 302.' },
@@ -12,6 +12,18 @@ const eli5Translations = {
 
 export default function ELI5Mode() {
   const [selected, setSelected] = useState(null);
+  const [search, setSearch] = useState('');
+
+  const filtered = useMemo(() => {
+    if (!search) return ipcSections;
+    const lower = search.toLowerCase();
+    return ipcSections.filter(s => 
+      s.number.includes(lower) || 
+      s.title.toLowerCase().includes(lower) ||
+      (eli5Translations[s.id]?.simple || s.description).toLowerCase().includes(lower)
+    );
+  }, [search]);
+
   return (
     <div className="page-container animate-fadeIn">
       <div className="page-header">
@@ -22,9 +34,23 @@ export default function ELI5Mode() {
       <div className="alert alert-info mb-6">
         <p style={{ margin: 0 }}>🎓 This mode is perfect for students, first-time users, or anyone who finds legal language confusing. All explanations are simplified but legally accurate.</p>
       </div>
+      
+      <div className="card mb-6" style={{ padding: '1rem' }}>
+        <div className="input-group" style={{ margin: 0 }}>
+          <Search className="input-icon" size={18} />
+          <input 
+            type="text" 
+            placeholder="Search any IPC section to explain it simply..." 
+            className="input-field" 
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
+      </div>
+
       <div className="grid-2">
-        <div>
-          {ipcSections.slice(0, 8).map(s => {
+        <div style={{ maxHeight: '600px', overflowY: 'auto', paddingRight: '0.5rem' }}>
+          {filtered.map(s => {
             const e = eli5Translations[s.id];
             return (
               <button key={s.id} id={`eli5-section-${s.id}`}

@@ -113,7 +113,7 @@ export default function JudgeAnalyzer() {
             <Radar data={radarData} options={{ scales: { r: { min: 0, max: 100, ticks: { display: false }, grid: { color: 'rgba(13,148,136,0.15)' } } }, plugins: { legend: { display: false } } }} />
           </div>
           <div style={{ textAlign: 'center', marginTop: '0.75rem' }}>
-            <div style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>{j.court}</div>
+            <div style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>{selected.court}</div>
             <div style={{ fontSize: '0.8rem', marginTop: '0.25rem' }}>
               {selected.notableJudgments.slice(0, 2).map(nj => (
                 <span key={nj} style={{ display: 'inline-block', background: 'var(--bg-overlay)', borderRadius: '0.375rem', padding: '0.15rem 0.5rem', margin: '0.2rem', fontSize: '0.7rem', color: 'var(--teal-600)', fontWeight: 500 }}>{nj}</span>

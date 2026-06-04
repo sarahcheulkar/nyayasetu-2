@@ -42,8 +42,15 @@ import LegalDNA from './pages/LegalDNA';
 import WitnessAnalyzer from './pages/WitnessAnalyzer';
 import LegalDeadlineCalc from './pages/LegalDeadlineCalc';
 import CourtFeeCalc from './pages/CourtFeeCalc';
-import ComingSoon from './pages/ComingSoon';
 import AdminDashboard from './pages/AdminDashboard';
+import ComingSoon from './pages/ComingSoon';
+
+// Lawyer Practice Features
+import LawyerCases from './pages/LawyerCases';
+import LawyerClients from './pages/LawyerClients';
+import LawyerCalendar from './pages/LawyerCalendar';
+import TimeAndFees from './pages/TimeAndFees';
+import FirmTeam from './pages/FirmTeam';
 
 function AppLayout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -148,6 +155,13 @@ export default function App() {
                 <Route path="/witness-analyzer"  element={<WitnessAnalyzer />} />
                 <Route path="/deadline-calc"     element={<LegalDeadlineCalc />} />
                 <Route path="/court-fee-calc"    element={<CourtFeeCalc />} />
+
+                {/* ── Lawyer Practice Features ── */}
+                <Route path="/lawyer-cases"      element={<LawyerCases />} />
+                <Route path="/lawyer-clients"    element={<LawyerClients />} />
+                <Route path="/lawyer-calendar"   element={<LawyerCalendar />} />
+                <Route path="/time-and-fees"     element={<TimeAndFees />} />
+                <Route path="/firm-team"         element={<FirmTeam />} />
 
                 <Route path="/admin"             element={<AdminDashboard />} />
                 <Route path="/coming-soon"       element={<ComingSoon />} />

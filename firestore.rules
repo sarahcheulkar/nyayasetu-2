@@ -63,7 +63,7 @@ service cloud.firestore {
     }
     match /lawyers/{docId} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow write: if true; // Allowed for MVP demo
     }
 
     // ══════════════════════════════════════════

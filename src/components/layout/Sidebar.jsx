@@ -60,10 +60,10 @@ const navByRole = {
       { to: '/dashboard', label: 'My Dashboard', icon: LayoutDashboard },
     ]},
     { label: 'Practice', items: [
-      { to: '/coming-soon', label: 'My Cases',     icon: Briefcase },
-      { to: '/coming-soon', label: 'My Clients',   icon: Users },
-      { to: '/coming-soon', label: 'Calendar',     icon: Calendar },
-      { to: '/coming-soon', label: 'Time & Fees',  icon: DollarSign },
+      { to: '/lawyer-cases',   label: 'My Cases',     icon: Briefcase },
+      { to: '/lawyer-clients', label: 'My Clients',   icon: Users },
+      { to: '/lawyer-calendar',label: 'Calendar',     icon: Calendar },
+      { to: '/time-and-fees',  label: 'Time & Fees',  icon: DollarSign },
     ]},
     { label: 'Research', items: [
       { to: '/law-search',        label: 'Law Search',      icon: Search },
@@ -86,11 +86,11 @@ const navByRole = {
       { to: '/dashboard', label: 'Firm Hub',     icon: Building2 },
     ]},
     { label: 'Firm Management', items: [
-      { to: '/coming-soon', label: 'Case Portfolio', icon: Briefcase },
-      { to: '/coming-soon', label: 'Client Base',    icon: Users },
-      { to: '/coming-soon', label: 'Team',           icon: UserCheck },
-      { to: '/coming-soon', label: 'Billing',        icon: DollarSign },
-      { to: '/coming-soon', label: 'Documents',      icon: Archive },
+      { to: '/lawyer-cases',   label: 'Case Portfolio', icon: Briefcase },
+      { to: '/lawyer-clients', label: 'Client Base',    icon: Users },
+      { to: '/firm-team',      label: 'Team',           icon: UserCheck },
+      { to: '/time-and-fees',  label: 'Billing',        icon: DollarSign },
+      { to: '/evidence-locker',label: 'Documents',      icon: Archive },
     ]},
     { label: 'Analytics', items: [
       { to: '/judge-analyzer',    label: 'Judge Analytics', icon: BarChart2 },
