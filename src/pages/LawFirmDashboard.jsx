@@ -61,8 +61,8 @@ export default function LawFirmDashboard() {
           </div>
         </div>
         <div style={{ display: 'flex', gap: '0.625rem' }}>
-          <button id="firm-add-case" className="btn btn-primary btn-sm"><Plus size={14} /> New Case</button>
-          <button id="firm-add-client" className="btn btn-secondary btn-sm"><Plus size={14} /> New Client</button>
+          <button id="firm-add-case" className="btn btn-primary btn-sm" onClick={() => alert("Feature coming soon")}><Plus size={14} /> New Case</button>
+          <button id="firm-add-client" className="btn btn-secondary btn-sm" onClick={() => alert("Feature coming soon")}><Plus size={14} /> New Client</button>
         </div>
       </div>
 
@@ -125,7 +125,7 @@ export default function LawFirmDashboard() {
               <h4 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Calendar size={16} color="#0d9488" /> Upcoming Hearings
               </h4>
-              <button className="btn btn-ghost btn-sm">View All <ChevronRight size={14} /></button>
+              <button className="btn btn-ghost btn-sm" onClick={() => alert("Feature coming soon")}>View All <ChevronRight size={14} /></button>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               {d.upcomingHearings.map(h => (
@@ -156,7 +156,7 @@ export default function LawFirmDashboard() {
             </div>
             <select className="form-select" style={{ maxWidth: 160 }}><option>All Types</option><option>Civil</option><option>Criminal</option><option>Corporate</option></select>
             <select className="form-select" style={{ maxWidth: 160 }}><option>All Lawyers</option>{d.team.map(t => <option key={t.id}>{t.name}</option>)}</select>
-            <button className="btn btn-secondary btn-sm"><Download size={14} /> Export</button>
+            <button className="btn btn-secondary btn-sm" onClick={() => alert("Feature coming soon")}><Download size={14} /> Export</button>
           </div>
           <div className="card" style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.875rem' }}>
@@ -217,8 +217,8 @@ export default function LawFirmDashboard() {
                 </div>
                 <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: '0.875rem' }}>Client since: <strong>{client.since}</strong></div>
                 <div style={{ display: 'flex', gap: '0.5rem' }}>
-                  <button className="btn btn-primary btn-sm" style={{ flex: 1, justifyContent: 'center' }}><Mail size={12} /> Contact</button>
-                  <button className="btn btn-secondary btn-sm" style={{ flex: 1, justifyContent: 'center' }}><FileText size={12} /> New Invoice</button>
+                  <button className="btn btn-primary btn-sm" style={{ flex: 1, justifyContent: 'center' }} onClick={() => alert("Feature coming soon")}><Mail size={12} /> Contact</button>
+                  <button className="btn btn-secondary btn-sm" style={{ flex: 1, justifyContent: 'center' }} onClick={() => alert("Feature coming soon")}><FileText size={12} /> New Invoice</button>
                 </div>
               </div>
             ))}
@@ -251,8 +251,8 @@ export default function LawFirmDashboard() {
                   ))}
                 </div>
                 <div style={{ display: 'flex', gap: '0.5rem' }}>
-                  <button className="btn btn-ghost btn-sm" style={{ flex: 1, justifyContent: 'center' }}><Briefcase size={12} /> Cases</button>
-                  <button className="btn btn-ghost btn-sm" style={{ flex: 1, justifyContent: 'center' }}><Send size={12} /> Message</button>
+                  <button className="btn btn-ghost btn-sm" style={{ flex: 1, justifyContent: 'center' }} onClick={() => alert("Feature coming soon")}><Briefcase size={12} /> Cases</button>
+                  <button className="btn btn-ghost btn-sm" style={{ flex: 1, justifyContent: 'center' }} onClick={() => alert("Feature coming soon")}><Send size={12} /> Message</button>
                 </div>
               </div>
             ))}
@@ -279,7 +279,7 @@ export default function LawFirmDashboard() {
           <div className="card">
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
               <h4 style={{ margin: 0 }}>Invoices</h4>
-              <button id="firm-new-invoice" className="btn btn-primary btn-sm"><Plus size={14} /> Create Invoice</button>
+              <button id="firm-new-invoice" className="btn btn-primary btn-sm" onClick={() => alert("Feature coming soon")}><Plus size={14} /> Create Invoice</button>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.625rem' }}>
               {d.invoices.map(inv => {
@@ -296,8 +296,8 @@ export default function LawFirmDashboard() {
                     </div>
                     <span style={{ fontWeight: 700, fontSize: '0.75rem', color: cfg?.color, background: cfg?.bg, padding: '0.25rem 0.75rem', borderRadius: '1rem' }}>{inv.status}</span>
                     <div style={{ display: 'flex', gap: '0.375rem' }}>
-                      <button className="btn btn-ghost btn-icon btn-sm"><Download size={14} /></button>
-                      {inv.status !== 'Paid' && <button className="btn btn-primary btn-sm"><Send size={12} /> Send</button>}
+                      <button className="btn btn-ghost btn-icon btn-sm" onClick={() => alert("Feature coming soon")}><Download size={14} /></button>
+                      {inv.status !== 'Paid' && <button className="btn btn-primary btn-sm" onClick={() => alert("Feature coming soon")}><Send size={12} /> Send</button>}
                     </div>
                   </div>
                 );
@@ -315,7 +315,7 @@ export default function LawFirmDashboard() {
               <Search size={16} className="search-icon" />
               <input className="form-input" style={{ paddingLeft: '2.5rem' }} placeholder="Search document templates..." />
             </div>
-            <button id="firm-upload-doc" className="btn btn-primary btn-sm"><Plus size={14} /> Upload Template</button>
+            <button id="firm-upload-doc" className="btn btn-primary btn-sm" onClick={() => alert("Feature coming soon")}><Plus size={14} /> Upload Template</button>
           </div>
           <div className="grid-auto" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))' }}>
             {d.documents.map(doc => (
@@ -327,7 +327,7 @@ export default function LawFirmDashboard() {
                   <div style={{ fontWeight: 600, fontSize: '0.875rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{doc.name}</div>
                   <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{doc.category} • Used {doc.lastUsed}</div>
                 </div>
-                <button className="btn btn-ghost btn-icon btn-sm"><Download size={14} /></button>
+                <button className="btn btn-ghost btn-icon btn-sm" onClick={() => alert("Feature coming soon")}><Download size={14} /></button>
               </div>
             ))}
             {/* Add more template placeholders */}
@@ -340,7 +340,7 @@ export default function LawFirmDashboard() {
                   <div style={{ fontWeight: 600, fontSize: '0.875rem' }}>{tmpl}</div>
                   <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Template</div>
                 </div>
-                <button className="btn btn-ghost btn-icon btn-sm"><Download size={14} /></button>
+                <button className="btn btn-ghost btn-icon btn-sm" onClick={() => alert("Feature coming soon")}><Download size={14} /></button>
               </div>
             ))}
           </div>

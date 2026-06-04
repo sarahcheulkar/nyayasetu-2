@@ -41,7 +41,7 @@ export default function LegalFeed() {
                     style={{ color: bookmarked.includes(item.id) ? 'var(--teal-600)' : undefined }}>
                     <Bookmark size={16} fill={bookmarked.includes(item.id) ? 'currentColor' : 'none'} />
                   </button>
-                  <button className="btn btn-ghost btn-icon btn-sm"><Share2 size={16} /></button>
+                  <button className="btn btn-ghost btn-icon btn-sm" onClick={() => alert("Feature coming soon")}><Share2 size={16} /></button>
                 </div>
               </div>
             </div>

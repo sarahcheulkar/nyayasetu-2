@@ -121,7 +121,7 @@ export default function CourtDashboard() {
               <Search size={16} className="search-icon" />
               <input className="form-input" style={{ paddingLeft: '2.5rem' }} placeholder="Search cause list..." value={search} onChange={e => setSearch(e.target.value)} />
             </div>
-            <button id="court-download-causelist" className="btn btn-secondary btn-sm"><Download size={14} /> Download PDF</button>
+            <button id="court-download-causelist" className="btn btn-secondary btn-sm" onClick={() => alert("Feature coming soon")}><Download size={14} /> Download PDF</button>
           </div>
 
           <div className="card" style={{ overflowX: 'auto' }}>
@@ -176,7 +176,7 @@ export default function CourtDashboard() {
             </div>
             <select className="form-select" style={{ maxWidth: 160 }}><option>All Types</option><option>Criminal</option><option>Civil</option><option>DV Act</option><option>Bail</option></select>
             <select className="form-select" style={{ maxWidth: 180 }}><option>All Stages</option><option>Evidence Recording</option><option>Arguments</option><option>PE</option><option>Mediation</option></select>
-            <button id="court-new-filing" className="btn btn-primary btn-sm"><Plus size={14} /> New Case Filing</button>
+            <button id="court-new-filing" className="btn btn-primary btn-sm" onClick={() => alert("Feature coming soon")}><Plus size={14} /> New Case Filing</button>
           </div>
 
           <div className="card" style={{ overflowX: 'auto' }}>
@@ -228,7 +228,7 @@ export default function CourtDashboard() {
                 </div>
               ))}
             </div>
-            <button id="court-register-case" className="btn btn-primary mt-4"><Plus size={16} /> Register New Case</button>
+            <button id="court-register-case" className="btn btn-primary mt-4" onClick={() => alert("Feature coming soon")}><Plus size={16} /> Register New Case</button>
           </div>
         </div>
       )}
@@ -428,7 +428,7 @@ export default function CourtDashboard() {
                     <option>No notice required</option>
                   </select>
                 </div>
-                <button id="court-schedule-btn" className="btn btn-primary" style={{ justifyContent: 'center' }}>
+                <button id="court-schedule-btn" className="btn btn-primary" style={{ justifyContent: 'center' }} onClick={() => alert("Feature coming soon")}>
                   <Calendar size={16} /> Schedule Hearing
                 </button>
               </div>
@@ -446,6 +446,7 @@ export default function CourtDashboard() {
                 ].map(([em, title, desc, action]) => (
                   <button key={title} id={`court-doc-${title.replace(/\s/g, '-')}`}
                     style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '1rem', background: 'var(--bg-secondary)', borderRadius: '0.75rem', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-sans)', textAlign: 'left', transition: 'all 0.2s' }}
+                    onClick={() => alert("Feature coming soon")}
                     onMouseEnter={e => e.currentTarget.style.background = 'var(--bg-overlay)'}
                     onMouseLeave={e => e.currentTarget.style.background = 'var(--bg-secondary)'}>
                     <span style={{ fontSize: '1.5rem' }}>{em}</span>

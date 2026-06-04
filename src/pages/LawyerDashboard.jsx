@@ -84,7 +84,7 @@ export default function LawyerDashboard() {
         </div>
         <div style={{ display: 'flex', gap: '0.625rem', flexWrap: 'wrap' }}>
           <Link to="/smart-fir" className="btn btn-ghost btn-sm"><FileText size={14} /> New FIR Draft</Link>
-          <button id="lawyer-new-case" className="btn btn-primary btn-sm"><Plus size={14} /> New Case</button>
+          <button id="lawyer-new-case" className="btn btn-primary btn-sm" onClick={() => alert("Feature coming soon")}><Plus size={14} /> New Case</button>
         </div>
       </div>
 
@@ -157,7 +157,7 @@ export default function LawyerDashboard() {
               <h4 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <CheckSquare size={16} color="#7c3aed" /> Pending Tasks ({d.upcomingTasks.filter(t => !tasksDone.includes(t.id)).length})
               </h4>
-              <button className="btn btn-primary btn-sm" id="lawyer-add-task"><Plus size={14} /> Add Task</button>
+              <button className="btn btn-primary btn-sm" id="lawyer-add-task" onClick={() => alert("Feature coming soon")}><Plus size={14} /> Add Task</button>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.625rem' }}>
               {d.upcomingTasks.map(task => {
@@ -216,7 +216,7 @@ export default function LawyerDashboard() {
             <select id="lawyer-case-filter" className="form-select" style={{ maxWidth: 160 }}>
               <option>All Stages</option><option>Evidence Recording</option><option>Arguments</option><option>Bail Hearing</option><option>Mediation</option>
             </select>
-            <button className="btn btn-primary btn-sm" id="lawyer-new-case-btn"><Plus size={14} /> Add Case</button>
+            <button className="btn btn-primary btn-sm" id="lawyer-new-case-btn" onClick={() => alert("Feature coming soon")}><Plus size={14} /> Add Case</button>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: selectedCase ? '1fr 1fr' : '1fr', gap: '1.5rem' }}>
@@ -296,7 +296,7 @@ export default function LawyerDashboard() {
               <Search size={16} className="search-icon" />
               <input className="form-input" style={{ paddingLeft: '2.5rem' }} placeholder="Search clients..." />
             </div>
-            <button id="lawyer-new-client" className="btn btn-primary btn-sm"><Plus size={14} /> New Client</button>
+            <button id="lawyer-new-client" className="btn btn-primary btn-sm" onClick={() => alert("Feature coming soon")}><Plus size={14} /> New Client</button>
           </div>
           <div className="grid-auto">
             {d.clients.map(client => (
@@ -355,8 +355,8 @@ export default function LawyerDashboard() {
                     </div>
                   </div>
                   <div style={{ flexShrink: 0, display: 'flex', gap: '0.375rem' }}>
-                    <button className="btn btn-ghost btn-icon btn-sm" title="Set reminder"><Timer size={14} /></button>
-                    <button className="btn btn-ghost btn-icon btn-sm" title="View case"><ChevronRight size={14} /></button>
+                    <button className="btn btn-ghost btn-icon btn-sm" title="Set reminder" onClick={() => alert("Feature coming soon")}><Timer size={14} /></button>
+                    <button className="btn btn-ghost btn-icon btn-sm" title="View case" onClick={() => alert("Feature coming soon")}><ChevronRight size={14} /></button>
                   </div>
                 </div>
               ))}
@@ -388,7 +388,7 @@ export default function LawyerDashboard() {
             <div className="card">
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem' }}>
                 <h4 style={{ margin: 0 }}>Time Log</h4>
-                <button id="lawyer-log-time" className="btn btn-primary btn-sm"><Plus size={14} /> Log Time</button>
+                <button id="lawyer-log-time" className="btn btn-primary btn-sm" onClick={() => alert("Feature coming soon")}><Plus size={14} /> Log Time</button>
               </div>
               {d.timeLog.map((entry, i) => (
                 <div key={i} style={{ padding: '0.75rem', background: 'var(--bg-secondary)', borderRadius: '0.75rem', marginBottom: '0.5rem' }}>
@@ -405,7 +405,7 @@ export default function LawyerDashboard() {
           <div className="card">
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem' }}>
               <h4 style={{ margin: 0 }}>Fee Status per Case</h4>
-              <button className="btn btn-secondary btn-sm"><Download size={14} /> Export</button>
+              <button className="btn btn-secondary btn-sm" onClick={() => alert("Feature coming soon")}><Download size={14} /> Export</button>
             </div>
             {d.cases.map(c => (
               <div key={c.id} style={{ marginBottom: '1rem' }}>

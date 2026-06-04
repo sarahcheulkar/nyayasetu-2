@@ -92,7 +92,7 @@ export default function Navbar({ onMenuToggle, sidebarOpen }) {
 
           {/* Notifications */}
           {user && (
-            <button id="navbar-notifications" className="btn btn-ghost btn-icon" title="Notifications" style={{ position: 'relative' }}>
+            <button id="navbar-notifications" className="btn btn-ghost btn-icon" title="Notifications" style={{ position: 'relative' }} onClick={() => alert("Feature coming soon")}>
               <Bell size={18} />
               <span style={{ position: 'absolute', top: 6, right: 6, width: 8, height: 8, background: '#ef4444', borderRadius: '50%' }} />
             </button>
