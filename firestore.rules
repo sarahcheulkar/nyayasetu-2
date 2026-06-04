@@ -79,6 +79,21 @@ service cloud.firestore {
     }
 
     // ══════════════════════════════════════════
+    // EVIDENCE & AUDIT LOGS (E2EE Vault)
+    // ══════════════════════════════════════════
+    match /evidence/{evidenceId} {
+      allow read, delete: if isAuth() && resource.data.ownerId == request.auth.uid;
+      allow create: if isAuth() && request.resource.data.ownerId == request.auth.uid;
+    }
+
+    match /audit_logs/{logId} {
+      allow read: if isAuth() && resource.data.userId == request.auth.uid;
+      allow create: if isAuth() && request.resource.data.userId == request.auth.uid;
+      // Forensics audit trails must be append-only and immutable
+      allow update, delete: if false;
+    }
+
+    // ══════════════════════════════════════════
     // ADMIN — Catch all for admin-managed collections
     // ══════════════════════════════════════════
     match /admin_notifications/{docId} {
