@@ -410,6 +410,30 @@ export default function SituationAnalyzer() {
             </div>
           )}
 
+          {/* What these laws mean — plain-language section explanations (RAG) */}
+          {result.sectionDetails?.length > 0 && (
+            <div className="card mb-4">
+              <h3 style={{ marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--india-navy)' }}>
+                📖 What these laws mean
+              </h3>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+                {result.sectionDetails.map(d => (
+                  <div key={d.label} style={{ paddingLeft: '0.75rem', borderLeft: '3px solid var(--india-saffron, #FF9933)' }}>
+                    <div style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--text-primary)' }}>
+                      {d.label}{d.mapping ? <span style={{ fontWeight: 400, fontStyle: 'italic', color: 'var(--text-secondary)' }}> ({d.mapping})</span> : null}
+                    </div>
+                    <p style={{ fontSize: '0.9rem', lineHeight: 1.55, margin: '0.25rem 0 0', color: 'var(--text-secondary)' }}>
+                      {d.description}
+                    </p>
+                    <div style={{ fontSize: '0.85rem', marginTop: '0.25rem', color: 'var(--text-primary)' }}>
+                      <strong>Punishment:</strong> {d.punishment}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* AI Reasoning Block */}
           {result.reason && (
             <div className="card mb-4" style={{ background: 'var(--bg-overlay)' }}>

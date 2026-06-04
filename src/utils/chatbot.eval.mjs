@@ -9,7 +9,7 @@ import { retrieveSections } from './legalRetrieval.js';
 // expect: a substring that MUST appear in the answer for the case to pass.
 const CASES = [
   // — Situations should surface helplines / actionable steps —
-  { q: 'my husband beats me every day', expect: 'DV Act', tag: 'situation' },
+  { q: 'my husband beats me every day', expect: '1091', tag: 'situation' },
   { q: 'i was arrested by the police last night', expect: 'Article 22', tag: 'situation' },
   { q: 'someone stole my motorcycle', expect: 'Theft', tag: 'situation' },
   { q: 'i was cheated in an online upi payment', expect: '1930', tag: 'situation' },
@@ -64,15 +64,26 @@ if (fails.length) {
 }
 
 // Retrieval recall@3: does the right section appear in the top-3 hits?
+// Includes EVERYDAY-language phrasings (not legal jargon) — this is what proves
+// the Situation Analyzer can map a layperson's words to the correct section.
 const RECALL = [
-  { q: 'punishment for robbery', want: 'IPC-392' },
-  { q: 'attempt to murder', want: 'IPC-307' },
+  // legal-term phrasings
+  { q: 'punishment for robbery', want: 'BNS-309' },
+  { q: 'attempt to murder', want: 'BNS-109' },
   { q: 'organised crime', want: 'BNS-111' },
   { q: 'cheating and fraud', want: 'BNS-318' },
-  { q: 'theft of property', want: 'BNS-303' },
-  { q: 'defamation of character', want: 'IPC-500' },
-  { q: 'dowry death', want: 'IPC-304B' },
-  { q: 'kidnapping', want: 'IPC-363' },
+  { q: 'criminal intimidation', want: 'BNS-351' },
+  { q: 'extortion case', want: 'BNS-308' },
+  // everyday-language phrasings (the real test)
+  { q: 'my motorcycle was stolen', want: 'BNS-303' },
+  { q: 'a man attacked me with a knife', want: 'BNS-118' },
+  { q: 'he is threatening to leak my photos unless i pay money', want: 'BNS-308' },
+  { q: 'a man groped me in the bus', want: 'BNS-74' },
+  { q: 'a guy keeps following and messaging me', want: 'BNS-78' },
+  { q: 'my neighbour beat me and slapped me', want: 'BNS-115' },
+  { q: 'my uncle forged my signature on documents', want: 'BNS-336' },
+  { q: 'someone is spreading false rumours about me', want: 'BNS-356' },
+  { q: 'two men kidnapped my son', want: 'BNS-137' },
 ];
 let r = 0;
 for (const t of RECALL) {

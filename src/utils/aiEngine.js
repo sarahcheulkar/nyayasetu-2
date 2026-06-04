@@ -86,7 +86,9 @@ const situationRules = [
       { title: 'Right to Maintenance', article: 'Section 20, DV Act', desc: 'You are entitled to monetary relief for medical expenses, loss of earnings, damage, maintenance.' },
       { title: 'Zero FIR Right', article: 'Criminal Law Amendment', desc: 'You can file FIR at ANY police station regardless of jurisdiction.' },
     ],
-    sections: ['IPC-498A', 'BNS-85', 'DV Act 2005', 'IPC-304B'],
+    sections: ['BNS Section 85 (Cruelty by Husband or Relatives)', 'BNS Section 86 (Cruelty — Definition)', 'BNS Section 80 (Dowry Death)', 'Protection of Women from Domestic Violence Act, 2005', 'BNS Section 74 (Assault to Outrage Modesty)'],
+    reason: 'You described being subjected to physical, mental, or economic harm by your husband or his relatives. Under BNS Section 85 (which replaced IPC 498A) such cruelty is a cognizable offence, and BNS Section 86 defines cruelty to include both physical harm and harassment connected to dowry demands. You are also independently protected by the civil remedies — protection order, right to residence, and maintenance — under the Protection of Women from Domestic Violence Act, 2005. That combination of criminal and civil protection is why these provisions apply to your situation.',
+    firTemplate: 'To The Officer-in-Charge,\n[Police Station Name]\n\nSubject: Complaint / FIR regarding domestic violence and cruelty\n\nRespected Sir/Madam,\n\nI, [Your Name], aged [Age], wife / daughter-in-law of [Name of Husband], residing at [Your Address], wish to lodge a complaint against [Name(s) of Accused — husband / in-laws] for subjecting me to cruelty and domestic violence.\n\nSince [Date / approximate period], I have been subjected to [describe: physical assault / mental harassment / dowry demand of Rs. ____ / denial of food or money / threats]. The most recent incident occurred on [Date] at approximately [Time] at [Address of Incident], when [briefly describe what happened]. [Mention any injuries, medical treatment, or witnesses, if any.]\n\nI request you to register an FIR under BNS Sections 85 and 86 and take immediate action for my safety and protection. I also wish to seek relief under the Protection of Women from Domestic Violence Act, 2005.\n\nYours faithfully,\n[Your Signature]\n[Your Name]\n[Contact Number]\n[Date]',
     eli5: 'If someone at home hurts you — that\'s WRONG and ILLEGAL. Go to police or a Protection Officer. The law will protect you and make sure you stay safe at home!',
     steps: [
       'Call Women Helpline: 1091 (immediate, free, 24/7)',
@@ -120,7 +122,9 @@ const situationRules = [
       { title: 'Right to Compensation', article: 'Section 357 BNSS', desc: 'Court can award compensation from convict. Also apply for victim compensation scheme.' },
       { title: 'Right Against Cheating', article: 'Section 318 BNS / 420 IPC', desc: 'Cheating with dishonest inducement to deliver property is punishable up to 7 years + fine.' },
     ],
-    sections: ['IPC-420', 'BNS-318', 'IT Act-66D'],
+    sections: ['BNS Section 318 (Cheating)', 'BNS Section 319 (Cheating by Personation)', 'IT Act Section 66D (Cheating by Personation using Computer Resource)', 'IT Act Section 66C (Identity Theft)'],
+    reason: 'You described being deceived into parting with money or property — for example money debited through a UPI or online transfer, or being induced by a false promise. Dishonestly inducing a person to deliver property is Cheating under BNS Section 318 (formerly IPC 420). Where the fraud was committed online through impersonation — a fake identity, a spoofed bank or UPI handle, or a phishing link — IT Act Sections 66C and 66D additionally apply. Because online fraud is time-sensitive (early reporting can freeze the money), the cyber-crime route is also shown.',
+    firTemplate: 'To The Officer-in-Charge,\n[Cyber Crime Cell / Police Station Name]\n\nSubject: Complaint / FIR regarding online financial fraud\n\nRespected Sir/Madam,\n\nI, [Your Name], residing at [Your Address], wish to report that I have been defrauded of Rs. [Amount] through an online / UPI transaction.\n\nOn [Date] at approximately [Time], [describe how it happened — e.g., I received a call / message from [Number or Sender] claiming to be from [Bank / Company], and I was asked to [share an OTP / scan a QR code / click a link / make a payment]]. As a result, Rs. [Amount] was debited from my account [Bank Name, A/C ending ____] via [UPI ID / Transaction ID / Reference No.: __________] to [Beneficiary details, if known].\n\nI did not authorise this transaction. I request you to register an FIR under BNS Section 318 and IT Act Sections 66C and 66D, freeze the beneficiary account, and initiate recovery of my money.\n\nEnclosed: screenshots, transaction SMS, and bank statement.\n\nYours faithfully,\n[Your Signature]\n[Your Name]\n[Contact Number]\n[Date]',
     eli5: 'Someone tricked you and took your money? That\'s FRAUD — a crime! Call 1930 (cyber helpline) and your bank immediately. The faster you report, the higher chance of getting money back!',
     steps: [
       'For UPI/banking fraud: Call your bank IMMEDIATELY to freeze/reverse',
@@ -239,7 +243,9 @@ const situationRules = [
       { title: 'Right to PF and Gratuity', article: 'EPF Act 1952 / Gratuity Act 1972', desc: 'Employer MUST pay PF and Gratuity (after 5 years). Non-payment = criminal offence.' },
       { title: 'Right to Salary Payment', article: 'Payment of Wages Act 1936', desc: 'Employer must pay salary by 7th/10th of next month. Non-payment: Labour Court complaint.' },
     ],
-    sections: ['Payment of Wages Act', 'Industrial Disputes Act', 'POSH Act 2013', 'EPF Act'],
+    sections: ['BNS Section 316 (Criminal Breach of Trust — withheld PF / deductions)', 'BNS Section 318 (Cheating — false job or pay promise)', 'BNS Section 75 (Sexual Harassment)', 'POSH Act, 2013', 'Payment of Wages Act, 1936', 'Industrial Disputes Act, 1947'],
+    reason: 'You described a workplace grievance — unpaid wages, wrongful termination, withheld dues, or harassment at work. Most pay and termination disputes are resolved through the Labour Commissioner or Labour Court under the Payment of Wages Act and the Industrial Disputes Act, not through a police FIR. However, where the conduct is criminal — an employer who deducted PF or ESI but did not deposit it (Criminal Breach of Trust under BNS Section 316), who induced you to join with a false offer (Cheating under BNS Section 318), or who subjected you to sexual harassment (BNS Section 75 read with the POSH Act, 2013) — an FIR is the correct route. That dual civil and criminal nature is why these provisions are shown.',
+    firTemplate: 'To The Officer-in-Charge,\n[Police Station Name]\n\nSubject: Complaint / FIR regarding [criminal breach of trust / cheating / sexual harassment] at workplace\n\nRespected Sir/Madam,\n\nI, [Your Name], aged [Age], residing at [Your Address], was employed as [Designation] at [Company Name and Address] from [Joining Date] to [Date / present].\n\nI wish to report the following: [describe — e.g., the employer deducted Rs. ____ as PF / ESI from my salary but failed to deposit it; OR I was induced to join by a false promise of Rs. ____ salary or a role that was never honoured; OR I was subjected to sexual harassment by [Name / Designation] on [Date] at [Place], when [briefly describe]].\n\nDespite written requests dated [Date(s)], the matter remains unresolved. I request you to register an FIR under the applicable BNS provisions and take action.\n\nNote: For unpaid salary or wrongful termination alone, I also intend to approach the Labour Commissioner under the Payment of Wages Act and the Industrial Disputes Act.\n\nEnclosed: appointment letter, salary slips, written communications, and supporting evidence.\n\nYours faithfully,\n[Your Signature]\n[Your Name]\n[Contact Number]\n[Date]',
     eli5: 'If your boss fires you unfairly or doesn\'t pay salary — the law protects you! You can complain to the Labour Office and they will help you get your money and job back.',
     steps: [
       'Document everything: letters, messages, salary slips, appointment letter',
@@ -528,7 +534,9 @@ const situationRules = [
       { title: 'Right to Report Morphed Images', article: 'IT Act Section 66E/67A', desc: 'Publishing private photos without consent is punishable up to 3 years. Report to cybercrime immediately.' },
       { title: 'Right to Have Content Removed', article: 'IT Act Section 79 + Intermediary Guidelines', desc: 'Social media platforms must remove reported content within 24-36 hours. File complaint directly with platform and police.' },
     ],
-    sections: ['IT Act-66', 'IT Act-67', 'BNS-78', 'DPDP Act 2023'],
+    sections: ['BNS Section 78 (Stalking, including Cyberstalking)', 'BNS Section 351 (Criminal Intimidation)', 'BNS Section 79 (Word or Act to Insult Modesty of a Woman)', 'BNS Section 356 (Defamation)', 'IT Act Section 66E (Violation of Privacy)', 'IT Act Section 67 / 67A (Publishing Obscene or Sexually Explicit Material)'],
+    reason: 'You described being targeted online — repeated unwanted contact, threats, a fake or impersonating profile, morphed images, or sexually explicit content shared without your consent. Repeatedly following, contacting, or monitoring a person, including online, is Stalking under BNS Section 78; online threats amount to Criminal Intimidation under BNS Section 351; capturing or publishing private images violates IT Act Section 66E; and obscene or sexually explicit material is punishable under IT Act Sections 67 and 67A. Those are the provisions that map to what you described.',
+    firTemplate: 'To The Officer-in-Charge,\n[Cyber Crime Cell / Police Station Name]\n\nSubject: Complaint / FIR regarding online harassment and cyberbullying\n\nRespected Sir/Madam,\n\nI, [Your Name], aged [Age], residing at [Your Address], wish to report that I am being harassed online by [Name / Username / Phone Number of accused, or "an unknown person"].\n\nSince [Date], the accused has [describe — sent threatening or abusive messages / created a fake profile in my name / shared morphed or private photographs / repeatedly contacted me despite refusal / demanded money or favours]. This is taking place on [Platform — WhatsApp / Instagram / Facebook / etc.] from the account or number [Handle / URL / Number]. The most recent incident was on [Date] at approximately [Time].\n\nI have preserved the evidence (screenshots, links, and message history), which I enclose. I request you to register an FIR under BNS Sections 78 and 351 and the applicable IT Act provisions, and to direct the platform to remove the content and preserve the data.\n\nYours faithfully,\n[Your Signature]\n[Your Name]\n[Contact Number]\n[Date]',
     eli5: 'If someone is being mean to you online, sending fake pictures of you, or threatening you — that\'s a crime! You can report it to the cyber police. They have special teams just for online crimes!',
     steps: [
       'Screenshot and preserve ALL evidence before blocking/reporting',
@@ -544,6 +552,24 @@ const situationRules = [
 ];
 
 const API_BASE_URL = 'http://localhost:8000/api/v1';
+
+// Turn RAG retrieval hits into explained section cards: the section label, a
+// plain-language meaning (description + punishment), and the IPC↔BNS mapping.
+function explainHits(hits) {
+  return hits
+    .filter(h => h.score >= RETRIEVAL_MIN_SCORE)
+    .map(({ doc }) => ({
+      label: `${doc.act} Section ${doc.number} — ${doc.title}`,
+      act: doc.act,
+      number: doc.number,
+      title: doc.title,
+      description: doc.description,
+      punishment: doc.punishment,
+      mapping: doc.act === 'BNS' && doc.ipcEquivalent ? `was ${doc.ipcEquivalent.replace('-', ' ')}`
+        : doc.act === 'IPC' && doc.bnsEquivalent ? `now ${doc.bnsEquivalent.replace('-', ' ')}`
+        : doc.newProvision ? 'new in BNS 2023' : '',
+    }));
+}
 
 export async function analyzeSituation(text, lang = 'en') {
   try {
@@ -569,20 +595,61 @@ export async function analyzeSituation(text, lang = 'en') {
     console.error("Backend unavailable, using simulated logic:", error);
   }
 
-  // Fallback to simulated logic
+  // ── Offline analysis (RAG + rules) ─────────────────────────────────────────
+  // Two complementary signals: (a) fuzzy match against the curated, actionable
+  // situation rules (helplines, steps, FIR templates); (b) RAG retrieval that
+  // ranks the BNS/IPC corpus to pin down the precise section(s) and explain
+  // them. Combining the two lets the analyzer handle far more situations than
+  // the 17 hand-written rules alone, and always explains the law it cites.
   const lower = text.toLowerCase();
-  let matched = null;
-  let maxMatches = 0;
+  const situation = matchSituation(lower);            // typo-tolerant rule match
+  const hits = retrieveSections(text, 4);
+  const sectionDetails = explainHits(hits);
+  const strong = hits.length && hits[0].score >= RETRIEVAL_HIGH_SCORE;
 
-  for (const rule of situationRules) {
-    const matches = rule.keywords.filter(kw => lower.includes(kw)).length;
-    if (matches > maxMatches) {
-      maxMatches = matches;
-      matched = rule;
-    }
+  // 1. A curated rule matched — return its rich guidance, enriched with the
+  //    retrieved, explained sections so the user sees what each law means.
+  if (situation) {
+    return {
+      ...situation,
+      sectionDetails: sectionDetails.length ? sectionDetails : undefined,
+      confidence: strong ? 92 : sectionDetails.length ? 84 : 76,
+    };
   }
 
-  if (!matched && lower.length > 10) {
+  // 2. No curated rule, but retrieval confidently identifies the section(s) —
+  //    build a grounded answer from the corpus (this is what lets the analyzer
+  //    handle situations we never hand-wrote a rule for).
+  if (hits.length && hits[0].score >= RETRIEVAL_MIN_SCORE) {
+    const top = hits[0].doc;
+    const mapped = top.ipcEquivalent ? `, formerly ${top.ipcEquivalent.replace('-', ' ')}`
+      : top.newProvision ? ' (a new provision introduced by the BNS, 2023)' : '';
+    return {
+      rights: sectionDetails.map(d => ({
+        title: `${d.act} Section ${d.number} — ${d.title}`,
+        article: d.mapping ? `${d.act} ${d.number} (${d.mapping})` : `${d.act} ${d.number}`,
+        desc: `${d.description} Punishment: ${d.punishment}.`,
+      })),
+      sections: sectionDetails.map(d => d.label),
+      sectionDetails,
+      eli5: `Your situation appears to involve ${top.title.toLowerCase()}. In simple terms: ${top.description}`,
+      reason: `Based on your description, the most relevant law is ${top.act} Section ${top.number} (${top.title})${mapped}. ${top.description} The related sections listed below may also apply depending on the exact facts — describe more detail for a sharper match.`,
+      steps: [
+        'Note down the key facts: what happened, when, where, and who was involved.',
+        'Preserve any evidence (messages, photos, documents, receipts, witness details).',
+        'File a complaint / FIR at the nearest police station — for a cognizable offence the police must register it (Section 173 BNSS); a Zero FIR can be filed at any station.',
+        'For free legal help, call NALSA: 15100 or visit your District Legal Services Authority (DLSA).',
+      ],
+      emergencyAction: 'Police: 112 | NALSA Legal Aid: 15100',
+      severity: 'medium',
+      // Any hit above the noise floor is a plausible match; map retrieval score
+      // to a moderate-confidence band rather than the raw (low) cosine value.
+      confidence: Math.min(88, 55 + Math.round(hits[0].score * 70)),
+    };
+  }
+
+  // 3. Neither matched — generic legal-counsel guidance.
+  if (lower.length > 10) {
     return {
       rights: [
         { title: 'Right to Legal Counsel', article: 'Article 22', desc: 'Every person has the right to consult and be represented by a legal practitioner of their choice.' },
@@ -594,11 +661,11 @@ export async function analyzeSituation(text, lang = 'en') {
       emergencyAction: 'NALSA Helpline: 15100',
       sections: [],
       severity: 'low',
-      confidence: 35
+      confidence: 35,
     };
   }
 
-  return matched ? { ...matched, confidence: Math.min(95, 55 + maxMatches * 10) } : null;
+  return null;
 }
 
 // Chatbot response engine
