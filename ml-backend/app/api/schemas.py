@@ -98,6 +98,7 @@ class SituationType(str, Enum):
     loan_harassment = "loan_harassment"
     rti_denial = "rti_denial"
     cyberbullying = "cyberbullying"
+    normal_scenario = "normal_scenario"
 
 class SituationClassificationResponse(BaseModel):
     situation_type: SituationType

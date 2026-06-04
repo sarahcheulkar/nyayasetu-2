@@ -159,3 +159,842 @@ My brother is not giving me my share of the investing.,property_dispute
 Family dispute over ancestral salary.,property_dispute
 Transfer of water ownership issues.,property_dispute
 My brother is not giving me my share of the online.,property_dispute
+mera paisa chori ho gaya,fraud_crime
+landlord is harassing me,tenant_landlord
+landlord tang kar raha hai,tenant_landlord
+police ne bina warrant pakad liya bhai,police_arrest
+police ne pakad liya,police_arrest
+pati roz marta hai,domestic_violence
+pati ne mara,domestic_violence
+meri patni mujhe maarti hai,domestic_violence
+online scam ho gaya,fraud_crime
+mera upi se paisa kat gaya,fraud_crime
+kisi ne mera data leak kar diya,privacy_breach
+meri photo viral kar di,cyberbullying
+cyber bullying ho rahi hai,cyberbullying
+boss ne nikal diya,employment_issue
+meri salary nahi di company ne,employment_issue
+road par accident ho gaya,traffic_accident
+gaadi thok di,traffic_accident
+mera ghar kabza kar liya,property_dispute
+zameen pe kabza kiya hai,property_dispute
+jati suchak gali di,caste_discrimination
+dalit bol ke mara,caste_discrimination
+bachhe ke sath galat kaam,child_abuse
+doctor ki galti se mar gaya,medical_negligence
+kharab saman de diya,consumer_complaint
+factory se dhua aa raha hai,environmental_pollution
+bank wale tang kar rahe hain,loan_harassment
+rti ka jawab nahi de rahe,rti_denial
+bachhe ke sath chhed chhad,child_abuse
+doctor ne galat dawa di,medical_negligence
+kharab product bhej diya,consumer_complaint
+pradushan faila rahe hain,environmental_pollution
+recovery agent dhamka raha hai,loan_harassment
+rti reject ho gayi,rti_denial
+my mom called me yesterday,normal_scenario
+driving to work just now,normal_scenario
+I bought some groceries at night,normal_scenario
+padosi se baat kar raha hu yesterday,normal_scenario
+my friend said hi right now,normal_scenario
+taking a nap,normal_scenario
+just checking my emails yesterday,normal_scenario
+sab theek hai that's all,normal_scenario
+cooking dinner for myself today,normal_scenario
+listening to music,normal_scenario
+everything is fine in the morning,normal_scenario
+game khel raha hu yesterday,normal_scenario
+chatting with my neighbor that's all,normal_scenario
+main so raha tha that's all,normal_scenario
+mera dost ne mujhe hi bola just now,normal_scenario
+watering my plants just now,normal_scenario
+cooking dinner for myself that's all,normal_scenario
+playing video games at night,normal_scenario
+aaj mausam achha hai in the morning,normal_scenario
+main movie dekh raha tha at night,normal_scenario
+taking a nap. no problem.,normal_scenario
+I bought some groceries at night,normal_scenario
+everything is fine yesterday,normal_scenario
+nothing is wrong here today,normal_scenario
+my mom called me right now,normal_scenario
+mera dost ne mujhe hi bola yesterday,normal_scenario
+kitaab padh raha hu. no problem.,normal_scenario
+padosi se baat kar raha hu right now,normal_scenario
+gaane sun raha hu at night,normal_scenario
+sab theek hai today,normal_scenario
+just ate a sandwich today,normal_scenario
+main movie dekh raha tha yesterday,normal_scenario
+koi problem nahi hai at night,normal_scenario
+mummy ka phone aaya tha in the morning,normal_scenario
+email check kar raha tha. no problem.,normal_scenario
+main so raha tha at night,normal_scenario
+aaj mausam achha hai at night,normal_scenario
+office ja raha hu right now,normal_scenario
+listening to music that's all,normal_scenario
+office ja raha hu today,normal_scenario
+learning to code at night,normal_scenario
+padosi se baat kar raha hu right now,normal_scenario
+I bought some groceries that's all,normal_scenario
+listening to music,normal_scenario
+my friend said hi right now,normal_scenario
+cooking dinner for myself yesterday,normal_scenario
+mera dost ne mujhe hi bola. no problem.,normal_scenario
+koi problem nahi hai. no problem.,normal_scenario
+chatting with my neighbor right now,normal_scenario
+taking a shower yesterday,normal_scenario
+my friend said hi yesterday,normal_scenario
+kitaab padh raha hu that's all,normal_scenario
+watering my plants in the morning,normal_scenario
+aaj mausam achha hai that's all,normal_scenario
+watching a movie with family just now,normal_scenario
+taking a shower just now,normal_scenario
+main khana kha raha hu today,normal_scenario
+mummy ka phone aaya tha just now,normal_scenario
+game khel raha hu that's all,normal_scenario
+coffee pee raha hu at night,normal_scenario
+learning to code at night,normal_scenario
+watering my plants that's all,normal_scenario
+game khel raha hu yesterday,normal_scenario
+koi issue nahi hai just now,normal_scenario
+walking my dog in the park. no problem.,normal_scenario
+main khana kha raha hu in the morning,normal_scenario
+walking my dog in the park in the morning,normal_scenario
+coffee pee raha hu at night,normal_scenario
+learning to code at night,normal_scenario
+mera dost ne mujhe hi bola at night,normal_scenario
+cooking dinner for myself,normal_scenario
+taking a shower in the morning,normal_scenario
+koi problem nahi hai,normal_scenario
+my friend said hi,normal_scenario
+cooking dinner for myself that's all,normal_scenario
+playing video games today,normal_scenario
+I bought some groceries,normal_scenario
+just checking my emails just now,normal_scenario
+watching a movie with family just now,normal_scenario
+my friend said hi yesterday,normal_scenario
+learning to code,normal_scenario
+nothing is wrong here,normal_scenario
+the weather is nice today today,normal_scenario
+listening to music at night,normal_scenario
+watering my plants right now,normal_scenario
+aaj mausam achha hai. no problem.,normal_scenario
+sab theek hai in the morning,normal_scenario
+main khana kha raha hu. no problem.,normal_scenario
+coffee pee raha hu,normal_scenario
+kuch nahi hua. no problem.,normal_scenario
+chatting with my neighbor yesterday,normal_scenario
+chatting with my neighbor that's all,normal_scenario
+coffee pee raha hu that's all,normal_scenario
+im just chilling today,normal_scenario
+padosi se baat kar raha hu. no problem.,normal_scenario
+nothing is wrong here that's all,normal_scenario
+office ja raha hu today,normal_scenario
+padosi se baat kar raha hu that's all,normal_scenario
+cooking dinner for myself that's all,normal_scenario
+koi problem nahi hai today,normal_scenario
+untouchability please help,caste_discrimination
+identity theft yesterday.,privacy_breach
+Hello husband beats me,domestic_violence
+Hi fraud alert yaar.,fraud_crime
+Legal advice needed: husband beats me bhai.,domestic_violence
+Legal advice needed: land grab immediately.,property_dispute
+Help: information officer not responding just now.,rti_denial
+Query: not getting rti reply please help,rti_denial
+Query: dalit bol ke mara is this legal?,caste_discrimination
+Hi police ne pakad liya in the morning.,police_arrest
+Hi minor harassment yaar.,child_abuse
+Hello landlord tang kar raha hai today.,tenant_landlord
+Hello identity theft yesterday.,privacy_breach
+Help: rti reject ho gayi in the morning.,rti_denial
+Urgent: identity theft yesterday.,privacy_breach
+Legal advice needed: landlord evicting me what should I do?,tenant_landlord
+Hi defective item today.,consumer_complaint
+Hi fake social media profile yaar.,cyberbullying
+Urgent: fake social media profile is this legal?,cyberbullying
+Help: salary nahi di,employment_issue
+Help: data leak just now.,privacy_breach
+Hello salary nahi di yesterday.,employment_issue
+Urgent: online harassment. Please advise.,cyberbullying
+Hi wrong surgery is this legal?,medical_negligence
+identity theft yaar.,privacy_breach
+arrested without warrant bhai.,police_arrest
+Hi information officer not responding I need advice,rti_denial
+hit and run just now.,traffic_accident
+Query: zameen pe kabza immediately.,property_dispute
+bank account hacked yesterday.,fraud_crime
+Urgent: water contamination today.,environmental_pollution
+Hi police ne pakad liya yaar.,police_arrest
+Hello eating lunch just now.,normal_scenario
+Hi untouchability please help,caste_discrimination
+Urgent: personal photos leaked I need advice,privacy_breach
+Help: husband beats me today.,domestic_violence
+Hello fake product received,consumer_complaint
+Query: recovery agent dhamka raha hai in the morning.,loan_harassment
+hit and run please help,traffic_accident
+Urgent: trolling and threats I need advice,cyberbullying
+Query: bachhe ke sath chhed chhad I need advice,child_abuse
+Urgent: hit and run is this legal?,traffic_accident
+Help: police arrested me bhai.,police_arrest
+Help: rti denial just now.,rti_denial
+Urgent: caste slur I need advice,caste_discrimination
+Legal advice needed: insurance not paying just now.,traffic_accident
+Urgent: information officer not responding please help,rti_denial
+Help: seller not refunding what should I do?,consumer_complaint
+Hello water contamination just now.,environmental_pollution
+Query: water contamination yaar.,environmental_pollution
+Legal advice needed: hospital overcharging urgently,medical_negligence
+Urgent: land grab is this legal?,property_dispute
+land grab is this legal?,property_dispute
+the weather is nice is this legal?,normal_scenario
+Hi factory dhua yesterday.,environmental_pollution
+Hello recovery agent dhamka raha hai in the morning.,loan_harassment
+Help: photo viral kar di what should I do?,privacy_breach
+Legal advice needed: landlord evicting me I need advice,tenant_landlord
+Help: car accident what should I do?,traffic_accident
+Urgent: rti reject ho gayi I need advice,rti_denial
+Help: defective item I need advice,consumer_complaint
+Help: fraud alert is this legal?,fraud_crime
+Hello personal photos leaked immediately.,privacy_breach
+Legal advice needed: landlord tang kar raha hai just now.,tenant_landlord
+Hello zameen pe kabza please help,property_dispute
+Hello fake product received urgently,consumer_complaint
+Urgent: land grab is this legal?,property_dispute
+Help: water contamination just now.,environmental_pollution
+Help: identity theft. Please advise.,privacy_breach
+Hello property share denied urgently,property_dispute
+Help: noise pollution please help,environmental_pollution
+Hi child abuse I need advice,child_abuse
+Help: noise pollution is this legal?,environmental_pollution
+rent dispute. Please advise.,tenant_landlord
+Legal advice needed: wife is abusive what should I do?,domestic_violence
+Hello kharab product immediately.,consumer_complaint
+Query: insurance not paying immediately.,traffic_accident
+Help: child labor immediately.,child_abuse
+illegal construction what should I do?,property_dispute
+harassment by bank yaar.,loan_harassment
+Query: caste based abuse bhai.,caste_discrimination
+Legal advice needed: fraud alert please help,fraud_crime
+boss ne nikal diya in the morning.,employment_issue
+Help: untouchability bhai.,caste_discrimination
+Hi the weather is nice yaar.,normal_scenario
+Hello property share denied bhai.,property_dispute
+Query: recovery agent dhamka raha hai yaar.,loan_harassment
+not getting rti reply what should I do?,rti_denial
+Hello bachhe ke sath chhed chhad I need advice,child_abuse
+Query: land grab what should I do?,property_dispute
+Query: data leak in the morning.,privacy_breach
+Urgent: fraud alert in the morning.,fraud_crime
+wife is abusive just now.,domestic_violence
+workplace harassment,employment_issue
+Urgent: police harassing me just now.,police_arrest
+Query: fake social media profile bhai.,cyberbullying
+Urgent: wrongful termination in the morning.,employment_issue
+Help: hospital overcharging urgently,medical_negligence
+Query: photo viral kar di in the morning.,privacy_breach
+Help: car accident I need advice,traffic_accident
+Hi toxic waste dumping just now.,environmental_pollution
+Hi arrested without warrant just now.,police_arrest
+Query: child labor just now.,child_abuse
+Hello seller not refunding in the morning.,consumer_complaint
+Urgent: rti denial,rti_denial
+fake product received just now.,consumer_complaint
+Urgent: toxic waste dumping please help,environmental_pollution
+Hi harassment by bank yaar.,loan_harassment
+Hello paisa chori ho gaya yesterday.,fraud_crime
+Hello illegal recovery in the morning.,loan_harassment
+Hello doctor ne galat dawa di immediately.,medical_negligence
+Hello hospital overcharging,medical_negligence
+Query: police ne pakad liya urgently,police_arrest
+Query: police ne pakad liya I need advice,police_arrest
+Legal advice needed: police arrested me just now.,police_arrest
+Legal advice needed: trolling and threats is this legal?,cyberbullying
+Urgent: information officer not responding in the morning.,rti_denial
+Query: data leak please help,privacy_breach
+Query: car accident,traffic_accident
+Help: cyber bullying,cyberbullying
+Query: child labor is this legal?,child_abuse
+Query: untouchability. Please advise.,caste_discrimination
+Query: online harassment yaar.,cyberbullying
+Urgent: minor harassment please help,child_abuse
+Help: rti reject ho gayi,rti_denial
+Urgent: online harassment yesterday.,cyberbullying
+Hi pati marta hai I need advice,domestic_violence
+wife is abusive yesterday.,domestic_violence
+Hello online harassment yesterday.,cyberbullying
+Hello hospital overcharging today.,medical_negligence
+Query: rti denial. Please advise.,rti_denial
+Help: recovery agent dhamka raha hai in the morning.,loan_harassment
+Hi cyber bullying yaar.,cyberbullying
+Urgent: illegal recovery bhai.,loan_harassment
+Query: gaadi thok di just now.,traffic_accident
+Legal advice needed: trolling and threats bhai.,cyberbullying
+Urgent: harassment by bank is this legal?,loan_harassment
+Legal advice needed: wrong surgery urgently,medical_negligence
+Hello property share denied just now.,property_dispute
+Legal advice needed: data leak immediately.,privacy_breach
+untouchability,caste_discrimination
+Hi cyber bullying immediately.,cyberbullying
+Legal advice needed: doctor ne galat dawa di in the morning.,medical_negligence
+Help: illegal construction in the morning.,property_dispute
+Urgent: gaadi thok di I need advice,traffic_accident
+Hello hit and run just now.,traffic_accident
+Hi fake social media profile I need advice,cyberbullying
+Hello kharab product. Please advise.,consumer_complaint
+Query: pati marta hai yesterday.,domestic_violence
+Hi illegal construction bhai.,property_dispute
+Help: fake product received yaar.,consumer_complaint
+Urgent: arrested without warrant. Please advise.,police_arrest
+Query: medical malpractice in the morning.,medical_negligence
+Help: illegal construction what should I do?,property_dispute
+Help: police harassing me just now.,police_arrest
+Legal advice needed: stolen money please help,fraud_crime
+Legal advice needed: fraud alert please help,fraud_crime
+Help: police ne pakad liya please help,police_arrest
+Help: toxic waste dumping. Please advise.,environmental_pollution
+Hello police arrested me what should I do?,police_arrest
+Hello rti reject ho gayi please help,rti_denial
+my friend said hi just now.,normal_scenario
+loan app abuse,loan_harassment
+Urgent: gaadi thok di today.,traffic_accident
+Query: factory dhua today.,environmental_pollution
+Hi stolen money just now.,fraud_crime
+bank account hacked bhai.,fraud_crime
+Help: wrong surgery in the morning.,medical_negligence
+Help: hospital overcharging. Please advise.,medical_negligence
+fake social media profile urgently,cyberbullying
+recovery agent dhamka raha hai,loan_harassment
+Query: water contamination please help,environmental_pollution
+Hello not returning deposit. Please advise.,tenant_landlord
+Query: boss ne nikal diya just now.,employment_issue
+Hello not returning deposit immediately.,tenant_landlord
+Query: wrong surgery what should I do?,medical_negligence
+Legal advice needed: untouchability I need advice,caste_discrimination
+arrested without warrant in the morning.,police_arrest
+personal photos leaked today.,privacy_breach
+police ne pakad liya urgently,police_arrest
+Urgent: not getting rti reply bhai.,rti_denial
+Query: cyber bullying bhai.,cyberbullying
+Hi going to sleep what should I do?,normal_scenario
+dalit bol ke mara urgently,caste_discrimination
+Query: identity theft,privacy_breach
+kharab product,consumer_complaint
+Query: wrong surgery. Please advise.,medical_negligence
+Hi hospital overcharging just now.,medical_negligence
+caste slur,caste_discrimination
+hit and run just now.,traffic_accident
+Urgent: fake social media profile immediately.,cyberbullying
+Query: rti denial yaar.,rti_denial
+Help: fake social media profile yaar.,cyberbullying
+Urgent: in-laws dowry harassment immediately.,domestic_violence
+Query: caste based abuse today.,caste_discrimination
+Help: landlord evicting me immediately.,tenant_landlord
+Hi workplace harassment. Please advise.,employment_issue
+Legal advice needed: stolen money is this legal?,fraud_crime
+Query: workplace harassment immediately.,employment_issue
+Hi noise pollution just now.,environmental_pollution
+Legal advice needed: landlord evicting me,tenant_landlord
+Legal advice needed: fraud alert yaar.,fraud_crime
+Query: workplace harassment I need advice,employment_issue
+Legal advice needed: paisa chori ho gaya please help,fraud_crime
+Query: cyber bullying yesterday.,cyberbullying
+Query: harassment by bank today.,loan_harassment
+Urgent: trolling and threats in the morning.,cyberbullying
+child labor I need advice,child_abuse
+Hello minor harassment what should I do?,child_abuse
+Query: harassment by bank immediately.,loan_harassment
+Urgent: defective item I need advice,consumer_complaint
+Help: arrested without warrant just now.,police_arrest
+information officer not responding just now.,rti_denial
+Legal advice needed: child labor please help,child_abuse
+Legal advice needed: police arrested me bhai.,police_arrest
+Query: paisa chori ho gaya yaar.,fraud_crime
+Hi caste slur is this legal?,caste_discrimination
+Help: minor harassment I need advice,child_abuse
+Urgent: noise pollution is this legal?,environmental_pollution
+Urgent: harassment by bank what should I do?,loan_harassment
+Hello recovery agent dhamka raha hai today.,loan_harassment
+Query: caste based abuse is this legal?,caste_discrimination
+Query: illegal recovery urgently,loan_harassment
+Hi trolling and threats today.,cyberbullying
+Legal advice needed: information officer not responding just now.,rti_denial
+Query: property share denied bhai.,property_dispute
+Urgent: photo viral kar di bhai.,privacy_breach
+boss ne nikal diya just now.,employment_issue
+Hi workplace harassment is this legal?,employment_issue
+Hello paisa chori ho gaya just now.,fraud_crime
+Legal advice needed: recovery agent dhamka raha hai immediately.,loan_harassment
+Legal advice needed: cyber bullying bhai.,cyberbullying
+Legal advice needed: bank account hacked urgently,fraud_crime
+doctor ne galat dawa di what should I do?,medical_negligence
+Urgent: dalit bol ke mara please help,caste_discrimination
+Hello property share denied bhai.,property_dispute
+Hello identity theft yesterday.,privacy_breach
+Hi domestic abuse. Please advise.,domestic_violence
+Urgent: photo viral kar di just now.,privacy_breach
+Query: arrested without warrant in the morning.,police_arrest
+Urgent: domestic abuse. Please advise.,domestic_violence
+Legal advice needed: illegal recovery. Please advise.,loan_harassment
+Hello paisa chori ho gaya in the morning.,fraud_crime
+Urgent: child labor I need advice,child_abuse
+illegal construction,property_dispute
+Hi doctor ne galat dawa di urgently,medical_negligence
+Legal advice needed: my friend said hi today.,normal_scenario
+Urgent: car accident yesterday.,traffic_accident
+dalit bol ke mara immediately.,caste_discrimination
+Help: stolen money please help,fraud_crime
+Urgent: identity theft. Please advise.,privacy_breach
+Help: not getting rti reply,rti_denial
+Legal advice needed: insurance not paying,traffic_accident
+Help: information officer not responding yaar.,rti_denial
+Query: husband beats me in the morning.,domestic_violence
+Hello property share denied yesterday.,property_dispute
+police ne pakad liya bhai.,police_arrest
+Help: loan app abuse just now.,loan_harassment
+Help: information officer not responding yesterday.,rti_denial
+Hello boss ne nikal diya is this legal?,employment_issue
+Hi landlord evicting me today.,tenant_landlord
+not getting rti reply in the morning.,rti_denial
+Query: not getting rti reply,rti_denial
+Query: medical malpractice yaar.,medical_negligence
+Urgent: personal photos leaked in the morning.,privacy_breach
+Query: identity theft what should I do?,privacy_breach
+illegal recovery yaar.,loan_harassment
+Hello arrested without warrant today.,police_arrest
+Query: stolen money I need advice,fraud_crime
+Hello stolen money just now.,fraud_crime
+Query: salary nahi di just now.,employment_issue
+Urgent: zameen pe kabza just now.,property_dispute
+Legal advice needed: not getting rti reply. Please advise.,rti_denial
+Hello land grab I need advice,property_dispute
+Hello identity theft. Please advise.,privacy_breach
+Legal advice needed: police arrested me. Please advise.,police_arrest
+harassment by bank please help,loan_harassment
+Legal advice needed: online harassment,cyberbullying
+Hello police ne pakad liya today.,police_arrest
+insurance not paying I need advice,traffic_accident
+Help: salary nahi di,employment_issue
+Query: recovery agent dhamka raha hai yaar.,loan_harassment
+Legal advice needed: arrested without warrant just now.,police_arrest
+online harassment yaar.,cyberbullying
+not returning deposit what should I do?,tenant_landlord
+fake product received in the morning.,consumer_complaint
+Urgent: wrong surgery please help,medical_negligence
+harassment by bank in the morning.,loan_harassment
+Urgent: data leak today.,privacy_breach
+Urgent: police arrested me what should I do?,police_arrest
+Urgent: my friend said hi urgently,normal_scenario
+Help: illegal construction please help,property_dispute
+Help: insurance not paying just now.,traffic_accident
+Hello everything is fine immediately.,normal_scenario
+Help: harassment by bank yaar.,loan_harassment
+Hello workplace harassment,employment_issue
+Help: domestic abuse what should I do?,domestic_violence
+Help: photo viral kar di yesterday.,privacy_breach
+Help: police harassing me yaar.,police_arrest
+Hello photo viral kar di in the morning.,privacy_breach
+Query: hospital overcharging urgently,medical_negligence
+Legal advice needed: child labor today.,child_abuse
+Hi rent dispute I need advice,tenant_landlord
+Query: noise pollution please help,environmental_pollution
+Hello gaadi thok di urgently,traffic_accident
+Urgent: online harassment just now.,cyberbullying
+Urgent: insurance not paying what should I do?,traffic_accident
+Hi hit and run just now.,traffic_accident
+illegal construction just now.,property_dispute
+Hi landlord tang kar raha hai immediately.,tenant_landlord
+Hi in-laws dowry harassment urgently,domestic_violence
+going to sleep what should I do?,normal_scenario
+Query: sab theek hai yesterday.,normal_scenario
+Legal advice needed: illegal construction just now.,property_dispute
+in-laws dowry harassment today.,domestic_violence
+untouchability what should I do?,caste_discrimination
+Legal advice needed: medical malpractice yesterday.,medical_negligence
+Urgent: landlord tang kar raha hai immediately.,tenant_landlord
+Help: noise pollution yaar.,environmental_pollution
+Help: car accident bhai.,traffic_accident
+Hi rti reject ho gayi yaar.,rti_denial
+Hi everything is fine just now.,normal_scenario
+Legal advice needed: personal photos leaked please help,privacy_breach
+Query: landlord evicting me urgently,tenant_landlord
+Help: police harassing me,police_arrest
+Legal advice needed: boss ne nikal diya yesterday.,employment_issue
+Hi illegal construction I need advice,property_dispute
+Legal advice needed: wrongful termination please help,employment_issue
+Urgent: fake product received,consumer_complaint
+Hi doctor ne galat dawa di immediately.,medical_negligence
+Urgent: property share denied,property_dispute
+Help: water contamination what should I do?,environmental_pollution
+Hello caste based abuse I need advice,caste_discrimination
+Query: boss ne nikal diya is this legal?,employment_issue
+Help: wrongful termination in the morning.,employment_issue
+Help: identity theft is this legal?,privacy_breach
+wrongful termination. Please advise.,employment_issue
+Hello identity theft yesterday.,privacy_breach
+Help: toxic waste dumping is this legal?,environmental_pollution
+wrongful termination is this legal?,employment_issue
+Hello online harassment just now.,cyberbullying
+child labor immediately.,child_abuse
+Hello just watching a movie today.,normal_scenario
+Help: photo viral kar di,privacy_breach
+Hi cyber bullying today.,cyberbullying
+Urgent: rent dispute,tenant_landlord
+Hello photo viral kar di just now.,privacy_breach
+Hello going to sleep please help,normal_scenario
+Urgent: police ne pakad liya just now.,police_arrest
+Hello seller not refunding today.,consumer_complaint
+Help: police ne pakad liya please help,police_arrest
+Hi zameen pe kabza what should I do?,property_dispute
+Urgent: domestic abuse,domestic_violence
+Hi defective item I need advice,consumer_complaint
+Hi salary nahi di please help,employment_issue
+Query: child labor immediately.,child_abuse
+landlord evicting me what should I do?,tenant_landlord
+Urgent: recovery agent dhamka raha hai today.,loan_harassment
+Legal advice needed: property share denied is this legal?,property_dispute
+Hello police harassing me I need advice,police_arrest
+water contamination today.,environmental_pollution
+Query: medical malpractice urgently,medical_negligence
+Legal advice needed: stolen money bhai.,fraud_crime
+Legal advice needed: going to sleep urgently,normal_scenario
+Legal advice needed: toxic waste dumping today.,environmental_pollution
+Legal advice needed: minor harassment yaar.,child_abuse
+Query: police harassing me,police_arrest
+Help: car accident. Please advise.,traffic_accident
+Help: doctor ne galat dawa di,medical_negligence
+Hi zameen pe kabza what should I do?,property_dispute
+Hello hit and run just now.,traffic_accident
+Query: land grab. Please advise.,property_dispute
+Hi child abuse urgently,child_abuse
+Hello domestic abuse bhai.,domestic_violence
+identity theft is this legal?,privacy_breach
+Hello illegal construction today.,property_dispute
+Legal advice needed: harassment by bank. Please advise.,loan_harassment
+workplace harassment bhai.,employment_issue
+Hello water contamination in the morning.,environmental_pollution
+Legal advice needed: seller not refunding,consumer_complaint
+Query: data leak. Please advise.,privacy_breach
+minor harassment urgently,child_abuse
+Hi salary nahi di yesterday.,employment_issue
+Query: child labor yesterday.,child_abuse
+Help: untouchability please help,caste_discrimination
+Hello doctor ne galat dawa di yaar.,medical_negligence
+Hi in-laws dowry harassment I need advice,domestic_violence
+Help: information officer not responding bhai.,rti_denial
+Legal advice needed: police arrested me I need advice,police_arrest
+Hello not returning deposit bhai.,tenant_landlord
+Help: information officer not responding yaar.,rti_denial
+Legal advice needed: land grab in the morning.,property_dispute
+photo viral kar di yesterday.,privacy_breach
+Hi defective item. Please advise.,consumer_complaint
+Urgent: noise pollution. Please advise.,environmental_pollution
+Help: photo viral kar di,privacy_breach
+data leak,privacy_breach
+Urgent: data leak urgently,privacy_breach
+bachhe ke sath chhed chhad just now.,child_abuse
+Help: bachhe ke sath chhed chhad please help,child_abuse
+Legal advice needed: going to sleep what should I do?,normal_scenario
+Query: I bought groceries please help,normal_scenario
+Query: rti reject ho gayi I need advice,rti_denial
+Hi boss ne nikal diya today.,employment_issue
+minor harassment yaar.,child_abuse
+water contamination,environmental_pollution
+Hello kharab product yesterday.,consumer_complaint
+Query: caste based abuse in the morning.,caste_discrimination
+Urgent: illegal recovery yesterday.,loan_harassment
+Legal advice needed: hospital overcharging just now.,medical_negligence
+Query: child abuse is this legal?,child_abuse
+Query: untouchability just now.,caste_discrimination
+Help: just watching a movie please help,normal_scenario
+Legal advice needed: police ne pakad liya in the morning.,police_arrest
+Urgent: illegal recovery in the morning.,loan_harassment
+Hello online scam please help,fraud_crime
+Urgent: police harassing me yesterday.,police_arrest
+Query: rti denial in the morning.,rti_denial
+Help: noise pollution what should I do?,environmental_pollution
+Urgent: landlord tang kar raha hai immediately.,tenant_landlord
+Hello caste based abuse urgently,caste_discrimination
+rti denial yesterday.,rti_denial
+Legal advice needed: doctor ne galat dawa di bhai.,medical_negligence
+Query: trolling and threats today.,cyberbullying
+Legal advice needed: minor harassment in the morning.,child_abuse
+Help: boss ne nikal diya what should I do?,employment_issue
+Urgent: just watching a movie in the morning.,normal_scenario
+Urgent: wife is abusive,domestic_violence
+Hi rti denial what should I do?,rti_denial
+Legal advice needed: I bought groceries. Please advise.,normal_scenario
+Legal advice needed: data leak. Please advise.,privacy_breach
+I bought groceries what should I do?,normal_scenario
+Query: salary nahi di just now.,employment_issue
+Urgent: domestic abuse urgently,domestic_violence
+Hello child abuse bhai.,child_abuse
+toxic waste dumping today.,environmental_pollution
+Hi arrested without warrant I need advice,police_arrest
+Help: fake product received urgently,consumer_complaint
+Legal advice needed: personal photos leaked today.,privacy_breach
+Query: stolen money urgently,fraud_crime
+Urgent: caste based abuse yaar.,caste_discrimination
+stolen money what should I do?,fraud_crime
+Hi rent dispute immediately.,tenant_landlord
+Hello workplace harassment bhai.,employment_issue
+Hello bachhe ke sath chhed chhad in the morning.,child_abuse
+Query: car accident today.,traffic_accident
+Hi recovery agent dhamka raha hai. Please advise.,loan_harassment
+Urgent: caste based abuse yesterday.,caste_discrimination
+Legal advice needed: illegal construction yaar.,property_dispute
+Hello bachhe ke sath chhed chhad. Please advise.,child_abuse
+Help: personal photos leaked yaar.,privacy_breach
+Legal advice needed: my friend said hi is this legal?,normal_scenario
+Hello landlord tang kar raha hai please help,tenant_landlord
+Hi landlord tang kar raha hai,tenant_landlord
+Hi photo viral kar di is this legal?,privacy_breach
+Query: hospital overcharging yesterday.,medical_negligence
+Legal advice needed: arrested without warrant is this legal?,police_arrest
+dalit bol ke mara I need advice,caste_discrimination
+Legal advice needed: everything is fine just now.,normal_scenario
+Query: online harassment. Please advise.,cyberbullying
+Query: recovery agent dhamka raha hai what should I do?,loan_harassment
+harassment by bank just now.,loan_harassment
+Query: recovery agent dhamka raha hai please help,loan_harassment
+Help: illegal recovery. Please advise.,loan_harassment
+Help: identity theft yaar.,privacy_breach
+Urgent: car accident please help,traffic_accident
+Hi gaadi thok di please help,traffic_accident
+Urgent: not getting rti reply today.,rti_denial
+Hi fake product received today.,consumer_complaint
+Hi fake product received yesterday.,consumer_complaint
+Query: photo viral kar di please help,privacy_breach
+online scam just now.,fraud_crime
+Legal advice needed: kharab product immediately.,consumer_complaint
+not getting rti reply. Please advise.,rti_denial
+landlord tang kar raha hai yaar.,tenant_landlord
+Urgent: child abuse I need advice,child_abuse
+Legal advice needed: land grab I need advice,property_dispute
+Legal advice needed: fake social media profile bhai.,cyberbullying
+Query: wife is abusive is this legal?,domestic_violence
+Legal advice needed: hospital overcharging today.,medical_negligence
+Legal advice needed: arrested without warrant what should I do?,police_arrest
+Query: cyber bullying in the morning.,cyberbullying
+stolen money today.,fraud_crime
+Hello wife is abusive. Please advise.,domestic_violence
+Urgent: arrested without warrant I need advice,police_arrest
+dalit bol ke mara is this legal?,caste_discrimination
+kharab product yesterday.,consumer_complaint
+Hi fake product received bhai.,consumer_complaint
+Hello insurance not paying immediately.,traffic_accident
+Hello caste based abuse in the morning.,caste_discrimination
+Hello illegal construction in the morning.,property_dispute
+Hi not getting rti reply immediately.,rti_denial
+Urgent: water contamination yesterday.,environmental_pollution
+Help: husband beats me please help,domestic_violence
+Hello child labor. Please advise.,child_abuse
+Query: boss ne nikal diya yaar.,employment_issue
+Query: boss ne nikal diya I need advice,employment_issue
+Help: land grab I need advice,property_dispute
+trolling and threats urgently,cyberbullying
+Help: seller not refunding yaar.,consumer_complaint
+online harassment yesterday.,cyberbullying
+Query: workplace harassment immediately.,employment_issue
+Query: in-laws dowry harassment,domestic_violence
+Legal advice needed: fake social media profile yesterday.,cyberbullying
+Legal advice needed: defective item bhai.,consumer_complaint
+Hi illegal recovery immediately.,loan_harassment
+Help: personal photos leaked urgently,privacy_breach
+child labor I need advice,child_abuse
+Hi untouchability in the morning.,caste_discrimination
+Query: not getting rti reply just now.,rti_denial
+Hi wrong surgery in the morning.,medical_negligence
+Query: child labor I need advice,child_abuse
+Legal advice needed: bachhe ke sath chhed chhad is this legal?,child_abuse
+dalit bol ke mara urgently,caste_discrimination
+online scam yesterday.,fraud_crime
+Urgent: cyber bullying please help,cyberbullying
+Hi not getting rti reply what should I do?,rti_denial
+Urgent: seller not refunding bhai.,consumer_complaint
+Query: landlord evicting me. Please advise.,tenant_landlord
+Help: untouchability immediately.,caste_discrimination
+police arrested me yesterday.,police_arrest
+Help: hit and run what should I do?,traffic_accident
+Query: child abuse immediately.,child_abuse
+not returning deposit,tenant_landlord
+Urgent: caste based abuse urgently,caste_discrimination
+Urgent: information officer not responding I need advice,rti_denial
+Hi police harassing me. Please advise.,police_arrest
+Legal advice needed: pati marta hai,domestic_violence
+Help: bank account hacked I need advice,fraud_crime
+Urgent: not returning deposit please help,tenant_landlord
+Query: identity theft bhai.,privacy_breach
+Urgent: sab theek hai I need advice,normal_scenario
+fake product received. Please advise.,consumer_complaint
+Hello untouchability,caste_discrimination
+Legal advice needed: wrongful termination is this legal?,employment_issue
+Help: cyber bullying I need advice,cyberbullying
+Query: doctor ne galat dawa di bhai.,medical_negligence
+Urgent: dalit bol ke mara today.,caste_discrimination
+Query: domestic abuse immediately.,domestic_violence
+Query: water contamination in the morning.,environmental_pollution
+Urgent: toxic waste dumping is this legal?,environmental_pollution
+Query: loan app abuse in the morning.,loan_harassment
+Query: boss ne nikal diya in the morning.,employment_issue
+Hello eating lunch in the morning.,normal_scenario
+Help: workplace harassment yesterday.,employment_issue
+Urgent: zameen pe kabza I need advice,property_dispute
+Legal advice needed: rti reject ho gayi yaar.,rti_denial
+Hello stolen money yaar.,fraud_crime
+Help: in-laws dowry harassment in the morning.,domestic_violence
+Query: wrongful termination yesterday.,employment_issue
+Hello child abuse please help,child_abuse
+Legal advice needed: child abuse I need advice,child_abuse
+Hi salary nahi di in the morning.,employment_issue
+koi issue nahi hai just now.,normal_scenario
+Urgent: online harassment,cyberbullying
+Legal advice needed: doctor ne galat dawa di in the morning.,medical_negligence
+Query: fraud alert urgently,fraud_crime
+untouchability just now.,caste_discrimination
+Hello husband beats me I need advice,domestic_violence
+Help: information officer not responding immediately.,rti_denial
+Hi toxic waste dumping what should I do?,environmental_pollution
+Query: doctor ne galat dawa di today.,medical_negligence
+Hi kharab product immediately.,consumer_complaint
+Hi fake product received is this legal?,consumer_complaint
+Urgent: illegal construction,property_dispute
+Hello not getting rti reply yaar.,rti_denial
+Legal advice needed: stolen money,fraud_crime
+Hello zameen pe kabza bhai.,property_dispute
+Hi police ne pakad liya bhai.,police_arrest
+Query: medical malpractice what should I do?,medical_negligence
+Urgent: rent dispute in the morning.,tenant_landlord
+rti reject ho gayi today.,rti_denial
+Urgent: going to sleep is this legal?,normal_scenario
+Hello car accident. Please advise.,traffic_accident
+Hello seller not refunding please help,consumer_complaint
+Legal advice needed: kharab product. Please advise.,consumer_complaint
+rti reject ho gayi in the morning.,rti_denial
+Hello police ne pakad liya yaar.,police_arrest
+Legal advice needed: photo viral kar di urgently,privacy_breach
+Help: insurance not paying I need advice,traffic_accident
+Help: noise pollution please help,environmental_pollution
+Hi noise pollution in the morning.,environmental_pollution
+Hi kharab product yesterday.,consumer_complaint
+Help: everything is fine urgently,normal_scenario
+Help: factory dhua immediately.,environmental_pollution
+Legal advice needed: insurance not paying I need advice,traffic_accident
+Hello my friend said hi I need advice,normal_scenario
+Query: arrested without warrant. Please advise.,police_arrest
+Hello untouchability immediately.,caste_discrimination
+Urgent: rent dispute bhai.,tenant_landlord
+Query: factory dhua I need advice,environmental_pollution
+Hello paisa chori ho gaya today.,fraud_crime
+illegal construction yesterday.,property_dispute
+Legal advice needed: car accident what should I do?,traffic_accident
+Hi identity theft in the morning.,privacy_breach
+Query: property share denied. Please advise.,property_dispute
+landlord evicting me yesterday.,tenant_landlord
+Urgent: medical malpractice today.,medical_negligence
+Hello the weather is nice,normal_scenario
+Help: photo viral kar di yaar.,privacy_breach
+Hi loan app abuse in the morning.,loan_harassment
+Urgent: seller not refunding immediately.,consumer_complaint
+Query: rti denial. Please advise.,rti_denial
+Help: everything is fine please help,normal_scenario
+Urgent: personal photos leaked today.,privacy_breach
+Query: child abuse immediately.,child_abuse
+Legal advice needed: toxic waste dumping immediately.,environmental_pollution
+Hi minor harassment just now.,child_abuse
+Hi seller not refunding yesterday.,consumer_complaint
+Legal advice needed: noise pollution today.,environmental_pollution
+Help: paisa chori ho gaya is this legal?,fraud_crime
+Legal advice needed: bank account hacked is this legal?,fraud_crime
+identity theft immediately.,privacy_breach
+Urgent: wife is abusive immediately.,domestic_violence
+Legal advice needed: not returning deposit yesterday.,tenant_landlord
+Hi bachhe ke sath chhed chhad please help,child_abuse
+Help: wrongful termination yesterday.,employment_issue
+Help: personal photos leaked yesterday.,privacy_breach
+Hello minor harassment just now.,child_abuse
+Urgent: doctor ne galat dawa di bhai.,medical_negligence
+Help: untouchability I need advice,caste_discrimination
+Legal advice needed: fake product received is this legal?,consumer_complaint
+Urgent: police ne pakad liya just now.,police_arrest
+Hi fraud alert what should I do?,fraud_crime
+Query: photo viral kar di just now.,privacy_breach
+Query: loan app abuse today.,loan_harassment
+Hello untouchability bhai.,caste_discrimination
+Help: car accident bhai.,traffic_accident
+Query: husband beats me what should I do?,domestic_violence
+Legal advice needed: police ne pakad liya I need advice,police_arrest
+dalit bol ke mara urgently,caste_discrimination
+Urgent: koi issue nahi hai immediately.,normal_scenario
+Urgent: rti denial yesterday.,rti_denial
+Hi husband beats me bhai.,domestic_violence
+Help: gaadi thok di today.,traffic_accident
+Help: caste based abuse what should I do?,caste_discrimination
+Hello hit and run is this legal?,traffic_accident
+Hello bank account hacked bhai.,fraud_crime
+Query: caste slur yaar.,caste_discrimination
+Help: gaadi thok di what should I do?,traffic_accident
+Hi zameen pe kabza is this legal?,property_dispute
+Query: rti reject ho gayi yesterday.,rti_denial
+Help: information officer not responding please help,rti_denial
+Query: hit and run,traffic_accident
+Hello information officer not responding. Please advise.,rti_denial
+Urgent: hospital overcharging what should I do?,medical_negligence
+Legal advice needed: child abuse. Please advise.,child_abuse
+Hello property share denied,property_dispute
+rent dispute in the morning.,tenant_landlord
+Hello rti denial what should I do?,rti_denial
+Hi recovery agent dhamka raha hai in the morning.,loan_harassment
+Query: trolling and threats immediately.,cyberbullying
+arrested without warrant urgently,police_arrest
+bachhe ke sath chhed chhad bhai.,child_abuse
+Query: pati marta hai I need advice,domestic_violence
+Help: online harassment immediately.,cyberbullying
+Legal advice needed: recovery agent dhamka raha hai yaar.,loan_harassment
+Hi toxic waste dumping in the morning.,environmental_pollution
+Query: landlord evicting me what should I do?,tenant_landlord
+Urgent: zameen pe kabza bhai.,property_dispute
+Urgent: untouchability is this legal?,caste_discrimination
+Hi in-laws dowry harassment bhai.,domestic_violence
+Urgent: caste slur immediately.,caste_discrimination
+Help: noise pollution yesterday.,environmental_pollution
+Hi doctor ne galat dawa di yaar.,medical_negligence
+Query: workplace harassment today.,employment_issue
+Legal advice needed: photo viral kar di is this legal?,privacy_breach
+Legal advice needed: recovery agent dhamka raha hai. Please advise.,loan_harassment
+Help: I bought groceries I need advice,normal_scenario
+Urgent: defective item yesterday.,consumer_complaint
+Help: wrongful termination immediately.,employment_issue
+Hello personal photos leaked immediately.,privacy_breach
+Query: bank account hacked what should I do?,fraud_crime
+Urgent: husband beats me yesterday.,domestic_violence
+Help: child abuse,child_abuse
+Query: minor harassment is this legal?,child_abuse
+Hi factory dhua please help,environmental_pollution
+Help: walking dog,normal_scenario
+Help: wrongful termination just now.,employment_issue
+walking dog immediately.,normal_scenario
+paisa chori ho gaya please help,fraud_crime
+Query: toxic waste dumping yesterday.,environmental_pollution
+Help: domestic abuse yesterday.,domestic_violence
+Urgent: car accident,traffic_accident
+kharab product today.,consumer_complaint
+personal photos leaked yesterday.,privacy_breach
+Help: rti reject ho gayi in the morning.,rti_denial
+Legal advice needed: illegal recovery today.,loan_harassment
+Legal advice needed: police ne pakad liya yesterday.,police_arrest
+Hello boss ne nikal diya yaar.,employment_issue
+Help: gaadi thok di today.,traffic_accident
+Hi defective item. Please advise.,consumer_complaint
+paisa chori ho gaya,fraud_crime
+Hi zameen pe kabza yaar.,property_dispute
+Help: kharab product yaar.,consumer_complaint
+Query: not getting rti reply is this legal?,rti_denial
+wife is abusive is this legal?,domestic_violence
+Legal advice needed: online harassment. Please advise.,cyberbullying
+Hello illegal recovery immediately.,loan_harassment
+Hi loan app abuse,loan_harassment
+Hello workplace harassment,employment_issue
+my friend said hi I need advice,normal_scenario
+boss ne nikal diya. Please advise.,employment_issue
+Legal advice needed: insurance not paying please help,traffic_accident
+Hello stolen money. Please advise.,fraud_crime
+Hi caste based abuse bhai.,caste_discrimination

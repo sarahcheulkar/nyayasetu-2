@@ -36,6 +36,7 @@ class SituationClassifier:
             13: SituationType.loan_harassment,
             14: SituationType.rti_denial,
             15: SituationType.cyberbullying,
+            16: SituationType.normal_scenario,
         }
         self.reverse_label_map = {v: k for k, v in self.label_map.items()}
 
@@ -256,7 +257,7 @@ class SituationClassifier:
         )
 
         # Load tokenizer and model
-        model_name = "microsoft/DialoGPT-small"  # Using DialoGPT as base, can be replaced with IndicBERT
+        model_name = "xlm-roberta-base"  # Switch to xlm-roberta-base for Hinglish/multilingual support (as indic-bert is gated)
         self.tokenizer = AutoTokenizer.from_pretrained(model_name)
         self.model = AutoModelForSequenceClassification.from_pretrained(
             model_name,
