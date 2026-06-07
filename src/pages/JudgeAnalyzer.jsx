@@ -31,6 +31,17 @@ export default function JudgeAnalyzer() {
     }]
   };
 
+  const winRate = Math.round(((selected.acquittals + (selected.totalCases - selected.acquittals - selected.convictions)) / selected.totalCases) * 100);
+  const winRateData = {
+    labels: ['Win Prob (Favorable)', 'Risk Prob (Conviction)'],
+    datasets: [{
+      data: [winRate, 100 - winRate],
+      backgroundColor: ['#10b981', '#ef4444'],
+      borderWidth: 0,
+      hoverOffset: 4
+    }]
+  };
+
   const radarData = {
     labels: ['Strictness', 'Experience', 'Case Speed', 'Bail Leniency', 'Constitutional Cases', 'Criminal Cases'],
     datasets: [{
@@ -50,11 +61,41 @@ export default function JudgeAnalyzer() {
   };
 
   const barData = {
-    labels: judges.map(j => j.name.split('.').pop().trim().split(' ')[0]),
+    labels: judges.map(j => j.name.split(' ').pop()),
     datasets: [
       { label: 'Acquittals', data: judges.map(j => j.acquittals), backgroundColor: '#10b981', borderRadius: 4 },
       { label: 'Convictions', data: judges.map(j => j.convictions), backgroundColor: '#ef4444', borderRadius: 4 },
     ]
+  };
+
+  const durationBarData = {
+    labels: judges.map(j => j.name.split(' ').pop()),
+    datasets: [
+      {
+        label: 'Average Duration (Months)',
+        data: judges.map(j => j.avgCaseDuration),
+        backgroundColor: judges.map(j => j.id === selected.id ? '#fbbf24' : '#0d948840'),
+        borderColor: judges.map(j => j.id === selected.id ? '#d97706' : '#0d9488'),
+        borderWidth: 1.5,
+        borderRadius: 4,
+      }
+    ]
+  };
+
+  const durationBarOptions = {
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: (context) => `Avg Duration: ${context.parsed.y} months`
+        }
+      }
+    },
+    scales: {
+      y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' } },
+      x: { grid: { display: false } }
+    }
   };
 
   return (
@@ -108,9 +149,9 @@ export default function JudgeAnalyzer() {
 
         {/* Radar Chart */}
         <div className="card">
-          <h3 className="mb-4">Judicial Profile — {selected.name.split('.').pop().trim()}</h3>
+          <h3 className="mb-4">Judicial Profile — {selected.name.replace(/^Hon'ble\s+/, '')}</h3>
           <div style={{ width: '100%', maxWidth: 320, margin: '0 auto' }}>
-            <Radar data={radarData} options={{ scales: { r: { min: 0, max: 100, ticks: { display: false }, grid: { color: 'rgba(13,148,136,0.15)' } } }, plugins: { legend: { display: false } } }} />
+            <Radar data={radarData} options={{ scales: { r: { min: 0, max: 100, ticks: { display: false }, grid: { color: 'rgba(13, 148, 136, 0.15)' } } }, plugins: { legend: { display: false } } }} />
           </div>
           <div style={{ textAlign: 'center', marginTop: '0.75rem' }}>
             <div style={{ fontSize: '0.875rem', color: 'var(--text-muted)' }}>{selected.court}</div>
@@ -124,7 +165,7 @@ export default function JudgeAnalyzer() {
       </div>
 
       {/* Charts Row */}
-      <div className="grid-3 mb-6">
+      <div className="grid-4 mb-6">
         <div className="card">
           <h4 className="mb-4" style={{ textAlign: 'center' }}>Verdict Distribution</h4>
           <Doughnut data={verdictData} options={{ plugins: { legend: { position: 'bottom', labels: { fontSize: 10 } } }, cutout: '65%' }} />
@@ -132,6 +173,24 @@ export default function JudgeAnalyzer() {
         <div className="card">
           <h4 className="mb-4" style={{ textAlign: 'center' }}>Bail Grant Rate</h4>
           <Doughnut data={bailData} options={{ plugins: { legend: { position: 'bottom' } }, cutout: '65%' }} />
+        </div>
+        <div className="card" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+          <h4 className="mb-4" style={{ textAlign: 'center', alignSelf: 'flex-start' }}>Win Probability</h4>
+          <div style={{ width: '100%', maxWidth: 140, position: 'relative', margin: '0 auto' }}>
+            <Doughnut 
+              data={winRateData} 
+              options={{ 
+                plugins: { 
+                  legend: { position: 'bottom', labels: { boxWidth: 10, padding: 8, font: { size: 9 } } } 
+                },
+                cutout: '65%'
+              }} 
+            />
+            <div style={{ position: 'absolute', top: '42%', left: '50%', transform: 'translate(-50%, -50%)', textAlign: 'center' }}>
+              <span style={{ fontSize: '1.2rem', fontWeight: 800, color: '#10b981' }}>{winRate}%</span>
+              <div style={{ fontSize: '0.55rem', color: 'var(--text-muted)' }}>Favorable</div>
+            </div>
+          </div>
         </div>
         <div className="card">
           <h4 className="mb-4">Judge Info</h4>
@@ -153,12 +212,26 @@ export default function JudgeAnalyzer() {
         </div>
       </div>
 
-      {/* Comparative Bar Chart */}
-      <div className="card">
-        <h3 className="mb-4" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <BarChart2 size={18} color={TEAL} /> Comparative Verdicts — All Judges
-        </h3>
-        <Bar data={barData} options={{ responsive: true, plugins: { legend: { position: 'top' } }, scales: { x: { stacked: false }, y: { beginAtZero: true } } }} />
+      {/* Comparative Charts Section */}
+      <div className="grid-2">
+        {/* Comparative Verdicts */}
+        <div className="card">
+          <h3 className="mb-4" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <BarChart2 size={18} color={TEAL} /> Comparative Verdicts — All Judges
+          </h3>
+          <Bar data={barData} options={{ responsive: true, plugins: { legend: { position: 'top' } }, scales: { x: { stacked: false }, y: { beginAtZero: true } } }} />
+        </div>
+
+        {/* Average Case Duration */}
+        <div className="card">
+          <h3 className="mb-4" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <Clock size={18} color="#fbbf24" /> Average Case Duration — All Judges
+          </h3>
+          <Bar data={durationBarData} options={durationBarOptions} />
+          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.75rem', textAlign: 'center' }}>
+            Highlighted bar shows selected judge (<strong>{selected.name.split(' ').pop()}</strong>: {selected.avgCaseDuration} months)
+          </div>
+        </div>
       </div>
     </div>
   );

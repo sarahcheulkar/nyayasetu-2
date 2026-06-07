@@ -18,8 +18,63 @@ const adValTable = [
   { upTo: null, fee: null, pct: 0.5, note: 'Above ₹1 cr — 0.5% subject to max cap per state' }, // above 1 cr
 ];
 
-function getAdValFee(amount) {
+const civilStates = ['Maharashtra', 'Delhi', 'Karnataka', 'Tamil Nadu', 'General (Other States)'];
+
+function getAdValFeeByState(amount, state) {
   if (!amount || amount <= 0) return 0;
+
+  if (state === 'Maharashtra') {
+    let fee = 0;
+    if (amount <= 1000) {
+      fee = 50;
+    } else if (amount <= 5000) {
+      fee = 50 + Math.ceil((amount - 1000) / 100) * 15;
+    } else if (amount <= 10000) {
+      fee = 650 + Math.ceil((amount - 5000) / 500) * 40;
+    } else if (amount <= 50000) {
+      fee = 1050 + Math.ceil((amount - 10000) / 1000) * 75;
+    } else if (amount <= 100000) {
+      fee = 4050 + Math.ceil((amount - 50000) / 2000) * 95;
+    } else if (amount <= 1100000) {
+      fee = 6430 + Math.ceil((amount - 100000) / 10000) * 200;
+    } else {
+      fee = 26430 + Math.ceil((amount - 1100000) / 100000) * 1200;
+    }
+    return Math.min(fee, 300000); // capped at ₹3,00,000 under Maharashtra Court Fees Act
+  }
+
+  if (state === 'Karnataka') {
+    if (amount <= 15000) return Math.round(amount * 0.025);
+    if (amount <= 75000) return Math.round(375 + (amount - 15000) * 0.075);
+    if (amount <= 250000) return Math.round(4875 + (amount - 75000) * 0.07);
+    if (amount <= 500000) return Math.round(17125 + (amount - 250000) * 0.065);
+    if (amount <= 750000) return Math.round(33375 + (amount - 500000) * 0.06);
+    if (amount <= 1000000) return Math.round(48375 + (amount - 750000) * 0.055);
+    if (amount <= 1500000) return Math.round(62125 + (amount - 1000000) * 0.05);
+    if (amount <= 2000000) return Math.round(87125 + (amount - 1500000) * 0.045);
+    if (amount <= 2500000) return Math.round(109625 + (amount - 2000000) * 0.04);
+    if (amount <= 3000000) return Math.round(129625 + (amount - 2500000) * 0.035);
+    if (amount <= 4000000) return Math.round(147125 + (amount - 3000000) * 0.03);
+    if (amount <= 5000000) return Math.round(177125 + (amount - 4000000) * 0.025);
+    if (amount <= 6000000) return Math.round(202125 + (amount - 5000000) * 0.02);
+    if (amount <= 7000000) return Math.round(222125 + (amount - 6000000) * 0.015);
+    if (amount <= 8000000) return Math.round(237125 + (amount - 7000000) * 0.01);
+    return Math.round(247125 + (amount - 8000000) * 0.005);
+  }
+
+  if (state === 'Delhi') {
+    if (amount <= 50000) return 50;
+    if (amount <= 100000) return Math.round(50 + (amount - 50000) * 0.03);
+    if (amount <= 500000) return Math.round(1550 + (amount - 100000) * 0.035);
+    if (amount <= 1000000) return Math.round(15550 + (amount - 500000) * 0.04);
+    return Math.round(35550 + (amount - 1000000) * 0.04);
+  }
+
+  if (state === 'Tamil Nadu') {
+    return Math.round(amount * 0.03);
+  }
+
+  // General fallback
   for (const slab of adValTable) {
     if (slab.upTo === null) return Math.min(Math.round(amount * 0.005), 150000);
     if (amount <= slab.upTo) return slab.fee;
@@ -71,6 +126,7 @@ export default function CourtFeeCalc() {
   const [activeSection, setActiveSection] = useState('civil');
   // Civil suit
   const [suitValue, setSuitValue] = useState('');
+  const [civilState, setCivilState] = useState('Maharashtra');
   // Stamp duty
   const [stampState, setStampState] = useState('Maharashtra');
   const [stampDocType, setStampDocType] = useState('sale');
@@ -78,7 +134,7 @@ export default function CourtFeeCalc() {
   const [includeReg, setIncludeReg] = useState(true);
   const [includeGst, setIncludeGst] = useState(false);
 
-  const civilFee = suitValue ? getAdValFee(Number(suitValue.replace(/,/g, ''))) : null;
+  const civilFee = suitValue ? getAdValFeeByState(Number(suitValue.replace(/,/g, '')), civilState) : null;
   const cleanSuitVal = Number(suitValue.replace(/,/g, ''));
 
   const stampRate = stampDutyRates[stampState]?.[stampDocType] || 0;
@@ -116,16 +172,24 @@ export default function CourtFeeCalc() {
         <div className="grid-2 animate-fadeIn">
           <div className="card">
             <h4 className="mb-4" style={{ color: '#1d4ed8' }}>📑 Civil Suit — Court Fee (Ad Valorem)</h4>
-            <p style={{ fontSize: '0.85rem', marginBottom: '1.5rem', lineHeight: 1.7 }}>For money recovery suits, property suits, and civil claims — court fee is calculated based on the value of the suit.</p>
-            <div className="form-group mb-4">
-              <label className="form-label">Suit Value / Claim Amount (₹)</label>
-              <div style={{ position: 'relative' }}>
-                <span style={{ position: 'absolute', left: '0.875rem', top: '50%', transform: 'translateY(-50%)', fontWeight: 700, color: 'var(--text-muted)' }}>₹</span>
-                <input id="civil-suit-value" className="form-input" style={{ paddingLeft: '1.75rem' }}
-                  placeholder="e.g. 500000"
-                  value={suitValue} onChange={e => setSuitValue(e.target.value)} type="number" min="0" />
+            <p style={{ fontSize: '0.85rem', marginBottom: '1.5rem', lineHeight: 1.7 }}>For money recovery suits, property suits, and civil claims — court fee is calculated based on the value of the suit and the state jurisdiction.</p>
+            
+            <div className="grid-2 mb-4">
+              <div className="form-group">
+                <label className="form-label">Select State Jurisdiction</label>
+                <select id="civil-state" className="form-select" value={civilState} onChange={e => setCivilState(e.target.value)}>
+                  {civilStates.map(s => <option key={s} value={s}>{s}</option>)}
+                </select>
               </div>
-              <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>Enter the amount in Rupees (e.g., 500000 for ₹5 Lakh)</div>
+              <div className="form-group">
+                <label className="form-label">Suit Value / Claim Amount (₹)</label>
+                <div style={{ position: 'relative' }}>
+                  <span style={{ position: 'absolute', left: '0.875rem', top: '50%', transform: 'translateY(-50%)', fontWeight: 700, color: 'var(--text-muted)' }}>₹</span>
+                  <input id="civil-suit-value" className="form-input" style={{ paddingLeft: '1.75rem' }}
+                    placeholder="e.g. 500000"
+                    value={suitValue} onChange={e => setSuitValue(e.target.value)} type="number" min="0" />
+                </div>
+              </div>
             </div>
 
             {civilFee !== null && suitValue && (
@@ -133,37 +197,43 @@ export default function CourtFeeCalc() {
                 <div style={{ fontSize: '2.5rem', fontWeight: 900, color: '#1d4ed8' }}>₹{civilFee.toLocaleString('en-IN')}</div>
                 <div style={{ fontWeight: 600, color: 'var(--text-muted)', marginTop: '0.25rem' }}>Court Fee (Approx.)</div>
                 <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.5rem' }}>
-                  For suit value of ₹{Number(suitValue).toLocaleString('en-IN')} in District/High Court
+                  For suit value of ₹{Number(suitValue).toLocaleString('en-IN')} in {civilState}
                 </div>
                 <div style={{ marginTop: '1rem', padding: '0.75rem', background: 'rgba(255,255,255,0.5)', borderRadius: '0.625rem', fontSize: '0.82rem', lineHeight: 1.7, textAlign: 'left' }}>
-                  <strong>📌 Note:</strong> This is approximate. Actual fees vary by state (Maharashtra, Delhi, etc.) and court. For HC/SC matters, additional process fees, motion fees, and advocate fee stamps apply. Always verify with the court filing office.
+                  <strong>📌 Note:</strong> 
+                  {civilState === 'Maharashtra' && ' Calculated under Schedule I, Article 1 of the Maharashtra Court Fees Act, 1959. Slabs range progressively, capped at a maximum of ₹3,00,000.'}
+                  {civilState === 'Karnataka' && ' Calculated under Schedule I, Article 1 of the Karnataka Court-Fees and Suits Valuation Act, 1958. progressive sliding percentages (from 2.5% down to 0.5% for high values).'}
+                  {civilState === 'Delhi' && ' Calculated under Schedule I, Article 1 of the Court Fees Act, 1870 as applicable to Delhi. Follows progressive slabs (3% to 4% exceeding thresholds).'}
+                  {civilState === 'Tamil Nadu' && ' Calculated under the Tamil Nadu Court-Fees and Suits Valuation (Amendment) Act, 2017. Flat rate of 3.0% of the suit value.'}
+                  {civilState === 'General (Other States)' && ' Approximate baseline progression based on default Schedule I of the Court Fees Act, 1870. Local states may vary.'}
+                  <br /><span style={{ fontSize: '0.75rem', display: 'block', marginTop: '0.25rem', color: 'var(--text-secondary)' }}>Advocate welfare stamp, photo copies, process fees, and advocate fees are additional. Always cross-verify with the filing clerk.</span>
                 </div>
               </div>
             )}
 
-            {/* Fee Slab Table */}
+            {/* Dynamic Slabs Reference Table */}
             <div style={{ marginTop: '1.5rem' }}>
-              <h5 style={{ fontSize: '0.85rem', fontWeight: 700, marginBottom: '0.75rem', color: 'var(--text-muted)' }}>Court Fee Slab Reference</h5>
+              <h5 style={{ fontSize: '0.85rem', fontWeight: 700, marginBottom: '0.75rem', color: 'var(--text-muted)' }}>Estimated Slabs Reference for {civilState}</h5>
               <div style={{ overflowX: 'auto' }}>
                 <table style={{ width: '100%', fontSize: '0.8rem', borderCollapse: 'collapse' }}>
                   <thead>
                     <tr style={{ background: 'var(--bg-secondary)' }}>
-                      {['Suit Value', 'Approx. Court Fee'].map(h => (
+                      {['Sample Claim Value', 'Approx. Court Fee'].map(h => (
                         <th key={h} style={{ padding: '0.5rem 0.625rem', textAlign: 'left', fontWeight: 700, color: 'var(--text-muted)', fontSize: '0.72rem', textTransform: 'uppercase' }}>{h}</th>
                       ))}
                     </tr>
                   </thead>
                   <tbody>
-                    {adValTable.filter(s => s.upTo !== null).map((s, i) => (
-                      <tr key={i} style={{ borderBottom: '1px solid var(--border-light)', background: (suitValue && Number(suitValue) <= s.upTo && (i === 0 || Number(suitValue) > adValTable[i - 1]?.upTo)) ? 'rgba(29,78,216,0.06)' : 'transparent' }}>
-                        <td style={{ padding: '0.5rem 0.625rem', fontFamily: 'monospace' }}>Up to ₹{(s.upTo / 100).toFixed(0)}K</td>
-                        <td style={{ padding: '0.5rem 0.625rem', fontWeight: 700, color: '#1d4ed8' }}>₹{s.fee}</td>
-                      </tr>
-                    ))}
-                    <tr style={{ borderBottom: '1px solid var(--border-light)' }}>
-                      <td style={{ padding: '0.5rem 0.625rem', fontFamily: 'monospace' }}>Above ₹1 Crore</td>
-                      <td style={{ padding: '0.5rem 0.625rem', fontWeight: 700, color: '#1d4ed8' }}>0.5% (max ₹1.5L approx.)</td>
-                    </tr>
+                    {[10000, 50000, 100000, 500000, 1000000, 5000000].map((val, i) => {
+                      const feeVal = getAdValFeeByState(val, civilState);
+                      const isHighlighted = suitValue && Number(suitValue) >= val && (i === 5 || Number(suitValue) < [10000, 50000, 100000, 500000, 1000000, 5000000][i + 1]);
+                      return (
+                        <tr key={i} style={{ borderBottom: '1px solid var(--border-light)', background: isHighlighted ? 'rgba(29,78,216,0.06)' : 'transparent' }}>
+                          <td style={{ padding: '0.5rem 0.625rem', fontFamily: 'monospace' }}>₹{val.toLocaleString('en-IN')}</td>
+                          <td style={{ padding: '0.5rem 0.625rem', fontWeight: 700, color: '#1d4ed8' }}>₹{feeVal.toLocaleString('en-IN')}</td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>

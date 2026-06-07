@@ -79,11 +79,16 @@ export default function DynamicDOMTranslator() {
       // Ignore scripts, styles, textareas, inputs, and other non-text elements
       const parentTagName = node.parentNode?.tagName?.toUpperCase();
       const parentClassName = node.parentNode?.className || '';
+      const parentClassNameStr = typeof parentClassName === 'string' 
+        ? parentClassName 
+        : (parentClassName && typeof parentClassName === 'object' && 'baseVal' in parentClassName) 
+          ? parentClassName.baseVal || '' 
+          : '';
       
       if (
         ['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'NOSCRIPT', 'CODE'].includes(parentTagName) || 
-        parentClassName.includes('notranslate') || 
-        parentClassName.includes('legal-term')
+        parentClassNameStr.includes('notranslate') || 
+        parentClassNameStr.includes('legal-term')
       ) {
         return;
       }
