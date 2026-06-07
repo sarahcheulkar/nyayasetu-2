@@ -29,6 +29,11 @@ export function GlobalStateProvider({ children }) {
   const [notifications, setNotifications] = useState([
     { id: 1, title: 'Welcome to NyayaSetu!', desc: 'Your AI-powered legal companion is ready.', type: 'info', time: 'Just now' },
   ]);
+  const [globalSettings, setGlobalSettings] = useState({
+    enableSmartFIR: true, enableEvidenceLocker: true, enableLawyerConnect: true,
+    enableRTIGenerator: true, enableCyberCrime: true, enableSituationAnalyzer: true,
+    enableDecisionSupport: true, enableContractAnalyzer: true, maintenanceMode: false, globalAnnouncement: ''
+  });
 
   // ── Real-time Firestore listeners when authenticated with Firebase ──
   useEffect(() => {
@@ -39,6 +44,13 @@ export function GlobalStateProvider({ children }) {
     const setupListeners = async () => {
       const C = await getCollections();
       if (!C) return; // Firestore not available
+
+      try {
+        const settings = await C.getGlobalSettings();
+        if (settings) setGlobalSettings(settings);
+      } catch (e) {
+        console.warn('Failed to load global settings', e);
+      }
 
       try {
         // Cases listener
@@ -186,6 +198,7 @@ export function GlobalStateProvider({ children }) {
       clients, addClient,
       tasks, addTask,
       notifications, addNotification,
+      globalSettings, setGlobalSettings,
     }}>
       {children}
     </GlobalStateContext.Provider>

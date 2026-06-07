@@ -18,7 +18,7 @@ export async function createUserProfile(uid, data) {
     ...data,
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
-    status: 'active',
+    status: 'pending_verification', // Requires admin verification
     isAdmin: false,
   }, { merge: true });
 }
@@ -225,7 +225,15 @@ export async function getAllUsers() {
 /** Ban/unban a user (admin only) */
 export async function setUserStatus(uid, status) {
   await updateDoc(doc(db, 'users', uid), {
-    status, // 'active' | 'banned'
+    status, // 'active' | 'banned' | 'pending_verification'
+    updatedAt: serverTimestamp(),
+  });
+}
+
+/** Verify user account (admin only) */
+export async function verifyUser(uid) {
+  await updateDoc(doc(db, 'users', uid), {
+    status: 'active',
     updatedAt: serverTimestamp(),
   });
 }
@@ -244,6 +252,82 @@ export async function setUserAdmin(uid, isAdmin) {
     isAdmin,
     updatedAt: serverTimestamp(),
   });
+}
+
+// ══════════════════════════════════════════════════════════
+// FIR MANAGEMENT (Smart FIR Flow)
+// ══════════════════════════════════════════════════════════
+
+export async function submitFIR(uid, firData) {
+  const ref = await addDoc(collection(db, 'firs'), {
+    ...firData,
+    userId: uid,
+    status: 'pending', // 'pending' | 'approved' | 'rejected'
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  });
+  return ref.id;
+}
+
+export async function getUserFIRs(uid) {
+  const snap = await getDocs(
+    query(collection(db, 'firs'), where('userId', '==', uid), orderBy('createdAt', 'desc'))
+  );
+  return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+}
+
+export async function getAllFIRs() {
+  const snap = await getDocs(
+    query(collection(db, 'firs'), orderBy('createdAt', 'desc'))
+  );
+  return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+}
+
+export async function updateFIRStatus(firId, status) {
+  await updateDoc(doc(db, 'firs', firId), {
+    status,
+    updatedAt: serverTimestamp(),
+  });
+}
+
+// ══════════════════════════════════════════════════════════
+// LAWYER DIRECTORY MANAGEMENT
+// ══════════════════════════════════════════════════════════
+
+export async function addLawyer(lawyerData) {
+  const ref = doc(collection(db, 'lawyers'));
+  await setDoc(ref, { id: ref.id, ...lawyerData });
+  return ref.id;
+}
+
+export async function deleteLawyer(lawyerId) {
+  await deleteDoc(doc(db, 'lawyers', String(lawyerId)));
+}
+
+// ══════════════════════════════════════════════════════════
+// GLOBAL SETTINGS (Feature Flags)
+// ══════════════════════════════════════════════════════════
+
+export async function getGlobalSettings() {
+  const snap = await getDoc(doc(db, 'settings', 'features'));
+  if (snap.exists()) return snap.data();
+  // Default features
+  return {
+    enableSmartFIR: true,
+    enableEvidenceLocker: true,
+    enableLawyerConnect: true,
+    enableRTIGenerator: true,
+    enableCyberCrime: true,
+    enableSituationAnalyzer: true,
+    enableDecisionSupport: true,
+    enableContractAnalyzer: true,
+    maintenanceMode: false,
+    globalAnnouncement: ''
+  };
+}
+
+export async function updateGlobalSettings(settings) {
+  await setDoc(doc(db, 'settings', 'features'), settings, { merge: true });
 }
 
 // ══════════════════════════════════════════════════════════

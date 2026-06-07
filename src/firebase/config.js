@@ -11,7 +11,7 @@ const firebaseConfig = {
   apiKey: "AIzaSyDRtgo6FxicT4pZDwwMLsveDc5_VoTXM",
   authDomain: "nyayasetu-231327.firebaseapp.com",
   projectId: "nyayasetu-231327",
-  storageBucket: "nyayasetu-231327.firebasestorage.app",
+  storageBucket: "nyayasetu-231327.appspot.com",
   messagingSenderId: "409921627004",
   appId: "1:409921627004:web:0e0756d4ad6986ff237af9",
   measurementId: "G-YSXERLFDHJ"

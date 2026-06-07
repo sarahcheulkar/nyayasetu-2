@@ -2,6 +2,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useLang } from '../../context/LanguageContext';
 import { useTheme } from '../../context/ThemeContext';
+import { useGlobalState } from '../../context/GlobalStateContext';
 import {
   Home, LayoutDashboard, ShieldCheck, Search, BookOpen, Briefcase,
   Gavel, Brain, Eye, Clock, Calculator,
@@ -217,6 +218,7 @@ export default function Sidebar({ open, onClose }) {
   const { t, lang, setLang } = useLang();
   const { user } = useAuth();
   const { theme, toggleTheme } = useTheme();
+  const { globalSettings } = useGlobalState();
   const role = user?.role || 'citizen';
   const groups = [...(navByRole[role] || navByRole.citizen)];
   if (user?.isAdmin) {
@@ -248,23 +250,35 @@ export default function Sidebar({ open, onClose }) {
           <div className="sidebar-section">
             <span className="sidebar-section-label">{t(groupKeys[group.label] || group.label)}</span>
           </div>
-          {group.items.map(({ to, label, icon: Icon, exact, badge }) => (
-            <NavLink
-              key={`${to}-${label}`}
-              to={to}
-              end={exact}
-              id={`nav-${label.replace(/\s/g, '-').toLowerCase()}`}
-              className={({ isActive }) => `nav-item ${isActive && exact ? 'active' : isActive && !exact && to !== '/' ? 'active' : ''}`}
-              style={({ isActive }) => isActive && to !== '/' ? { '--nav-accent': accentColor } : {}}
-              onClick={onClose}
-            >
-              <Icon className="nav-item-icon" size={17} />
-              <span style={{ flex: 1, fontSize: '0.875rem' }}>{t(itemKeys[label] || label)}</span>
-              {badge && (
-                <span className="badge badge-danger" style={{ fontSize: '0.55rem', padding: '0.1rem 0.35rem' }}>{badge}</span>
-              )}
-            </NavLink>
-          ))}
+          {group.items.map(({ to, label, icon: Icon, exact, badge }) => {
+            // Check feature flags
+            if (to === '/smart-fir' && globalSettings?.enableSmartFIR === false) return null;
+            if (to === '/evidence-locker' && globalSettings?.enableEvidenceLocker === false) return null;
+            if (to === '/lawyer-connect' && globalSettings?.enableLawyerConnect === false) return null;
+            if (to === '/rti-generator' && globalSettings?.enableRTIGenerator === false) return null;
+            if (to === '/cyber-crime' && globalSettings?.enableCyberCrime === false) return null;
+            if (to === '/situation' && globalSettings?.enableSituationAnalyzer === false) return null;
+            if (to === '/outcome-predictor' && globalSettings?.enableDecisionSupport === false) return null;
+            if (to === '/contract-analyzer' && globalSettings?.enableContractAnalyzer === false) return null;
+
+            return (
+              <NavLink
+                key={`${to}-${label}`}
+                to={to}
+                end={exact}
+                id={`nav-${label.replace(/\s/g, '-').toLowerCase()}`}
+                className={({ isActive }) => `nav-item ${isActive && exact ? 'active' : isActive && !exact && to !== '/' ? 'active' : ''}`}
+                style={({ isActive }) => isActive && to !== '/' ? { '--nav-accent': accentColor } : {}}
+                onClick={onClose}
+              >
+                <Icon className="nav-item-icon" size={17} />
+                <span style={{ flex: 1, fontSize: '0.875rem' }}>{t(itemKeys[label] || label)}</span>
+                {badge && (
+                  <span className="badge badge-danger" style={{ fontSize: '0.55rem', padding: '0.1rem 0.35rem' }}>{badge}</span>
+                )}
+              </NavLink>
+            );
+          })}
         </div>
       ))}
 

@@ -11,6 +11,8 @@ import DynamicDOMTranslator from './components/ui/DynamicDOMTranslator';
 import PWAInstallPrompt from './components/ui/PWAInstallPrompt';
 import UpdatePrompt from './components/ui/UpdatePrompt';
 import { useState } from 'react';
+import { useAuth } from './context/AuthContext';
+import { ShieldAlert, LogOut } from 'lucide-react';
 
 // Core Pages
 import Landing from './pages/Landing';
@@ -55,9 +57,27 @@ import FirmTeam from './pages/FirmTeam';
 function AppLayout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const location = useLocation();
+  const { user, logout } = useAuth();
   const isLanding = location.pathname === '/';
   const isAuth = location.pathname === '/auth';
-  const noLayout = isLanding || isAuth;
+  const isAdminRoute = location.pathname === '/admin';
+  const noLayout = isLanding || isAuth || isAdminRoute;
+
+  if (user?.status === 'pending_verification' && !isAdminRoute) {
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100vh', padding: '2rem', textAlign: 'center' }}>
+        <ShieldAlert size={64} color="var(--color-warning)" style={{ marginBottom: '1.5rem' }} />
+        <h2>Account Pending Verification</h2>
+        <p style={{ color: 'var(--text-muted)', maxWidth: '400px', marginBottom: '2rem', lineHeight: 1.6 }}>
+          Your account has been created successfully, but it is currently pending review by the NyayaSetu Administration. 
+          You will gain full access to the platform once an admin verifies your identity.
+        </p>
+        <button className="btn btn-secondary" onClick={logout}>
+          <LogOut size={16} /> Logout
+        </button>
+      </div>
+    );
+  }
 
   if (noLayout) {
     return (

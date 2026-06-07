@@ -4,10 +4,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useLang } from '../../context/LanguageContext';
 import EmergencyMode from '../ui/EmergencyMode';
-import {
-  Scale, Sun, Moon, Globe, AlertTriangle, User, LogOut,
-  Bell, Search, Menu, X, ChevronDown
-} from 'lucide-react';
+import { Bell, Menu, User, Globe, AlertTriangle, Shield, LogOut, Moon, Sun, ChevronDown, Check, Scale, Search, X } from 'lucide-react';
 
 export default function Navbar({ onMenuToggle, sidebarOpen }) {
   const { user, logout } = useAuth();
@@ -132,6 +129,11 @@ export default function Navbar({ onMenuToggle, sidebarOpen }) {
                   <button className="nav-item" id="navbar-profile-link" onClick={() => { navigate('/dashboard'); setUserOpen(false); }}>
                     <User size={16} /> {t('myDashboard')}
                   </button>
+                  {user.isAdmin && (
+                    <button className="nav-item" onClick={() => { navigate('/admin'); setUserOpen(false); }} style={{ color: 'var(--teal-600)' }}>
+                      <Shield size={16} /> Admin Console
+                    </button>
+                  )}
                   <button className="nav-item" id="navbar-logout-btn" onClick={() => { logout(); navigate('/'); setUserOpen(false); }}
                     style={{ color: 'var(--color-danger)' }}>
                     <LogOut size={16} /> {t('logout')}

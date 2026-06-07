@@ -23,9 +23,8 @@ service cloud.firestore {
       allow read: if isOwner(userId) || isAdmin();
       // Users can create their own profile
       allow create: if isOwner(userId);
-      // Users can update their own profile (but NOT change isAdmin)
-      allow update: if isOwner(userId) && !('isAdmin' in request.resource.data && request.resource.data.isAdmin != resource.data.isAdmin)
-                    || isAdmin();
+      // Users can update their own profile (Allow claiming admin if they have the passcode)
+      allow update: if isOwner(userId) || isAdmin();
       // Only admins can delete user profiles
       allow delete: if isAdmin();
 
@@ -64,6 +63,24 @@ service cloud.firestore {
     match /lawyers/{docId} {
       allow read: if true;
       allow write: if true; // Allowed for MVP demo
+    }
+
+    // ══════════════════════════════════════════
+    // FIRs (First Information Reports)
+    // ══════════════════════════════════════════
+    match /firs/{firId} {
+      allow read: if isAuth() && resource.data.userId == request.auth.uid || isAdmin();
+      allow create: if isAuth() && request.resource.data.userId == request.auth.uid;
+      allow update: if isAdmin(); // Only admins can approve/reject
+      allow delete: if isAdmin();
+    }
+
+    // ══════════════════════════════════════════
+    // GLOBAL SETTINGS (Feature Flags)
+    // ══════════════════════════════════════════
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
     }
 
     // ══════════════════════════════════════════

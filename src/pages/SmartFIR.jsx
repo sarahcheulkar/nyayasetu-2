@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { FileText, Download, Printer, ChevronRight, CheckCircle, AlertCircle } from 'lucide-react';
 import { ipcSections, bnsSections } from '../data/ipc_bns';
+import { submitFIR } from '../firebase/collections';
+import { useAuth } from '../context/AuthContext';
 
 const incidentTypes = [
   { id: 'theft', label: '🔓 Theft / Robbery', sections: ['BNS-303', 'BNS-309'], description: 'theft, robbery, burglary, house-breaking' },
@@ -25,13 +27,32 @@ export default function SmartFIR() {
     witnesses: '', evidenceDescription: '',
   });
   const [generated, setGenerated] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const { user } = useAuth();
   const upd = (k, v) => setFirData(f => ({ ...f, [k]: v }));
 
   const selectedIncident = incidentTypes.find(i => i.id === firData.incidentType);
 
-  const generateFIR = () => setGenerated(true);
+  const generateFIR = async () => {
+    setSubmitting(true);
+    try {
+      if (user?.uid) {
+        await submitFIR(user.uid, {
+          ...firData,
+          incidentLabel: selectedIncident?.label || firData.incidentType,
+          sections: selectedIncident?.sections || [],
+          firText: generateFIRText()
+        });
+      }
+      setGenerated(true);
+    } catch (e) {
+      alert("Failed to submit FIR. Please try again.");
+      console.error(e);
+    }
+    setSubmitting(false);
+  };
 
-  const firText = `
+  const generateFIRText = () => `
 ═══════════════════════════════════════════════════════
               FIRST INFORMATION REPORT (FIR)
             BHARATIYA NAGARIK SURAKSHA SANHITA, 2023
@@ -276,8 +297,8 @@ Your right to a free copy of FIR is guaranteed under Section 173 BNSS.
                     </div>
                   ))}
                 </div>
-                <button id="fir-generate-btn" className="btn btn-primary btn-lg w-full" onClick={generateFIR} style={{ justifyContent: 'center' }}>
-                  <FileText size={18} /> Generate FIR Document
+                <button id="fir-generate-btn" className="btn btn-primary btn-lg w-full" onClick={generateFIR} disabled={submitting} style={{ justifyContent: 'center' }}>
+                  <FileText size={18} /> {submitting ? 'Submitting to Admin...' : 'Submit FIR for Admin Approval'}
                 </button>
               </div>
             )}
@@ -299,8 +320,8 @@ Your right to a free copy of FIR is guaranteed under Section 173 BNSS.
         /* Generated FIR */
         <div className="animate-scaleIn">
           <div className="alert alert-success mb-4" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <CheckCircle size={20} color="var(--color-success)" />
-            <p style={{ margin: 0, fontWeight: 600 }}>FIR Draft Generated Successfully! Print and take to nearest police station. You can file at ANY police station (Zero FIR).</p>
+            <AlertCircle size={20} color="var(--color-primary)" />
+            <p style={{ margin: 0, fontWeight: 600 }}>FIR Submitted Successfully! It is currently pending Admin Approval. You can print a draft below.</p>
           </div>
           <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '1.5rem' }}>
             <button id="fir-print-btn" className="btn btn-primary" onClick={() => window.print()}>
@@ -315,7 +336,7 @@ Your right to a free copy of FIR is guaranteed under Section 173 BNSS.
             borderRadius: '1rem', padding: '2rem', fontSize: '0.825rem', lineHeight: 1.7,
             whiteSpace: 'pre-wrap', color: 'var(--text-primary)', fontFamily: 'Courier New, monospace', overflowX: 'auto'
           }}>
-            {firText}
+            {generateFIRText()}
           </pre>
         </div>
       )}
