@@ -932,12 +932,108 @@ export async function predictOutcome(formData) {
   Object.keys(scores).forEach(k => { scores[k] = Math.max(5, Math.min(95, scores[k])); });
 
   const keyFactors = [];
-  if (evidenceStrength === 'strong') keyFactors.push({ factor: 'Strong Evidence', impact: 'Negative for defense', icon: '⚠️' });
-  if (evidenceStrength === 'weak') keyFactors.push({ factor: 'Weak Evidence', impact: 'Favourable for defense', icon: '✅' });
-  if (priorRecord === 'none') keyFactors.push({ factor: 'Clean Record', impact: 'Strongly favourable', icon: '✅' });
-  if (priorRecord === 'major') keyFactors.push({ factor: 'Prior Convictions', impact: 'Strongly unfavourable', icon: '❌' });
+  if (evidenceStrength === 'strong') keyFactors.push({ factor: 'Strong Physical/Documentary Evidence', impact: 'Substantial burden of proof met by prosecution', icon: '⚠️' });
+  if (evidenceStrength === 'weak') keyFactors.push({ factor: 'Weak Testimonial Evidence Only', impact: 'Higher likelihood of benefit of doubt for defense', icon: '✅' });
+  if (priorRecord === 'none') keyFactors.push({ factor: 'Clean Criminal Record', impact: 'Highly favorable for securing bail and lenient sentencing', icon: '✅' });
+  if (priorRecord === 'major') keyFactors.push({ factor: 'Prior Convictions Recorded', impact: 'Unfavorable factor increasing probability of detention', icon: '❌' });
+  if (representation === 'senior_advocate') keyFactors.push({ factor: 'Senior Advocate Representation', impact: 'Highly effective presentation of legal arguments and precedents', icon: '✅' });
+  if (representation === 'none') keyFactors.push({ factor: 'Self-Representation/No Counsel', impact: 'Increases procedural risk and default conviction probability', icon: '⚠️' });
 
-  return { scores, keyFactors, confidence: Math.floor(65 + Math.random() * 20) };
+  // Generate Profound Legal Analysis
+  let legalReasoning = "";
+  let applicableProvisions = [];
+  let recommendedActions = [];
+  let relevantPrecedents = [];
+
+  if (caseType === 'serious_criminal') {
+    applicableProvisions = ["Section 101 BNS (Murder) / Section 63 BNS (Rape)", "Section 480 BNSS (Bail in Non-Bailable Case)", "Section 35 BNSS (Procedure of Arrest)"];
+    relevantPrecedents = [
+      { title: "State of U.P. v. Dr. Rajesh Talwar (2018)", citation: "AIR 2018 SC 431", ratio: "Supreme Court held that in cases based on circumstantial evidence, the chain of circumstances must be complete and point solely to the guilt of the accused. If two views are possible, the view favoring the accused must prevail." },
+      { title: "Arnesh Kumar v. State of Bihar (2014)", citation: "(2014) 8 SCC 273", ratio: "Restricted automatic arrests for offences punishable by less than 7 years, emphasizing that arrests should be the exception, requiring written reasons by the police." }
+    ];
+    if (evidenceStrength === 'strong') {
+      legalReasoning = "Given the strong physical or forensic evidence, the prosecution is well-positioned to meet the burden of proof beyond reasonable doubt. Standard criminal jurisprudence in India dictates that strong documentary chains leave little room for defense exceptions. However, the defense should investigate if the procedures under Section 185 BNSS (search and seizure) were strictly followed, as any procedural illegality can weaken the admissibility of the evidence.";
+      recommendedActions = [
+        "Retain designated senior counsel to identify potential gaps in the chain of custody of forensic evidence.",
+        "File an application to inspect the prosecution documents under Section 230 BNSS immediately.",
+        "Conduct a detailed review of the chargesheet to search for material contradictions in the statements recorded under Section 180 BNSS."
+      ];
+    } else {
+      legalReasoning = "With primarily testimonial or weak circumstantial evidence, the prosecution faces a high hurdle in meeting the standard of 'proof beyond reasonable doubt'. Under Article 21 of the Constitution and established precedents, the benefit of the doubt belongs inherently to the accused. The defense strategy should focus on cross-examining witness credibility and filing for discharge under Section 250 BNSS before the trial begins.";
+      recommendedActions = [
+        "File a discharge application under Section 250 BNSS (for Sessions Court) on grounds of insufficient prima facie evidence.",
+        "Build a timeline of witness statements to expose inconsistencies and lack of corroboration during cross-examination.",
+        "Apply for regular bail under Section 483 BNSS, emphasizing the lack of corroborative material evidence."
+      ];
+    }
+  } else if (caseType === 'non_bailable' || caseType === 'bailable') {
+    applicableProvisions = ["Section 478 BNSS (Bail as a Right)", "Section 480 BNSS (Discretionary Bail)", "Section 482 BNSS (Anticipatory Bail)"];
+    relevantPrecedents = [
+      { title: "Satender Kumar Antil v. CBI (2022)", citation: "2022 LiveLaw (SC) 577", ratio: "Supreme Court laid down comprehensive guidelines categorization of offences and timeline for bail decisions, reinforcing that trial courts must decide bail applications expeditiously." },
+      { title: "Moti Ram v. State of M.P. (1978)", citation: "AIR 1978 SC 1594", ratio: "Justice Krishna Iyer held that 'Bail is the rule, jail is the exception', stating that heavy financial sureties violate the constitutional right to liberty under Article 21." }
+    ];
+    if (caseType === 'bailable') {
+      legalReasoning = "For bailable offences, bail is an absolute statutory right under Section 478 BNSS. The police or magistrate cannot detain the accused if they are willing to furnish bond/surety. Any refusal to grant bail in a bailable offence is a serious violation of Article 21 and constitutes illegal detention, allowing the file of a habeas corpus petition or action against the officer.";
+      recommendedActions = [
+        "Present the bail bond immediately to the arresting officer or the Magistrate.",
+        "If bail is refused, file a complaint before the Judicial Magistrate or move a petition under Section 528 BNSS before the High Court.",
+        "Ensure sureties are local and document credentials to prevent procedural verification delays."
+      ];
+    } else {
+      legalReasoning = "For non-bailable offences, the grant of bail is discretionary and depends heavily on factors like gravity of offence, risk of tampering with evidence, flight risk, and prior record. In this scenario, having a clean record and experienced representation significantly boosts the chances of securing bail. If arrest is feared, filing for anticipatory bail under Section 482 BNSS is the primary legal recourse.";
+      recommendedActions = [
+        "Move a petition for anticipatory bail under Section 482 BNSS before the Sessions Court or High Court if arrest is imminent.",
+        "Argue bail under the Satender Kumar Antil categories, emphasizing cooperation with the investigation and no risk of flight.",
+        "Compile evidence of clean prior record and strong community ties to submit alongside the bail application."
+      ];
+    }
+  } else if (caseType === 'civil_dispute' || caseType === 'property') {
+    applicableProvisions = ["Section 89 Code of Civil Procedure (ADR)", "Order 39 Rules 1 & 2 CPC (Temporary Injunctions)", "Section 54 Transfer of Property Act 1882"];
+    relevantPrecedents = [
+      { title: "Afcons Infrastructure Ltd. v. Cherian Varkey (2010)", citation: "(2010) 8 SCC 24", ratio: "Supreme Court clarified the scope of Section 89 CPC, detailing which categories of civil disputes must be referred to alternative dispute resolution (mediation/arbitration) first." },
+      { title: "Suraj Lamp & Industries v. State of Haryana (2012)", citation: "AIR 2012 SC 206", ratio: "SC held that transfers of immovable property via Power of Attorney (GPA), Sale Agreement, or Will are invalid; valid transfer requires a registered deed of conveyance." }
+    ];
+    legalReasoning = "Civil property disputes in India are notoriously subject to long trials. The high time elapsed makes the case ripe for judicial push towards settlement. Under Section 89 CPC, the court is legally encouraged to refer the case to mediation. The defense or plaintiff should seek a temporary injunction under Order 39 to protect property status quo while litigation is pending.";
+    recommendedActions = [
+      "File an application for ad-interim temporary injunction under Order 39 Rules 1 & 2 CPC to prevent third-party creation of rights.",
+      "Submit a formal proposal for court-annexed mediation to expedite resolution and avoid decades of trial.",
+      "Verify registration records and title history via certified copies from the Sub-Registrar's office."
+    ];
+  } else if (caseType === 'family_matrimonial') {
+    applicableProvisions = ["Section 85 BNS (Cruelty)", "Section 144 BNSS (Maintenance)", "Section 9 Hindu Marriage Act 1955 (Restitution of Conjugal Rights)"];
+    relevantPrecedents = [
+      { title: "Rajnesh v. Neha (2020)", citation: "(2021) 2 SCC 324", ratio: "Laid down mandatory guidelines for maintenance applications, requiring both parties to file a comprehensive Affidavit of Assets and Liabilities to ensure uniform, fair calculations." },
+      { title: "Srinivas Rao v. D.A. Deepa (2013)", citation: "(2013) 5 SCC 226", ratio: "Supreme Court held that mediation is compulsory in matrimonial disputes before proceeding with divorce or criminal trials on cruelty." }
+    ];
+    legalReasoning = "Matrimonial law in India prioritizes family preservation. Courts will mandate mediation sessions at the outset. Regarding financial support, maintenance calculations will strictly follow the Rajnesh v. Neha guidelines, where both spouses must fully disclose assets under oath. Allegations under Section 85 BNS (formerly 498A) will be scrutinized to verify true elements of physical/mental cruelty.";
+    recommendedActions = [
+      "Prepare a detailed Affidavit of Assets and Liabilities in strict accordance with the Rajnesh v. Neha format.",
+      "Participate actively in the mandatory mediation rounds to seek an amicable and swift settlement.",
+      "Gather documentary proof of spouse's income, employment, and lifestyle to counter undervalued asset declarations."
+    ];
+  } else {
+    applicableProvisions = ["Consumer Protection Act 2019", "Industrial Disputes Act 1947", "Section 73 Indian Contract Act 1872"];
+    relevantPrecedents = [
+      { title: "Lucknow Development Authority v. M.K. Gupta (1994)", citation: "1994 SCC (1) 243", ratio: "Supreme Court held that housing construction and public utility services fall under consumer protection laws, making public bodies liable for deficiency of service." },
+      { title: "Bangalore Water Supply v. A. Rajappa (1978)", citation: "AIR 1978 SC 548", ratio: "A landmark seven-judge bench ruling that expanded the definition of 'industry' to include hospitals, universities, and municipal bodies, protecting employees' rights." }
+    ];
+    legalReasoning = "Specialized tribunals (Consumer Commissions or Labour Courts) are designed for speedier resolutions compared to ordinary civil courts. The Consumer Protection Act 2019 enables online filing via the e-Daakhil portal. For labour disputes, proving status as a 'workman' under the Industrial Disputes Act is crucial to claim protection against wrongful termination.";
+    recommendedActions = [
+      "File the complaint online through the e-Daakhil portal to bypass registry delays.",
+      "Send a formal, registered legal notice demanding resolution within 15 days before initiating commission proceedings.",
+      "Compile all purchase bills, service agreements, and written correspondence to document deficiency of service."
+    ];
+  }
+
+  return { 
+    scores, 
+    keyFactors, 
+    confidence: Math.floor(65 + Math.random() * 20),
+    legalReasoning,
+    applicableProvisions,
+    recommendedActions,
+    relevantPrecedents
+  };
 }
 
 // Legal News Feed

@@ -12,11 +12,19 @@ const limitationData = [
   { category: 'Civil — Tort', type: 'Suit for compensation (wrongful act)', period: 3, unit: 'years', startEvent: 'Date of wrongful act', section: 'Limitation Act Art. 113', urgency: 'standard' },
   { category: 'Civil — Tort', type: 'Defamation suit', period: 1, unit: 'year', startEvent: 'Date of publication/statement', section: 'Limitation Act Art. 75', urgency: 'urgent' },
   { category: 'Civil — Probate', type: 'Probate / letters of administration', period: 12, unit: 'years', startEvent: 'Date of death', section: 'Limitation Act Art. 137', urgency: 'standard' },
-  // Criminal
-  { category: 'Criminal', type: 'FIR for non-bailable offence (general)', period: 0, unit: 'No limitation', startEvent: 'Can be filed any time (BNSS)', section: 'BNSS — no general limitation', urgency: 'standard' },
-  { category: 'Criminal', type: 'Private complaint — offence punishable up to 1 year', period: 1, unit: 'year', startEvent: 'Date of knowledge of offence', section: 'BNSS S.215', urgency: 'urgent' },
-  { category: 'Criminal', type: 'Private complaint — offence punishable 1–3 years', period: 3, unit: 'years', startEvent: 'Date of knowledge of offence', section: 'BNSS S.215', urgency: 'standard' },
-  { category: 'Criminal', type: 'Private complaint — offence punishable > 3 years', period: 0, unit: 'No limitation', startEvent: 'No limitation period applies', section: 'BNSS S.215', urgency: 'standard' },
+  // Criminal (BNSS Compliance)
+  { category: 'Criminal', type: 'Court Cognizance Limit (Offence with fine only)', period: 6, unit: 'months', startEvent: 'Date of offence or date of knowledge of offence', section: 'BNSS Section 514(2)(a)', urgency: 'urgent' },
+  { category: 'Criminal', type: 'Court Cognizance Limit (Offence punishable up to 1 year)', period: 1, unit: 'year', startEvent: 'Date of offence or date of knowledge of offence', section: 'BNSS Section 514(2)(b)', urgency: 'urgent' },
+  { category: 'Criminal', type: 'Court Cognizance Limit (Offence punishable 1 to 3 years)', period: 3, unit: 'years', startEvent: 'Date of offence or date of knowledge of offence', section: 'BNSS Section 514(2)(c)', urgency: 'standard' },
+  { category: 'Criminal', type: 'Court Cognizance Limit (Offence punishable > 3 years)', period: 0, unit: 'No limitation', startEvent: 'No statutory bar on limitation applies', section: 'BNSS Section 514', urgency: 'standard' },
+  { category: 'Criminal', type: 'Complainant Signature on e-FIR', period: 3, unit: 'days', startEvent: 'Date of electronic submission of FIR', section: 'BNSS Section 173(1)', urgency: 'critical' },
+  { category: 'Criminal', type: 'Medical Examination Report Dispatch (Rape cases)', period: 7, unit: 'days', startEvent: 'Date of medical examination of the victim', section: 'BNSS Section 184(1)', urgency: 'critical' },
+  { category: 'Criminal', type: 'Investigation Progress Update to Victim', period: 90, unit: 'days', startEvent: 'Date of FIR registration', section: 'BNSS Section 193(3)', urgency: 'standard' },
+  { category: 'Criminal', type: 'Supply of Documents to Accused/Victim', period: 14, unit: 'days', startEvent: 'Date of accused\'s appearance or production', section: 'BNSS Section 230 / 231', urgency: 'urgent' },
+  { category: 'Criminal', type: 'Committal of Case to Court of Session', period: 90, unit: 'days', startEvent: 'Date of Magistrate taking cognizance', section: 'BNSS Section 232', urgency: 'standard' },
+  { category: 'Criminal', type: 'Filing of Discharge Application by Accused', period: 60, unit: 'days', startEvent: 'Date of committal of case', section: 'BNSS Section 250 / 262', urgency: 'urgent' },
+  { category: 'Criminal', type: 'Framing of Charges by Court', period: 60, unit: 'days', startEvent: 'Date of first hearing on charges', section: 'BNSS Section 251(1) / 263 / 274', urgency: 'urgent' },
+  { category: 'Criminal', type: 'Declaration of Judgment by Court', period: 30, unit: 'days', startEvent: 'Date of conclusion of arguments (extendable to max 45 days)', section: 'BNSS Section 258(1) / 265 / 279', urgency: 'critical' },
   // Consumer
   { category: 'Consumer Protection', type: 'Consumer complaint (District/State/National)', period: 2, unit: 'years', startEvent: 'Date of cause of action (purchase/defect)', section: 'Consumer Protection Act 2019 S.69', urgency: 'standard' },
   // Labour
@@ -50,9 +58,10 @@ const urgencyConfig = {
 function calculateDeadline(startDate, period, unit) {
   if (!startDate || !period) return null;
   const d = new Date(startDate);
-  if (unit === 'days') d.setDate(d.getDate() + period);
-  else if (unit === 'months') d.setMonth(d.getMonth() + Math.round(period * 12 / 12));
-  else if (unit === 'years') d.setFullYear(d.getFullYear() + period);
+  const u = unit.toLowerCase();
+  if (u.startsWith('day')) d.setDate(d.getDate() + period);
+  else if (u.startsWith('month')) d.setMonth(d.getMonth() + period);
+  else if (u.startsWith('year')) d.setFullYear(d.getFullYear() + period);
   else return null;
   const today = new Date();
   const diff = Math.ceil((d - today) / (1000 * 60 * 60 * 24));
