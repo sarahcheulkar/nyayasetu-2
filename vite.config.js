@@ -13,9 +13,9 @@ export default defineConfig({
       ],
       manifest: false,                  // We use our own public/manifest.json
       workbox: {
-        // Precache all built assets
+        // Precache all built assets, including JSON translations and legal data
         maximumFileSizeToCacheInBytes: 5000000,
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,json,txt}'],
         // Runtime caching strategies
         runtimeCaching: [
           {

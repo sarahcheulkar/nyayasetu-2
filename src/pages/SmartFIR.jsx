@@ -188,26 +188,26 @@ Your right to a free copy of FIR is guaranteed under Section 173 BNSS.
                 )}
                 <div className="grid-2">
                   <div className="form-group">
-                    <label className="form-label">Date of Incident</label>
+                    <label className="form-label" htmlFor="fir-date">Date of Incident</label>
                     <input id="fir-date" type="date" className="form-input" value={firData.incidentDate} onChange={e => upd('incidentDate', e.target.value)} />
                   </div>
                   <div className="form-group">
-                    <label className="form-label">Time of Incident</label>
+                    <label className="form-label" htmlFor="fir-time">Time of Incident</label>
                     <input id="fir-time" type="time" className="form-input" value={firData.incidentTime} onChange={e => upd('incidentTime', e.target.value)} />
                   </div>
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Location / Place of Incident</label>
+                  <label className="form-label" htmlFor="fir-location">Location / Place of Incident</label>
                   <input id="fir-location" className="form-input" placeholder="Complete address where incident occurred..." value={firData.location} onChange={e => upd('location', e.target.value)} />
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Describe the Incident in Detail</label>
+                  <label className="form-label" htmlFor="fir-description">Describe the Incident in Detail</label>
                   <textarea id="fir-description" className="form-textarea" style={{ minHeight: 150 }}
                     placeholder="Describe exactly what happened — who, what, when, how. Be as detailed as possible..."
                     value={firData.description} onChange={e => upd('description', e.target.value)} />
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Evidence Description (if any)</label>
+                  <label className="form-label" htmlFor="fir-evidence">Evidence Description (if any)</label>
                   <textarea id="fir-evidence" className="form-textarea" style={{ minHeight: 80 }}
                     placeholder="CCTV footage, photographs, documents, medical reports, screenshots..."
                     value={firData.evidenceDescription} onChange={e => upd('evidenceDescription', e.target.value)} />
@@ -221,21 +221,21 @@ Your right to a free copy of FIR is guaranteed under Section 173 BNSS.
                 <h3>Your (Complainant) Details</h3>
                 <div className="grid-2">
                   <div className="form-group">
-                    <label className="form-label">Full Name (as per Aadhaar)</label>
+                    <label className="form-label" htmlFor="fir-cname">Full Name (as per Aadhaar)</label>
                     <input id="fir-cname" className="form-input" placeholder="Full name..." value={firData.complainantName} onChange={e => upd('complainantName', e.target.value)} />
                   </div>
                   <div className="form-group">
-                    <label className="form-label">Mobile Number</label>
+                    <label className="form-label" htmlFor="fir-cphone">Mobile Number</label>
                     <input id="fir-cphone" className="form-input" placeholder="+91 98765 43210" value={firData.complainantPhone} onChange={e => upd('complainantPhone', e.target.value)} />
                   </div>
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Address</label>
+                  <label className="form-label" htmlFor="fir-caddress">Address</label>
                   <textarea id="fir-caddress" className="form-textarea" style={{ minHeight: 80 }} placeholder="Full residential address with pincode..."
                     value={firData.complainantAddress} onChange={e => upd('complainantAddress', e.target.value)} />
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Aadhaar Number (optional — for identity verification)</label>
+                  <label className="form-label" htmlFor="fir-caadhaar">Aadhaar Number (optional — for identity verification)</label>
                   <input id="fir-caadhaar" className="form-input" placeholder="XXXX XXXX XXXX (will be masked in document)"
                     value={firData.complainantAadhaar} onChange={e => upd('complainantAadhaar', e.target.value)} maxLength={14} />
                 </div>
@@ -251,20 +251,20 @@ Your right to a free copy of FIR is guaranteed under Section 173 BNSS.
                 </div>
                 <div className="grid-2">
                   <div className="form-group">
-                    <label className="form-label">Name of Accused (if known)</label>
+                    <label className="form-label" htmlFor="fir-aname">Name of Accused (if known)</label>
                     <input id="fir-aname" className="form-input" placeholder="Known name or 'Unknown'" value={firData.accusedName} onChange={e => upd('accusedName', e.target.value)} />
                   </div>
                   <div className="form-group">
-                    <label className="form-label">Phone (if known)</label>
+                    <label className="form-label" htmlFor="fir-aphone">Phone (if known)</label>
                     <input id="fir-aphone" className="form-input" placeholder="Phone or 'Unknown'" value={firData.accusedPhone} onChange={e => upd('accusedPhone', e.target.value)} />
                   </div>
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Address (if known)</label>
+                  <label className="form-label" htmlFor="fir-aaddress">Address (if known)</label>
                   <input id="fir-aaddress" className="form-input" placeholder="Address or area..." value={firData.accusedAddress} onChange={e => upd('accusedAddress', e.target.value)} />
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Physical Description of Accused</label>
+                  <label className="form-label" htmlFor="fir-adesc">Physical Description of Accused</label>
                   <textarea id="fir-adesc" className="form-textarea" style={{ minHeight: 100 }}
                     placeholder="Height, build, complexion, clothing at time of incident, any identifying marks..."
                     value={firData.accusedDescription} onChange={e => upd('accusedDescription', e.target.value)} />

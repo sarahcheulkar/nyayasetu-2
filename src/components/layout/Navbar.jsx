@@ -21,8 +21,14 @@ export default function Navbar({ onMenuToggle, sidebarOpen }) {
   return (
     <>
       <nav className="navbar">
-        <button className="btn btn-ghost btn-icon" onClick={onMenuToggle} id="navbar-menu-toggle" style={{ display: window.innerWidth <= 768 ? 'flex' : 'none' }}>
-          {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
+        <button 
+          className="btn btn-ghost btn-icon" 
+          onClick={onMenuToggle} 
+          id="navbar-menu-toggle" 
+          aria-label="Toggle Navigation Menu"
+          aria-expanded={sidebarOpen}
+          style={{ display: window.innerWidth <= 768 ? 'flex' : 'none' }}>
+          {sidebarOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
         </button>
 
         <Link to="/" className="navbar-brand" id="navbar-brand">
@@ -57,8 +63,11 @@ export default function Navbar({ onMenuToggle, sidebarOpen }) {
                 className="btn btn-ghost btn-icon"
                 onClick={() => setLangOpen(!langOpen)}
                 title="Change Language"
+                aria-label="Change Language"
+                aria-expanded={langOpen}
+                aria-haspopup="menu"
               >
-                <Globe size={18} />
+                <Globe size={18} aria-hidden="true" />
               </button>
               {langOpen && (
                 <div className="glass-card" style={{ position: 'absolute', right: 0, top: '110%', minWidth: 140, padding: '0.5rem', zIndex: 200, border: '1px solid var(--border-light)' }}>
@@ -82,16 +91,24 @@ export default function Navbar({ onMenuToggle, sidebarOpen }) {
               className="btn btn-ghost btn-icon"
               onClick={toggleTheme}
               title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             >
-              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+              {theme === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
             </button>
           </div>
 
           {/* Notifications */}
           {user && (
-            <button id="navbar-notifications" className="btn btn-ghost btn-icon" title="Notifications" style={{ position: 'relative' }} onClick={() => alert("Feature coming soon")}>
-              <Bell size={18} />
-              <span style={{ position: 'absolute', top: 6, right: 6, width: 8, height: 8, background: '#ef4444', borderRadius: '50%' }} />
+            <button 
+              id="navbar-notifications" 
+              className="btn btn-ghost btn-icon" 
+              title="Notifications" 
+              aria-label="Notifications"
+              style={{ position: 'relative' }} 
+              onClick={() => alert("Feature coming soon")}
+            >
+              <Bell size={18} aria-hidden="true" />
+              <span style={{ position: 'absolute', top: 6, right: 6, width: 8, height: 8, background: '#ef4444', borderRadius: '50%' }} aria-hidden="true" />
             </button>
           )}
 
@@ -102,6 +119,9 @@ export default function Navbar({ onMenuToggle, sidebarOpen }) {
                 id="navbar-user-menu"
                 className="btn btn-ghost"
                 onClick={() => setUserOpen(!userOpen)}
+                aria-label="User Menu"
+                aria-expanded={userOpen}
+                aria-haspopup="menu"
                 style={{ gap: '0.5rem' }}
               >
                 <div style={{
