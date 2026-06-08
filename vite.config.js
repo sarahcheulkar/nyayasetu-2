@@ -13,8 +13,8 @@ export default defineConfig({
       ],
       manifest: false,                  // We use our own public/manifest.json
       workbox: {
-        // Precache all built assets
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        // Precache all built assets, including JSON translations and legal data
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,json,txt}'],
         // Runtime caching strategies
         runtimeCaching: [
           {

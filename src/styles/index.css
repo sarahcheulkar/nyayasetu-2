@@ -108,10 +108,10 @@
   --bg-glass:        rgba(255, 255, 255, 0.72);
   --bg-glass-border: rgba(255, 255, 255, 0.92);
 
-  /* Text */
+  /* Text (Enhanced contrast for a11y) */
   --text-primary:    var(--gray-900);
-  --text-secondary:  var(--gray-600);
-  --text-muted:      var(--gray-400);
+  --text-secondary:  var(--gray-700);
+  --text-muted:      var(--gray-600);
   --text-on-primary: #ffffff;
   --text-accent:     var(--saffron-700);
 
@@ -181,9 +181,9 @@
   --bg-glass:        rgba(8, 13, 26, 0.82);
   --bg-glass-border: rgba(255, 153, 51, 0.18);
 
-  --text-primary:    #eef2ff;
-  --text-secondary:  #8896b3;
-  --text-muted:      #4a5a7a;
+  --text-primary:    #ffffff;
+  --text-secondary:  #a1b0cc;
+  --text-muted:      #8a9bb8;
   --text-accent:     var(--saffron-400);
 
   --border-light:   rgba(255, 153, 51, 0.12);
@@ -225,9 +225,17 @@ body {
 ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--saffron-500), var(--green-500)); border-radius: var(--radius-full); }
 ::-webkit-scrollbar-thumb:hover { background: var(--saffron-600); }
 
-/* ─── Selection ─── */
+/* ─── Selection & Focus (a11y) ─── */
 ::selection { background: var(--saffron-200); color: var(--saffron-900); }
 [data-theme="dark"] ::selection { background: var(--saffron-800); color: var(--saffron-100); }
+
+/* Global Focus-Visible for accessibility */
+*:focus-visible {
+  outline: 3px solid var(--saffron-500);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(255, 153, 51, 0.2);
+  transition: outline 0.1s;
+}
 
 /* ─── Typography ─── */
 h1, h2, h3, h4, h5, h6 { font-weight: 700; line-height: 1.2; color: var(--text-primary); }

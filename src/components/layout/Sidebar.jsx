@@ -274,9 +274,14 @@ export default function Sidebar({ open, onClose }) {
       </div>
       
       {/* Theme Toggle */}
-      <button className="nav-item" onClick={toggleTheme} style={{ width: '100%', justifyContent: 'space-between' }}>
+      <button 
+        className="nav-item" 
+        onClick={toggleTheme} 
+        aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+        style={{ width: '100%', justifyContent: 'space-between' }}
+      >
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          {theme === 'dark' ? <Moon className="nav-item-icon" size={17} /> : <Sun className="nav-item-icon" size={17} />}
+          {theme === 'dark' ? <Moon className="nav-item-icon" size={17} aria-hidden="true" /> : <Sun className="nav-item-icon" size={17} aria-hidden="true" />}
           <span style={{ fontSize: '0.875rem' }}>{theme === 'dark' ? 'Dark Mode' : 'Light Mode'}</span>
         </div>
         <div style={{ width: 36, height: 20, borderRadius: 10, background: theme === 'dark' ? 'var(--color-primary)' : 'var(--bg-card)', border: '1px solid var(--border-light)', position: 'relative', transition: 'all 0.3s' }}>
@@ -285,11 +290,13 @@ export default function Sidebar({ open, onClose }) {
       </button>
 
       {/* Language Switcher */}
-      <div style={{ padding: '0.5rem', display: 'flex', gap: '0.25rem', marginTop: '0.25rem' }}>
+      <div style={{ padding: '0.5rem', display: 'flex', gap: '0.25rem', marginTop: '0.25rem' }} role="group" aria-label="Language selection">
         {[['en', 'EN'], ['hi', 'HI'], ['mr', 'MR']].map(([code, label]) => (
           <button
             key={code}
             onClick={() => setLang(code)}
+            aria-pressed={lang === code}
+            aria-label={`Select ${label} language`}
             style={{
               flex: 1, padding: '0.35rem', borderRadius: '0.5rem', fontSize: '0.75rem', fontWeight: 600,
               background: lang === code ? 'var(--color-primary)' : 'var(--bg-card)',
