@@ -7,7 +7,6 @@ import Navbar from './components/layout/Navbar';
 import Sidebar from './components/layout/Sidebar';
 import MobileBottomNav from './components/layout/MobileBottomNav';
 import ChatbotWidget from './components/ui/ChatbotWidget';
-import DynamicDOMTranslator from './components/ui/DynamicDOMTranslator';
 import PWAInstallPrompt from './components/ui/PWAInstallPrompt';
 import UpdatePrompt from './components/ui/UpdatePrompt';
 import { useState } from 'react';
@@ -82,7 +81,6 @@ function AppLayout({ children }) {
   if (noLayout) {
     return (
       <>
-        <DynamicDOMTranslator />
         <Navbar onMenuToggle={() => setSidebarOpen(o => !o)} sidebarOpen={sidebarOpen} />
         
         <div className="mobile-only-sidebar">
@@ -106,7 +104,6 @@ function AppLayout({ children }) {
 
   return (
     <>
-      <DynamicDOMTranslator />
       <Navbar onMenuToggle={() => setSidebarOpen(o => !o)} sidebarOpen={sidebarOpen} />
       <div className="app-layout">
         <div className="app-sidebar">

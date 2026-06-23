@@ -1,12 +1,20 @@
 import { useState, useMemo } from 'react';
 import { Search, BookOpen, Filter, X, ArrowLeftRight, Star, Sparkles } from 'lucide-react';
 import { ipcSections, bnsSections, categories } from '../data/ipc_bns';
+import TranslatedText from '../components/TranslatedText';
+
+import { ipcToBnsMap } from '../data/ipcToBnsMap';
 
 export default function IPCBNSExplorer() {
   const [tab, setTab] = useState('ipc'); // ipc | bns | compare
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('All');
   const [selected, setSelected] = useState(null);
+  const [expandedPairs, setExpandedPairs] = useState({}); // Track expanded descriptions
+
+  const toggleExpand = (id) => {
+    setExpandedPairs(prev => ({ ...prev, [id]: !prev[id] }));
+  };
 
   const allSections = tab === 'bns' ? bnsSections : ipcSections;
 
@@ -19,39 +27,65 @@ export default function IPCBNSExplorer() {
     });
   }, [allSections, search, category]);
 
-  const renderDetail = (section) => (
+  // Pre-compute reverse mapping for BNS to IPC
+  const bnsToIpcMap = useMemo(() => {
+    const map = {};
+    Object.entries(ipcToBnsMap).forEach(([ipcNum, bnsNum]) => {
+      if (bnsNum && bnsNum !== 'N/A') {
+        const primaryBns = bnsNum.split(',')[0].trim();
+        if (!map[primaryBns]) map[primaryBns] = [];
+        map[primaryBns].push(ipcNum);
+      }
+    });
+    return map;
+  }, []);
+
+  const renderDetail = (section) => {
+    let mappedEquiv = null;
+    let reverseEquiv = null;
+    if (tab === 'ipc') {
+       mappedEquiv = ipcToBnsMap[section.number];
+    } else if (tab === 'bns') {
+       reverseEquiv = bnsToIpcMap[section.number]?.join(', ');
+    }
+
+    return (
     <div className="card animate-slideUp" style={{ border: '2px solid var(--border-primary)' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem' }}>
         <div>
           <div className="section-number">{section.act} Section {section.number}</div>
-          <h3 style={{ marginTop: '0.5rem' }}>{section.title}</h3>
-          <span className="badge badge-primary" style={{ marginTop: '0.5rem' }}>{section.category}</span>
+          <h3 style={{ marginTop: '0.5rem' }}><TranslatedText>{section.title}</TranslatedText></h3>
+          <span className="badge badge-primary" style={{ marginTop: '0.5rem' }}><TranslatedText>{section.category}</TranslatedText></span>
         </div>
         <button className="btn btn-ghost btn-icon" onClick={() => setSelected(null)}><X size={18} /></button>
       </div>
 
       <div style={{ background: 'var(--bg-secondary)', borderRadius: '0.75rem', padding: '1rem', marginBottom: '1rem' }}>
-        <p style={{ margin: 0, lineHeight: 1.8 }}>{section.description}</p>
+        <p style={{ margin: 0, lineHeight: 1.8 }}><TranslatedText>{section.description}</TranslatedText></p>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
         <div>
           <div className="text-xs text-muted font-semibold mb-1">PUNISHMENT</div>
-          <div style={{ fontWeight: 700, color: 'var(--color-danger)', fontSize: '0.9rem' }}>{section.punishment}</div>
+          <div style={{ fontWeight: 700, color: 'var(--color-danger)', fontSize: '0.9rem' }}><TranslatedText>{section.punishment}</TranslatedText></div>
         </div>
-        {section.bnsEquivalent && (
+        {tab === 'ipc' && (
           <div>
             <div className="text-xs text-muted font-semibold mb-1">BNS EQUIVALENT</div>
-            <div style={{ fontWeight: 700, color: 'var(--teal-600)', fontSize: '0.9rem' }}>{section.bnsEquivalent}</div>
+            <div style={{ fontWeight: 700, color: 'var(--teal-600)', fontSize: '0.9rem' }}>
+              {mappedEquiv === 'N/A' ? 'N/A' : `BNS ${mappedEquiv}`}
+            </div>
           </div>
         )}
-        {section.ipcEquivalent && (
+        {tab === 'bns' && (
           <div>
             <div className="text-xs text-muted font-semibold mb-1">IPC EQUIVALENT</div>
-            <div style={{ fontWeight: 700, color: 'var(--teal-600)', fontSize: '0.9rem' }}>{section.ipcEquivalent || 'NEW — No IPC equivalent'}</div>
+            <div style={{ fontWeight: 700, color: 'var(--teal-600)', fontSize: '0.9rem' }}>
+              {reverseEquiv ? `IPC ${reverseEquiv}` : 'N/A'}
+            </div>
           </div>
         )}
-        {section.newProvision && (
+        {tab === 'bns' && !reverseEquiv && (
           <div>
             <div className="badge badge-warning">🆕 New in BNS 2024 — Not in IPC</div>
           </div>
@@ -59,10 +93,58 @@ export default function IPCBNSExplorer() {
       </div>
 
       <div className="tags">
-        {section.tags.map(t => <span key={t} className="tag">{t}</span>)}
+        {section.tags.map(t => <span key={t} className="tag"><TranslatedText>{t}</TranslatedText></span>)}
       </div>
     </div>
-  );
+  )};
+
+  // Generate comparison pairs (IPC -> BNS) + (BNS without IPC -> N/A)
+  const comparePairs = useMemo(() => {
+    const pairs = [];
+    const usedBns = new Set();
+    
+    // Pass 1: IPC to BNS
+    ipcSections.forEach(ipc => {
+      const bnsNum = ipcToBnsMap[ipc.number];
+      const isNa = !bnsNum || bnsNum === 'N/A';
+      const bns = isNa ? null : bnsSections.find(b => bnsNum.split(',')[0].trim() === b.number);
+      if (bns) usedBns.add(bns.number);
+      
+      pairs.push({
+        id: `ipc-${ipc.number}`,
+        ipcObj: ipc,
+        ipcNumber: ipc.number,
+        ipcTitle: ipc.title,
+        ipcDesc: ipc.description,
+        ipcPunish: ipc.punishment,
+        bnsObj: bns,
+        bnsNumber: isNa ? 'N/A' : bnsNum,
+        bnsTitle: isNa ? 'N/A' : (bns ? bns.title : ipc.title),
+        bnsDesc: isNa ? 'No direct equivalent in BNS.' : (bns ? bns.description : ipc.description),
+        bnsPunish: isNa ? 'N/A' : (bns ? bns.punishment : ipc.punishment)
+      });
+    });
+
+    // Pass 2: Unmapped BNS to IPC (N/A)
+    bnsSections.forEach(bns => {
+      if (!usedBns.has(bns.number)) {
+        pairs.push({
+          id: `bns-${bns.number}`,
+          ipcObj: null,
+          ipcNumber: 'N/A',
+          ipcTitle: 'N/A',
+          ipcDesc: 'This is a new provision introduced in Bharatiya Nyaya Sanhita (BNS) 2023. There is no direct equivalent in the Indian Penal Code 1860.',
+          ipcPunish: 'N/A',
+          bnsObj: bns,
+          bnsNumber: bns.number,
+          bnsTitle: bns.title,
+          bnsDesc: bns.description,
+          bnsPunish: bns.punishment
+        });
+      }
+    });
+    return pairs;
+  }, []);
 
   return (
     <div className="page-container animate-fadeIn">
@@ -91,40 +173,66 @@ export default function IPCBNSExplorer() {
       {/* Compare Mode */}
       {tab === 'compare' && (
         <div className="animate-fadeIn">
-          <div className="grid-2">
-            <div>
-              <h3 style={{ marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <span className="badge badge-gray">IPC</span> Old Law (Pre-July 2024)
-              </h3>
-              <div className="section-list">
-                {ipcSections.slice(0, 10).map(s => (
-                  <div key={s.id} className="law-section-card">
-                    <div className="section-number">IPC {s.number}</div>
-                    <div style={{ fontWeight: 600, fontSize: '0.9rem', marginBottom: '0.25rem' }}>{s.title}</div>
-                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{s.punishment}</div>
-                    {s.bnsEquivalent && <div className="text-xs" style={{ color: 'var(--teal-600)', marginTop: '0.25rem' }}>→ Now: {s.bnsEquivalent}</div>}
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div>
-              <h3 style={{ marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <span className="badge badge-primary">BNS</span> New Law (July 2024 onwards)
-              </h3>
-              <div className="section-list">
-                {bnsSections.map(s => (
-                  <div key={s.id} className="law-section-card" style={{ borderLeft: s.newProvision ? '3px solid var(--color-warning)' : undefined }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
-                      <div className="section-number">BNS {s.number}</div>
-                      {s.newProvision && <span className="badge badge-warning" style={{ fontSize: '0.6rem' }}>NEW</span>}
+          <h3 style={{ marginBottom: '1.5rem', textAlign: 'center' }}>IPC to BNS Transition Mapping</h3>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', maxHeight: '70vh', overflowY: 'auto', paddingRight: '1rem' }}>
+            {comparePairs.map(pair => (
+                <div key={pair.id} className="card hover-scale-sm" style={{ border: '1px solid var(--border-light)', padding: '1.5rem', cursor: 'pointer', transition: 'all 0.3s ease' }} onClick={() => toggleExpand(pair.id)}>
+                  <div style={{ display: 'flex', alignItems: 'stretch', gap: '1.5rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
+                    <div style={{ flex: 1, minWidth: '250px', padding: '1rem', background: 'var(--bg-secondary)', borderRadius: '0.75rem', borderLeft: '4px solid var(--text-muted)' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
+                        <span className="badge badge-gray">IPC {pair.ipcNumber}</span>
+                      </div>
+                      <div style={{ fontWeight: 600, fontSize: '1.05rem', color: pair.ipcNumber === 'N/A' ? 'var(--text-muted)' : 'inherit' }}><TranslatedText>{pair.ipcTitle}</TranslatedText></div>
                     </div>
-                    <div style={{ fontWeight: 600, fontSize: '0.9rem', marginBottom: '0.25rem' }}>{s.title}</div>
-                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{s.punishment}</div>
-                    {!s.ipcEquivalent && <div className="text-xs" style={{ color: 'var(--color-warning)', marginTop: '0.25rem' }}>✨ No IPC equivalent — brand new!</div>}
+                    
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--teal-500)', fontWeight: 800 }}>
+                      <ArrowLeftRight size={24} />
+                    </div>
+                    
+                    <div style={{ flex: 1, minWidth: '250px', padding: '1rem', background: 'rgba(13,148,136,0.05)', borderRadius: '0.75rem', borderLeft: '4px solid var(--teal-500)' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
+                        <span className="badge badge-primary">{pair.bnsNumber !== 'N/A' ? `BNS ${pair.bnsNumber}` : 'N/A'}</span>
+                        {pair.ipcNumber === 'N/A' && <span className="badge badge-warning" style={{ fontSize: '0.6rem' }}>🆕 NEW in BNS</span>}
+                      </div>
+                      <div style={{ fontWeight: 600, fontSize: '1.05rem', color: pair.bnsNumber === 'N/A' ? 'var(--text-muted)' : 'var(--teal-800)' }}><TranslatedText>{pair.bnsTitle}</TranslatedText></div>
+                    </div>
                   </div>
-                ))}
-              </div>
-            </div>
+                  
+                  {expandedPairs[pair.id] ? (
+                    <div className="animate-fadeIn" style={{ background: 'var(--bg-secondary)', padding: '1.5rem', borderRadius: '0.75rem', marginBottom: '1rem', fontSize: '0.95rem', lineHeight: 1.7 }}>
+                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem' }}>
+                        {/* IPC Details */}
+                        <div>
+                          <h4 style={{ color: 'var(--text-primary)', marginBottom: '0.5rem', borderBottom: '1px solid var(--border-light)', paddingBottom: '0.5rem' }}>IPC {pair.ipcNumber} Details</h4>
+                          <div style={{ marginBottom: '1rem', color: 'var(--text-secondary)' }}>
+                            <TranslatedText>{pair.ipcDesc}</TranslatedText>
+                          </div>
+                          <div style={{ background: 'rgba(239,68,68,0.05)', padding: '0.75rem', borderRadius: '0.5rem' }}>
+                            <strong style={{ color: 'var(--color-danger)', display: 'block', marginBottom: '0.25rem' }}>⚖️ IPC Punishment:</strong>
+                            <span style={{ color: 'var(--color-danger)' }}><TranslatedText>{pair.ipcPunish}</TranslatedText></span>
+                          </div>
+                        </div>
+
+                        {/* BNS Details */}
+                        <div>
+                          <h4 style={{ color: 'var(--teal-700)', marginBottom: '0.5rem', borderBottom: '1px solid var(--border-light)', paddingBottom: '0.5rem' }}>BNS {pair.bnsNumber !== 'N/A' ? pair.bnsNumber : ''} Details</h4>
+                          <div style={{ marginBottom: '1rem', color: 'var(--text-secondary)' }}>
+                            <TranslatedText>{pair.bnsNumber === 'N/A' ? 'No direct equivalent in BNS.' : pair.bnsDesc}</TranslatedText>
+                          </div>
+                          <div style={{ background: 'rgba(13,148,136,0.05)', padding: '0.75rem', borderRadius: '0.5rem' }}>
+                            <strong style={{ color: 'var(--teal-600)', display: 'block', marginBottom: '0.25rem' }}>⚖️ BNS Punishment:</strong>
+                            <span style={{ color: 'var(--teal-600)' }}><TranslatedText>{pair.bnsPunish}</TranslatedText></span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1rem', color: 'var(--teal-600)', fontSize: '0.85rem', fontWeight: 600 }}>
+                      Click to expand description and punishments
+                    </div>
+                  )}
+                </div>
+            ))}
           </div>
         </div>
       )}

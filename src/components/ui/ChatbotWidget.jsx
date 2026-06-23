@@ -30,19 +30,65 @@ export default function ChatbotWidget() {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, typing]);
 
+  const [chatState, setChatState] = useState('INIT');
+
   const sendMessage = async (text) => {
     if (!text.trim()) return;
     const userMsg = { id: Date.now(), role: 'user', text };
-    // Snapshot the conversation so far as {role, content} history for context.
+    
     const history = messages.map(m => ({
       role: m.role === 'user' ? 'user' : 'assistant',
       content: m.text,
     }));
+    
     setMessages(prev => [...prev, userMsg]);
     setInput('');
     setTyping(true);
+    
     setTimeout(() => {
-      const response = chatbotResponse(text, history);
+      let response = '';
+      let nextState = chatState;
+      
+      const lowerText = text.toLowerCase();
+      
+      // Basic Conversational State Machine
+      switch(chatState) {
+        case 'INIT':
+          if (lowerText.includes('hi') || lowerText.includes('hello')) {
+            response = 'Hello! How can I assist you with your legal issue today? Please describe your situation.';
+            nextState = 'COLLECTING_INFO';
+          } else {
+            response = chatbotResponse(text, history);
+            nextState = 'OFFERING_SERVICES';
+          }
+          break;
+          
+        case 'COLLECTING_INFO':
+          response = chatbotResponse(text, history);
+          nextState = 'OFFERING_SERVICES';
+          break;
+          
+        case 'OFFERING_SERVICES':
+          if (lowerText.includes('lawyer') || lowerText.includes('advocate')) {
+            response = 'I can help you find a lawyer. Please visit our **Lawyer Connect** section to find verified advocates near you.';
+            nextState = 'INIT';
+          } else if (lowerText.includes('fir') || lowerText.includes('police')) {
+            response = 'Would you like to draft a Smart FIR? You can do so in our **Smart FIR** section.';
+            nextState = 'INIT';
+          } else if (lowerText.includes('thanks') || lowerText.includes('thank you')) {
+            response = 'You are very welcome! Please let me know if you need anything else.';
+            nextState = 'INIT';
+          } else {
+            response = chatbotResponse(text, history);
+          }
+          break;
+          
+        default:
+          response = chatbotResponse(text, history);
+          nextState = 'INIT';
+      }
+      
+      setChatState(nextState);
       setTyping(false);
       setMessages(prev => [...prev, { id: Date.now() + 1, role: 'bot', text: response }]);
     }, 1200 + Math.random() * 600);

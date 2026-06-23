@@ -184,7 +184,7 @@ export default function CourtSimulator() {
   };
 
   const sendArgument = () => {
-    if (!input.trim()) return;
+    if (!input.trim() || isJudgeTyping) return;
     const userMsg = { role: 'user', text: input, time: new Date().toLocaleTimeString() };
     const newMessages = [...messages, userMsg];
     setMessages(newMessages);
@@ -222,7 +222,10 @@ export default function CourtSimulator() {
     recognitionRef.current = new SpeechRecognition();
     recognitionRef.current.continuous = false;
     recognitionRef.current.lang = 'en-IN';
-    recognitionRef.current.onresult = e => setInput(e.results[0][0].transcript);
+    recognitionRef.current.onresult = e => {
+      const transcript = e.results[0][0].transcript;
+      setInput(prev => prev ? prev + ' ' + transcript : transcript);
+    };
     recognitionRef.current.onend = () => setListening(false);
     recognitionRef.current.start();
     setListening(true);

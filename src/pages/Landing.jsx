@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useLang } from '../context/LanguageContext';
+import TranslatedText from '../components/TranslatedText';
 import {
   ShieldCheck, Search, BookOpen, Brain, FileText, Lock,
   Users, Gavel, Newspaper, Map, Scale, Zap, Star,
@@ -42,7 +43,6 @@ export default function Landing() {
     { num: '04', title: t('step4Title'), desc: t('step4Desc') },
   ];
 
-
   return (
     <div style={{ minHeight: '100vh' }}>
       {/* HERO */}
@@ -57,12 +57,10 @@ export default function Landing() {
             </div>
             <h1>
               <span className="hero-devanagari">न्यायसेतु</span>
-              Bridge the Gap to <span>Justice</span>
+              <TranslatedText>Bridge the Gap to </TranslatedText> <span><TranslatedText>Justice</TranslatedText></span>
             </h1>
             <p>
-              Empowering every Indian citizen with instant legal knowledge, AI-powered rights analysis,
-              smart FIR generation, court case tracking, and direct access to verified lawyers —
-              eliminating middlemen and delays in the judicial process.
+              <TranslatedText>Empowering every Indian citizen with instant legal knowledge, AI-powered rights analysis, smart FIR generation, court case tracking, and direct access to verified lawyers — eliminating middlemen and delays in the judicial process.</TranslatedText>
             </p>
             <div className="hero-cta">
               <Link to={user ? '/dashboard' : '/auth'} className="btn btn-primary btn-lg" id="hero-cta-primary">
@@ -138,8 +136,7 @@ export default function Landing() {
           <Globe size={40} color="var(--teal-300)" style={{ marginBottom: '1rem' }} />
           <h2 style={{ color: 'white', marginBottom: '1rem' }}>{t('allLanguages')} — English • हिंदी • मराठी</h2>
           <p style={{ color: 'rgba(255,255,255,0.8)', maxWidth: 500, margin: '0 auto 2rem', fontSize: '1rem' }}>
-            All features, legal guides, and AI responses available in English, Hindi and Marathi.
-            More languages coming soon — because justice speaks every language.
+            <TranslatedText>All features, legal guides, and AI responses available in English, Hindi and Marathi. More languages coming soon — because justice speaks every language.</TranslatedText>
           </p>
           <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
             {['English', 'हिंदी', 'मराठी'].map((l, i) => (
@@ -168,11 +165,11 @@ export default function Landing() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
                   <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'linear-gradient(135deg, var(--teal-600), var(--teal-400))', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: 700 }}>{t.avatar}</div>
                   <div>
-                    <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>{t.name}</div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{t.role}</div>
+                    <div style={{ fontWeight: 700, fontSize: '0.9rem' }}><TranslatedText>{t.name}</TranslatedText></div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}><TranslatedText>{t.role}</TranslatedText></div>
                   </div>
                 </div>
-                <p style={{ fontSize: '0.9rem', lineHeight: 1.7, fontStyle: 'italic' }}>"{t.quote}"</p>
+                <p style={{ fontSize: '0.9rem', lineHeight: 1.7, fontStyle: 'italic' }}>"<TranslatedText>{t.quote}</TranslatedText>"</p>
                 <div style={{ display: 'flex', marginTop: '0.75rem' }}>
                   {[...Array(5)].map((_, j) => <Star key={j} size={14} fill="#f59e0b" color="#f59e0b" />)}
                 </div>
@@ -214,24 +211,24 @@ export default function Landing() {
                 <div style={{ width: 40, height: 40, background: 'linear-gradient(135deg, var(--teal-500), var(--teal-300))', borderRadius: '0.5rem', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem' }}>⚖️</div>
                 <div><div style={{ color: 'white', fontWeight: 800 }}>NyayaSetu</div><div style={{ fontSize: '0.7rem' }}>न्यायसेतु</div></div>
               </div>
-              <p style={{ fontSize: '0.875rem', lineHeight: 1.7 }}>Bridge to Justice — AI-powered legal platform connecting citizens, lawyers and courts across India.</p>
+              <p style={{ fontSize: '0.875rem', lineHeight: 1.7 }}><TranslatedText>Bridge to Justice — AI-powered legal platform connecting citizens, lawyers and courts across India.</TranslatedText></p>
             </div>
             <div>
-              <h4 style={{ color: 'white', marginBottom: '1rem', fontSize: '0.875rem' }}>Quick Access</h4>
+              <h4 style={{ color: 'white', marginBottom: '1rem', fontSize: '0.875rem' }}><TranslatedText>Quick Access</TranslatedText></h4>
               {[['Know My Rights', '/situation'], ['File Smart FIR', '/smart-fir'], ['Find a Lawyer', '/lawyer-connect'], ['Court Updates', '/court-updates']].map(([label, link]) => (
-                <Link key={link} to={link} style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.875rem', color: 'rgba(255,255,255,0.6)' }}>{label}</Link>
+                <Link key={link} to={link} style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.875rem', color: 'rgba(255,255,255,0.6)' }}><TranslatedText>{label}</TranslatedText></Link>
               ))}
             </div>
             <div>
-              <h4 style={{ color: 'white', marginBottom: '1rem', fontSize: '0.875rem' }}>Legal Resources</h4>
+              <h4 style={{ color: 'white', marginBottom: '1rem', fontSize: '0.875rem' }}><TranslatedText>Legal Resources</TranslatedText></h4>
               {[['IPC / BNS Explorer', '/ipc-bns'], ['Landmark Cases', '/case-reference'], ['Gov Procedures', '/gov-procedures'], ['RTI Generator', '/rti-generator']].map(([label, link]) => (
-                <Link key={link} to={link} style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.875rem', color: 'rgba(255,255,255,0.6)' }}>{label}</Link>
+                <Link key={link} to={link} style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.875rem', color: 'rgba(255,255,255,0.6)' }}><TranslatedText>{label}</TranslatedText></Link>
               ))}
             </div>
             <div>
-              <h4 style={{ color: 'white', marginBottom: '1rem', fontSize: '0.875rem' }}>Emergency Numbers</h4>
+              <h4 style={{ color: 'white', marginBottom: '1rem', fontSize: '0.875rem' }}><TranslatedText>Emergency Numbers</TranslatedText></h4>
               {[['Emergency: 112', ''], ['Women Helpline: 1091', ''], ['Legal Aid: 15100', ''], ['Cyber Crime: 1930', '']].map(([num], i) => (
-                <div key={i} style={{ marginBottom: '0.5rem', fontSize: '0.875rem', fontFamily: 'monospace', color: 'var(--teal-300)' }}>{num}</div>
+                <div key={i} style={{ marginBottom: '0.5rem', fontSize: '0.875rem', fontFamily: 'monospace', color: 'var(--teal-300)' }}><TranslatedText>{num}</TranslatedText></div>
               ))}
             </div>
           </div>

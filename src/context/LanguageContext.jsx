@@ -1,6 +1,6 @@
 import { createContext, useContext, useState } from 'react';
 
-const translations = {
+export const translations = {
   en: {
     /* ── App Identity ── */
     appName: 'NyayaSetu',
@@ -1416,13 +1416,19 @@ const translations = {
   }
 };
 
+import { useTranslation } from 'react-i18next';
+
 const LanguageContext = createContext();
 
 export function LanguageProvider({ children }) {
+  const { t, i18n } = useTranslation();
   const [lang, setLang] = useState(() => localStorage.getItem('ns_lang') || 'en');
 
-  const t = (key) => translations[lang]?.[key] || translations.en[key] || key;
-  const changeLang = (l) => { setLang(l); localStorage.setItem('ns_lang', l); };
+  const changeLang = (l) => { 
+    setLang(l); 
+    i18n.changeLanguage(l);
+    localStorage.setItem('ns_lang', l); 
+  };
 
   return (
     <LanguageContext.Provider value={{ lang, setLang: changeLang, t, translations }}>

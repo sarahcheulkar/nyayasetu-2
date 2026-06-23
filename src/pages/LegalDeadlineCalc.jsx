@@ -56,15 +56,17 @@ const urgencyConfig = {
 };
 
 function calculateDeadline(startDate, period, unit) {
-  if (!startDate || !period) return null;
+  if (!startDate || period == null) return null;
   const d = new Date(startDate);
+  d.setHours(0, 0, 0, 0);
   const u = unit.toLowerCase();
   if (u.startsWith('day')) d.setDate(d.getDate() + period);
   else if (u.startsWith('month')) d.setMonth(d.getMonth() + period);
   else if (u.startsWith('year')) d.setFullYear(d.getFullYear() + period);
   else return null;
   const today = new Date();
-  const diff = Math.ceil((d - today) / (1000 * 60 * 60 * 24));
+  today.setHours(0, 0, 0, 0);
+  const diff = Math.round((d - today) / (1000 * 60 * 60 * 24));
   return { deadline: d, daysLeft: diff, expired: diff < 0 };
 }
 
