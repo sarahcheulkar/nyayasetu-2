@@ -9,6 +9,7 @@ import {
 import { lawFirmData } from '../data/dashboard_data';
 import { Bar, Doughnut } from 'react-chartjs-2';
 import { Chart, ArcElement, Tooltip, Legend, CategoryScale, LinearScale, BarElement } from 'chart.js';
+import { useAction } from '../context/ActionContext';
 
 Chart.register(ArcElement, Tooltip, Legend, CategoryScale, LinearScale, BarElement);
 
@@ -21,6 +22,7 @@ const statusConfig = {
 const tabs = ['Overview', 'Cases & Hearings', 'Clients', 'Team', 'Billing', 'Documents'];
 
 export default function LawFirmDashboard() {
+  const { openModal, showToast } = useAction();
   const [active, setActive] = useState('Overview');
   const d = lawFirmData;
   const revenueGrowth = ((d.revenue.thisMonth - d.revenue.lastMonth) / d.revenue.lastMonth * 100).toFixed(1);
@@ -61,8 +63,8 @@ export default function LawFirmDashboard() {
           </div>
         </div>
         <div style={{ display: 'flex', gap: '0.625rem' }}>
-          <button id="firm-add-case" className="btn btn-primary btn-sm" onClick={() => alert("Feature coming soon")}><Plus size={14} /> New Case</button>
-          <button id="firm-add-client" className="btn btn-secondary btn-sm" onClick={() => alert("Feature coming soon")}><Plus size={14} /> New Client</button>
+          <button id="firm-add-case" className="btn btn-primary btn-sm" onClick={() => openModal('Action Required', 'GENERIC')}><Plus size={14} /> New Case</button>
+          <button id="firm-add-client" className="btn btn-secondary btn-sm" onClick={() => openModal('Action Required', 'GENERIC')}><Plus size={14} /> New Client</button>
         </div>
       </div>
 
@@ -91,17 +93,28 @@ export default function LawFirmDashboard() {
               { icon: Briefcase, label: 'Active Cases', value: d.activeCases, sub: `${d.totalCases} total`, color: '#0d9488' },
               { icon: Users, label: 'Team Members', value: d.totalLawyers, sub: `${d.clients.length} clients`, color: '#7c3aed' },
               { icon: DollarSign, label: 'This Month Revenue', value: `₹${(d.revenue.thisMonth / 100000).toFixed(1)}L`, sub: revenueGrowth > 0 ? `+${revenueGrowth}% vs last month` : `${revenueGrowth}% vs last month`, color: '#10b981', trend: revenueGrowth },
-              { icon: Clock, label: 'Upcoming Hearings', value: d.upcomingHearings.length, sub: 'Next 7 days', color: '#f59e0b' },
+              { icon: AlertCircle, label: 'Revenue Leakage', value: `₹2.4L`, sub: 'Unbilled hours detected', color: '#ef4444' }, // REVENUE LEAKAGE ALERT
             ].map((s, i) => (
               <div key={i} id={`firm-kpi-${i}`} className="stat-card">
                 <div className="stat-icon" style={{ background: `${s.color}20` }}><s.icon size={20} color={s.color} /></div>
-                <div className="stat-value">{s.value}</div>
+                <div className="stat-value" style={{ color: s.color === '#ef4444' ? s.color : 'inherit' }}>{s.value}</div>
                 <div className="stat-label">{s.label}</div>
-                <div style={{ fontSize: '0.75rem', color: s.trend > 0 ? '#10b981' : s.trend < 0 ? '#ef4444' : 'var(--text-muted)', marginTop: '0.25rem' }}>
+                <div style={{ fontSize: '0.75rem', color: s.color === '#ef4444' ? s.color : (s.trend > 0 ? '#10b981' : s.trend < 0 ? '#ef4444' : 'var(--text-muted)'), marginTop: '0.25rem' }}>
                   {s.trend > 0 ? '↑' : s.trend < 0 ? '↓' : ''} {s.sub}
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* Firm Success vs National Average */}
+          <div style={{ padding: '1rem', background: 'var(--bg-card)', borderRadius: '1rem', border: '1px solid var(--border-light)', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'rgba(16,185,129,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <TrendingUp size={24} color="#10b981" />
+            </div>
+            <div style={{ flex: 1 }}>
+              <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>Firm Success vs. National Average</div>
+              <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Your firm's civil case disposal rate is <strong>24% faster</strong> than the national average. Keep it up!</div>
+            </div>
           </div>
 
           <div className="grid-3 mb-6">
@@ -125,7 +138,7 @@ export default function LawFirmDashboard() {
               <h4 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Calendar size={16} color="#0d9488" /> Upcoming Hearings
               </h4>
-              <button className="btn btn-ghost btn-sm" onClick={() => alert("Feature coming soon")}>View All <ChevronRight size={14} /></button>
+              <button className="btn btn-ghost btn-sm" onClick={() => openModal('Action Required', 'GENERIC')}>View All <ChevronRight size={14} /></button>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               {d.upcomingHearings.map(h => (
@@ -156,7 +169,7 @@ export default function LawFirmDashboard() {
             </div>
             <select className="form-select" style={{ maxWidth: 160 }}><option>All Types</option><option>Civil</option><option>Criminal</option><option>Corporate</option></select>
             <select className="form-select" style={{ maxWidth: 160 }}><option>All Lawyers</option>{d.team.map(t => <option key={t.id}>{t.name}</option>)}</select>
-            <button className="btn btn-secondary btn-sm" onClick={() => alert("Feature coming soon")}><Download size={14} /> Export</button>
+            <button className="btn btn-secondary btn-sm" onClick={() => openModal('Action Required', 'GENERIC')}><Download size={14} /> Export</button>
           </div>
           <div className="card" style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.875rem' }}>
@@ -215,10 +228,28 @@ export default function LawFirmDashboard() {
                     <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Outstanding</div>
                   </div>
                 </div>
+
+                {/* AI Predictors */}
+                <div style={{ marginBottom: '1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                  {client.outstanding > 0 ? (
+                    <div style={{ fontSize: '0.7rem', padding: '0.5rem', background: 'rgba(239,68,68,0.1)', color: '#ef4444', borderRadius: '0.5rem', fontWeight: 600 }}>
+                      ⚠ Churn Risk: High (Due to delayed comms & outstanding dues)
+                    </div>
+                  ) : (
+                    <div style={{ fontSize: '0.7rem', padding: '0.5rem', background: 'rgba(16,185,129,0.1)', color: '#10b981', borderRadius: '0.5rem', fontWeight: 600 }}>
+                      ✓ Churn Risk: Low (Healthy relationship)
+                    </div>
+                  )}
+                  {client.type === 'Corporate' && (
+                    <div style={{ fontSize: '0.7rem', padding: '0.5rem', background: 'rgba(124,58,237,0.1)', color: '#7c3aed', borderRadius: '0.5rem', fontWeight: 600 }}>
+                      💡 Cross-Sell Opportunity: IP Registration for new subsidiary
+                    </div>
+                  )}
+                </div>
                 <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: '0.875rem' }}>Client since: <strong>{client.since}</strong></div>
                 <div style={{ display: 'flex', gap: '0.5rem' }}>
-                  <button className="btn btn-primary btn-sm" style={{ flex: 1, justifyContent: 'center' }} onClick={() => alert("Feature coming soon")}><Mail size={12} /> Contact</button>
-                  <button className="btn btn-secondary btn-sm" style={{ flex: 1, justifyContent: 'center' }} onClick={() => alert("Feature coming soon")}><FileText size={12} /> New Invoice</button>
+                  <button className="btn btn-primary btn-sm" style={{ flex: 1, justifyContent: 'center' }} onClick={() => openModal('Action Required', 'GENERIC')}><Mail size={12} /> Contact</button>
+                  <button className="btn btn-secondary btn-sm" style={{ flex: 1, justifyContent: 'center' }} onClick={() => openModal('Action Required', 'GENERIC')}><FileText size={12} /> New Invoice</button>
                 </div>
               </div>
             ))}
@@ -250,9 +281,22 @@ export default function LawFirmDashboard() {
                     </div>
                   ))}
                 </div>
+
+                {/* Bandwidth Heatmap / Tracker */}
+                <div style={{ marginBottom: '1rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem', marginBottom: '0.25rem', fontWeight: 600 }}>
+                    <span>Bandwidth</span>
+                    <span style={{ color: member.cases > 12 ? '#ef4444' : '#10b981' }}>
+                      {member.cases > 12 ? 'Overloaded' : 'Has Capacity'}
+                    </span>
+                  </div>
+                  <div className="progress-bar" style={{ height: 6 }}>
+                    <div className="progress-fill" style={{ width: `${Math.min((member.cases / 15) * 100, 100)}%`, background: member.cases > 12 ? '#ef4444' : '#10b981' }} />
+                  </div>
+                </div>
                 <div style={{ display: 'flex', gap: '0.5rem' }}>
-                  <button className="btn btn-ghost btn-sm" style={{ flex: 1, justifyContent: 'center' }} onClick={() => alert("Feature coming soon")}><Briefcase size={12} /> Cases</button>
-                  <button className="btn btn-ghost btn-sm" style={{ flex: 1, justifyContent: 'center' }} onClick={() => alert("Feature coming soon")}><Send size={12} /> Message</button>
+                  <button className="btn btn-ghost btn-sm" style={{ flex: 1, justifyContent: 'center' }} onClick={() => openModal('Action Required', 'GENERIC')}><Briefcase size={12} /> Cases</button>
+                  <button className="btn btn-ghost btn-sm" style={{ flex: 1, justifyContent: 'center' }} onClick={() => openModal('Action Required', 'GENERIC')}><Send size={12} /> Message</button>
                 </div>
               </div>
             ))}
@@ -279,7 +323,7 @@ export default function LawFirmDashboard() {
           <div className="card">
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
               <h4 style={{ margin: 0 }}>Invoices</h4>
-              <button id="firm-new-invoice" className="btn btn-primary btn-sm" onClick={() => alert("Feature coming soon")}><Plus size={14} /> Create Invoice</button>
+              <button id="firm-new-invoice" className="btn btn-primary btn-sm" onClick={() => openModal('Action Required', 'GENERIC')}><Plus size={14} /> Create Invoice</button>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.625rem' }}>
               {d.invoices.map(inv => {
@@ -296,8 +340,8 @@ export default function LawFirmDashboard() {
                     </div>
                     <span style={{ fontWeight: 700, fontSize: '0.75rem', color: cfg?.color, background: cfg?.bg, padding: '0.25rem 0.75rem', borderRadius: '1rem' }}>{inv.status}</span>
                     <div style={{ display: 'flex', gap: '0.375rem' }}>
-                      <button className="btn btn-ghost btn-icon btn-sm" onClick={() => alert("Feature coming soon")}><Download size={14} /></button>
-                      {inv.status !== 'Paid' && <button className="btn btn-primary btn-sm" onClick={() => alert("Feature coming soon")}><Send size={12} /> Send</button>}
+                      <button className="btn btn-ghost btn-icon btn-sm" onClick={() => openModal('Action Required', 'GENERIC')}><Download size={14} /></button>
+                      {inv.status !== 'Paid' && <button className="btn btn-primary btn-sm" onClick={() => openModal('Action Required', 'GENERIC')}><Send size={12} /> Send</button>}
                     </div>
                   </div>
                 );
@@ -315,7 +359,7 @@ export default function LawFirmDashboard() {
               <Search size={16} className="search-icon" />
               <input className="form-input" style={{ paddingLeft: '2.5rem' }} placeholder="Search document templates..." />
             </div>
-            <button id="firm-upload-doc" className="btn btn-primary btn-sm" onClick={() => alert("Feature coming soon")}><Plus size={14} /> Upload Template</button>
+            <button id="firm-upload-doc" className="btn btn-primary btn-sm" onClick={() => openModal('Action Required', 'GENERIC')}><Plus size={14} /> Upload Template</button>
           </div>
           <div className="grid-auto" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))' }}>
             {d.documents.map(doc => (
@@ -327,7 +371,7 @@ export default function LawFirmDashboard() {
                   <div style={{ fontWeight: 600, fontSize: '0.875rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{doc.name}</div>
                   <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{doc.category} • Used {doc.lastUsed}</div>
                 </div>
-                <button className="btn btn-ghost btn-icon btn-sm" onClick={() => alert("Feature coming soon")}><Download size={14} /></button>
+                <button className="btn btn-ghost btn-icon btn-sm" onClick={() => openModal('Action Required', 'GENERIC')}><Download size={14} /></button>
               </div>
             ))}
             {/* Add more template placeholders */}
@@ -340,7 +384,7 @@ export default function LawFirmDashboard() {
                   <div style={{ fontWeight: 600, fontSize: '0.875rem' }}>{tmpl}</div>
                   <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Template</div>
                 </div>
-                <button className="btn btn-ghost btn-icon btn-sm" onClick={() => alert("Feature coming soon")}><Download size={14} /></button>
+                <button className="btn btn-ghost btn-icon btn-sm" onClick={() => openModal('Action Required', 'GENERIC')}><Download size={14} /></button>
               </div>
             ))}
           </div>

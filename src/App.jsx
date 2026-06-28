@@ -3,12 +3,15 @@ import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
 import { LanguageProvider } from './context/LanguageContext';
 import { GlobalStateProvider } from './context/GlobalStateContext';
+import { ActionProvider } from './context/ActionContext';
 import Navbar from './components/layout/Navbar';
 import Sidebar from './components/layout/Sidebar';
 import MobileBottomNav from './components/layout/MobileBottomNav';
 import ChatbotWidget from './components/ui/ChatbotWidget';
 import PWAInstallPrompt from './components/ui/PWAInstallPrompt';
 import UpdatePrompt from './components/ui/UpdatePrompt';
+import GlobalModal from './components/GlobalModal';
+import ToastProvider from './components/ToastProvider';
 import { useState } from 'react';
 import { useAuth } from './context/AuthContext';
 import { ShieldAlert, LogOut } from 'lucide-react';
@@ -121,6 +124,8 @@ function AppLayout({ children }) {
       <ChatbotWidget />
       <PWAInstallPrompt />
       <UpdatePrompt />
+      <GlobalModal />
+      <ToastProvider />
     </>
   );
 }
@@ -130,9 +135,10 @@ export default function App() {
     <ThemeProvider>
       <LanguageProvider>
         <AuthProvider>
-          <GlobalStateProvider>
-            <BrowserRouter>
-              <AppLayout>
+          <ActionProvider>
+            <GlobalStateProvider>
+              <BrowserRouter>
+                <AppLayout>
                 <Routes>
                   {/* ... existing routes ... */}
                 <Route path="/"              element={<Landing />} />
@@ -187,8 +193,9 @@ export default function App() {
                 <Route path="*" element={<Landing />} />
               </Routes>
             </AppLayout>
-          </BrowserRouter>
-          </GlobalStateProvider>
+            </BrowserRouter>
+            </GlobalStateProvider>
+          </ActionProvider>
         </AuthProvider>
       </LanguageProvider>
     </ThemeProvider>

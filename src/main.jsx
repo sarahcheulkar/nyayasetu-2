@@ -2,6 +2,7 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
 import './styles/index.css'
+import ErrorBoundary from './components/layout/ErrorBoundary.jsx'
 
 // ── PWA Service Worker Registration ──
 // vite-plugin-pwa handles the heavy lifting; we import its virtual module
@@ -9,7 +10,6 @@ import './styles/index.css'
 import { registerSW } from 'virtual:pwa-register'
 
 import './i18n';
-import { ErrorBoundary } from 'react-error-boundary';
 
 function Fallback({ error, resetErrorBoundary }) {
   return (

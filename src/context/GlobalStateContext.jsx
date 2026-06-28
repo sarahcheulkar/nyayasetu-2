@@ -23,9 +23,9 @@ export function GlobalStateProvider({ children }) {
   const { user, isFirebase } = useAuth();
 
   // ── State ──
-  const [cases, setCases] = useState(myLawyerData.cases || []);
-  const [clients, setClients] = useState(myLawyerData.clients || []);
-  const [tasks, setTasks] = useState(myLawyerData.upcomingTasks || []);
+  const [cases, setCases] = useState([]);
+  const [clients, setClients] = useState([]);
+  const [tasks, setTasks] = useState([]);
   const [notifications, setNotifications] = useState([
     { id: 1, title: 'Welcome to NyayaSetu!', desc: 'Your AI-powered legal companion is ready.', type: 'info', time: 'Just now' },
   ]);
@@ -34,6 +34,21 @@ export function GlobalStateProvider({ children }) {
     enableRTIGenerator: true, enableCyberCrime: true, enableSituationAnalyzer: true,
     enableDecisionSupport: true, enableContractAnalyzer: true, maintenanceMode: false, globalAnnouncement: ''
   });
+
+  // ── Reset local mock state when user role changes ──
+  useEffect(() => {
+    if (!isFirebase) {
+      if (user?.role === 'lawyer' || user?.role === 'law_firm') {
+        setCases(myLawyerData.cases || []);
+        setClients(myLawyerData.clients || []);
+        setTasks(myLawyerData.upcomingTasks || []);
+      } else {
+        setCases([]);
+        setClients([]);
+        setTasks([]);
+      }
+    }
+  }, [user?.role, isFirebase]);
 
   // ── Real-time Firestore listeners when authenticated with Firebase ──
   useEffect(() => {

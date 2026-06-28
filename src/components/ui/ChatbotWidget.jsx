@@ -6,7 +6,7 @@ import { useLang } from '../../context/LanguageContext';
 const welcomeMsg = {
   id: 0,
   role: 'bot',
-  text: '**Namaste! 🙏 I\'m Nyaya AI**\n\nYour intelligent legal assistant. Ask me anything about Indian laws, your rights, court procedures, or any legal situation!\n\n*Type your question or speak using the mic button.*'
+  text: '**Namaste! 🙏 I\'m Nyaya AI**\n\nYour intelligent legal assistant. Ask me anything about Indian laws, your rights, court procedures, or any legal situation!\n\n*Type your question or speak using the mic button.*\n\n<div class="alert alert-warning" style="margin-top: 10px; font-size: 0.75rem; padding: 8px;"><strong>⚠️ Disclaimer:</strong> This is AI-generated information, not official legal advice. Please consult a qualified advocate before taking legal action.</div>'
 };
 
 function renderMarkdown(text) {

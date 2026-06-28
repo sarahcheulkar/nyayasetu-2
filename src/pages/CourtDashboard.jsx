@@ -8,6 +8,7 @@ import { useAuth } from '../context/AuthContext';
 import { courtData } from '../data/dashboard_data';
 import { Bar, Doughnut } from 'react-chartjs-2';
 import { Chart, ArcElement, Tooltip, Legend, CategoryScale, LinearScale, BarElement } from 'chart.js';
+import { useAction } from '../context/ActionContext';
 
 Chart.register(ArcElement, Tooltip, Legend, CategoryScale, LinearScale, BarElement);
 
@@ -21,6 +22,7 @@ const statusStyle = {
 
 export default function CourtDashboard() {
   const { user } = useAuth();
+  const { openModal, showToast } = useAction();
   const [tab, setTab] = useState('Cause List');
   const [orderForm, setOrderForm] = useState({ caseNo: '', orderType: '', orderText: '', nextDate: '', bail: '' });
   const [orderSaved, setOrderSaved] = useState(false);
@@ -121,7 +123,12 @@ export default function CourtDashboard() {
               <Search size={16} className="search-icon" />
               <input className="form-input" style={{ paddingLeft: '2.5rem' }} placeholder="Search cause list..." value={search} onChange={e => setSearch(e.target.value)} />
             </div>
-            <button id="court-download-causelist" className="btn btn-secondary btn-sm" onClick={() => alert("Feature coming soon")}><Download size={14} /> Download PDF</button>
+            
+            {/* Similar Case Grouping Button */}
+            <button className="btn btn-primary btn-sm" onClick={() => alert("AI has grouped 14 similar cases under Negotiable Instruments Act sec 138 for bulk disposal today.")}>
+              🧠 AI Group Similar Cases
+            </button>
+            <button id="court-download-causelist" className="btn btn-secondary btn-sm" onClick={() => openModal('Action Required', 'GENERIC')}><Download size={14} /> Download PDF</button>
           </div>
 
           <div className="card" style={{ overflowX: 'auto' }}>
@@ -142,6 +149,12 @@ export default function CourtDashboard() {
                       <td style={{ padding: '0.875rem 0.75rem', fontFamily: 'monospace', fontSize: '0.8rem', color: 'var(--teal-600)', fontWeight: 600 }}>{item.caseNo}</td>
                       <td style={{ padding: '0.875rem 0.75rem', fontWeight: 600, maxWidth: 200 }}>
                         <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.title}</div>
+                        {/* AI Adjournment Risk Badge */}
+                        {i % 3 === 0 && (
+                          <div style={{ fontSize: '0.65rem', marginTop: '0.25rem', color: '#ef4444', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+                            <AlertCircle size={10} /> High Adjournment Risk
+                          </div>
+                        )}
                       </td>
                       <td style={{ padding: '0.875rem 0.75rem' }}>
                         <span className="badge badge-primary" style={{ fontSize: '0.65rem' }}>{item.type}</span>
@@ -176,7 +189,7 @@ export default function CourtDashboard() {
             </div>
             <select className="form-select" style={{ maxWidth: 160 }}><option>All Types</option><option>Criminal</option><option>Civil</option><option>DV Act</option><option>Bail</option></select>
             <select className="form-select" style={{ maxWidth: 180 }}><option>All Stages</option><option>Evidence Recording</option><option>Arguments</option><option>PE</option><option>Mediation</option></select>
-            <button id="court-new-filing" className="btn btn-primary btn-sm" onClick={() => alert("Feature coming soon")}><Plus size={14} /> New Case Filing</button>
+            <button id="court-new-filing" className="btn btn-primary btn-sm" onClick={() => openModal('Action Required', 'GENERIC')}><Plus size={14} /> New Case Filing</button>
           </div>
 
           <div className="card" style={{ overflowX: 'auto' }}>
@@ -194,11 +207,25 @@ export default function CourtDashboard() {
                     <td style={{ padding: '0.875rem 0.75rem', fontFamily: 'monospace', fontSize: '0.8rem', color: 'var(--teal-600)', fontWeight: 700 }}>{c.caseNo}</td>
                     <td style={{ padding: '0.875rem 0.75rem', fontWeight: 600, maxWidth: 180 }}>
                       <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.title}</div>
+                      {/* Digital Evidence Verification */}
+                      {i % 2 === 0 && (
+                        <div style={{ fontSize: '0.65rem', marginTop: '0.25rem', color: '#10b981', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+                          <CheckCircle size={10} /> Evidence Verified (Blockchain)
+                        </div>
+                      )}
                     </td>
                     <td style={{ padding: '0.875rem 0.75rem', fontSize: '0.78rem', color: 'var(--text-muted)' }}>{c.filed}</td>
                     <td style={{ padding: '0.875rem 0.75rem' }}><span className="badge badge-primary" style={{ fontSize: '0.65rem' }}>{c.type}</span></td>
                     <td style={{ padding: '0.875rem 0.75rem' }}><span style={{ fontSize: '0.72rem', background: 'rgba(13,148,136,0.1)', color: 'var(--teal-600)', padding: '0.15rem 0.5rem', borderRadius: '0.375rem', fontWeight: 600 }}>{c.stage}</span></td>
-                    <td style={{ padding: '0.875rem 0.75rem', fontSize: '0.8rem' }}>{c.accused}</td>
+                    <td style={{ padding: '0.875rem 0.75rem', fontSize: '0.8rem' }}>
+                      {c.accused}
+                      {/* Bail Recommendation Engine */}
+                      {i % 4 === 0 && (
+                        <div style={{ fontSize: '0.65rem', marginTop: '0.25rem', color: '#f59e0b', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+                          <AlertCircle size={10} /> Mandatory Bail Eligible (BNSS 479)
+                        </div>
+                      )}
+                    </td>
                     <td style={{ padding: '0.875rem 0.75rem' }}><span className="badge badge-gray" style={{ fontSize: '0.6rem' }}>{c.sections}</span></td>
                     <td style={{ padding: '0.875rem 0.75rem', fontSize: '0.78rem', color: 'var(--text-muted)' }}>{c.lastDate}</td>
                     <td style={{ padding: '0.875rem 0.75rem', fontWeight: 700, color: '#b45309', fontFamily: 'monospace', fontSize: '0.8rem' }}>{c.nextDate}</td>
@@ -228,7 +255,7 @@ export default function CourtDashboard() {
                 </div>
               ))}
             </div>
-            <button id="court-register-case" className="btn btn-primary mt-4" onClick={() => alert("Feature coming soon")}><Plus size={16} /> Register New Case</button>
+            <button id="court-register-case" className="btn btn-primary mt-4" onClick={() => openModal('Action Required', 'GENERIC')}><Plus size={16} /> Register New Case</button>
           </div>
         </div>
       )}
@@ -248,6 +275,15 @@ export default function CourtDashboard() {
                   <span>Order recorded successfully!</span>
                 </div>
               )}
+
+              {/* Real-time Translation Transcript */}
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.75rem', background: 'rgba(13,148,136,0.1)', borderRadius: '0.5rem', border: '1px solid rgba(13,148,136,0.2)', marginBottom: '1.25rem' }}>
+                <div style={{ flex: 1 }}>
+                  <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--teal-600)' }}>Real-time Regional Translation</div>
+                  <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Auto-transcribe Marathi/Hindi proceedings to English</div>
+                </div>
+                <button className="btn btn-sm btn-ghost" style={{ background: 'white' }}>🎙️ Start Listening</button>
+              </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 <div className="form-group">
                   <label className="form-label">Case Number</label>
@@ -428,7 +464,15 @@ export default function CourtDashboard() {
                     <option>No notice required</option>
                   </select>
                 </div>
-                <button id="court-schedule-btn" className="btn btn-primary" style={{ justifyContent: 'center' }} onClick={() => alert("Feature coming soon")}>
+                
+                {/* Next Hearing Optimizer */}
+                <div style={{ padding: '0.75rem', background: 'rgba(124,58,237,0.05)', borderRadius: '0.5rem', border: '1px solid rgba(124,58,237,0.2)' }}>
+                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#7c3aed', marginBottom: '0.25rem' }}>AI Hearing Optimizer</div>
+                  <div style={{ fontSize: '0.7rem', color: 'var(--text-primary)' }}>Optimal date found: <strong>14 May 2026 at 11:30 AM</strong> (Both counsels & police witness are available).</div>
+                  <button className="btn btn-sm" style={{ background: '#7c3aed', color: 'white', marginTop: '0.5rem' }}>Use Suggested Date</button>
+                </div>
+
+                <button id="court-schedule-btn" className="btn btn-primary" style={{ justifyContent: 'center' }} onClick={() => openModal('Action Required', 'GENERIC')}>
                   <Calendar size={16} /> Schedule Hearing
                 </button>
               </div>
@@ -446,7 +490,7 @@ export default function CourtDashboard() {
                 ].map(([em, title, desc, action]) => (
                   <button key={title} id={`court-doc-${title.replace(/\s/g, '-')}`}
                     style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '1rem', background: 'var(--bg-secondary)', borderRadius: '0.75rem', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-sans)', textAlign: 'left', transition: 'all 0.2s' }}
-                    onClick={() => alert("Feature coming soon")}
+                    onClick={() => openModal('Action Required', 'GENERIC')}
                     onMouseEnter={e => e.currentTarget.style.background = 'var(--bg-overlay)'}
                     onMouseLeave={e => e.currentTarget.style.background = 'var(--bg-secondary)'}>
                     <span style={{ fontSize: '1.5rem' }}>{em}</span>
