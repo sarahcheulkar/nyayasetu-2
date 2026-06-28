@@ -4,7 +4,7 @@
    Premium Dark Mode | Glassmorphism UI
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@300;400;500;600;700;800&display=swap');
 
 /* ─── CSS Custom Properties ─── */
 :root {
@@ -73,30 +73,30 @@
   --gray-900: #111827;
 
   /* ── Semantic Tokens ── */
-  --color-primary:       var(--navy-600);
-  --color-primary-light: var(--navy-500);
-  --color-primary-dark:  var(--navy-700);
+  --color-primary:       var(--saffron-500);
+  --color-primary-light: var(--saffron-400);
+  --color-primary-dark:  var(--saffron-600);
   --color-secondary:     var(--green-500);
   --color-authority:     var(--navy-500);
-  --color-accent:        var(--saffron-500); /* Use saffron only for accents */
-  --color-accent-warm:   var(--saffron-100);
+  --color-accent:        var(--cream-50);
+  --color-accent-warm:   var(--cream-200);
   --color-danger:  #ef4444;
   --color-warning: #f59e0b;
   --color-success: var(--green-500);
   --color-info:    var(--navy-400);
 
   /* Backwards-compat aliases so existing teal refs keep working */
-  --teal-50:  var(--navy-50);
-  --teal-100: var(--navy-100);
-  --teal-200: var(--navy-200);
-  --teal-300: var(--navy-300);
-  --teal-400: var(--navy-400);
-  --teal-500: var(--navy-500);
-  --teal-600: var(--navy-600);
-  --teal-700: var(--navy-700);
-  --teal-800: var(--navy-800);
-  --teal-900: var(--navy-900);
-  --teal-950: var(--navy-950);
+  --teal-50:  var(--saffron-50);
+  --teal-100: var(--saffron-100);
+  --teal-200: var(--saffron-200);
+  --teal-300: var(--saffron-300);
+  --teal-400: var(--saffron-400);
+  --teal-500: var(--saffron-500);
+  --teal-600: var(--saffron-600);
+  --teal-700: var(--saffron-700);
+  --teal-800: var(--saffron-800);
+  --teal-900: var(--saffron-900);
+  --teal-950: var(--saffron-950);
 
   /* Light Mode Surfaces — bright, airy, creamy white */
   --bg-primary:      #ffffff;
@@ -161,8 +161,7 @@
   --transition-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   /* Typography */
-  --font-sans:       'Inter', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans Devanagari', system-ui, sans-serif;
-  --font-serif:      'Merriweather', 'Georgia', 'Times New Roman', serif;
+  --font-sans:       'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
   --font-devanagari: 'Noto Sans Devanagari', 'Inter', sans-serif;
 
   /* Layout */

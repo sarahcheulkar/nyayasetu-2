@@ -89,27 +89,6 @@ export async function deleteCase(uid, caseId) {
 }
 
 // ══════════════════════════════════════════════════════════
-// CASE MESSAGES (Normalized Chat Subcollection)
-// ══════════════════════════════════════════════════════════
-
-/** Add a message to a case's subcollection */
-export async function addCaseMessage(uid, caseId, messageData) {
-  const ref = await addDoc(collection(db, 'users', uid, 'cases', caseId, 'messages'), {
-    ...messageData,
-    timestamp: serverTimestamp(),
-  });
-  return ref.id;
-}
-
-/** Listen to a case's messages in real-time */
-export function onCaseMessages(uid, caseId, callback) {
-  return onSnapshot(
-    query(collection(db, 'users', uid, 'cases', caseId, 'messages'), orderBy('timestamp', 'asc')),
-    (snap) => callback(snap.docs.map(d => ({ id: d.id, ...d.data() })))
-  );
-}
-
-// ══════════════════════════════════════════════════════════
 // CLIENTS (for Lawyers)
 // ══════════════════════════════════════════════════════════
 

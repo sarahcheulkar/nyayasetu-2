@@ -7,16 +7,18 @@ import { useLang } from '../../context/LanguageContext';
 
 const TAB_CONFIG = [
   { key: 'home',     icon: Home,        labelKey: 'home',     label: 'Home' },
+  { key: 'aiTools',  icon: ShieldCheck,  labelKey: 'aiTools',  label: 'AI Tools' },
   { key: 'laws',     icon: BookOpen,     labelKey: 'laws',     label: 'Laws' },
-  { key: 'aiTools',  icon: ShieldCheck,  labelKey: 'aiTools',  label: 'AI Check' },
+  { key: 'services', icon: Briefcase,    labelKey: 'services', label: 'Services' },
   { key: 'profile',  icon: User,         labelKey: 'profile',  label: 'Profile' },
 ];
 
 function getRouteForTab(tabKey, user) {
   switch (tabKey) {
     case 'home':     return user ? '/dashboard' : '/';
-    case 'laws':     return '/ipc-bns';
     case 'aiTools':  return '/situation';
+    case 'laws':     return '/ipc-bns';
+    case 'services': return '/lawyer-connect';
     case 'profile':  return user ? '/dashboard' : '/auth';
     default:         return '/';
   }

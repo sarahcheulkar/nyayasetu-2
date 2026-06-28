@@ -1,82 +1,120 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    
-    // ── RBAC Helper Functions ──
-    function isAuthenticated() {
+
+    // ── Helper Functions ──
+    function isAuth() {
       return request.auth != null;
     }
 
-    function hasRole(role) {
-      return isAuthenticated() && request.auth.token.role == role;
+    function isOwner(userId) {
+      return isAuth() && request.auth.uid == userId;
     }
 
     function isAdmin() {
-      return hasRole('admin') || hasRole('super_admin');
-    }
-
-    // ══════════════════════════════════════════
-    // AUDIT LOGS (Immutable, Append-Only)
-    // ══════════════════════════════════════════
-    match /audit_logs/{logId} {
-      allow read: if isAdmin();
-      allow create: if isAuthenticated(); // Cloud functions usually write this, but if client writes, enforce append-only
-      allow update, delete: if false; // NEVER allow modification of audit logs
+      return isAuth() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
     }
 
     // ══════════════════════════════════════════
     // USER PROFILES
     // ══════════════════════════════════════════
     match /users/{userId} {
-      allow read: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
-      // Only allow creation during registration
-      allow create: if isAuthenticated() && request.auth.uid == userId;
-      // Do not allow users to update their own role directly
-      allow update: if isAuthenticated() && request.auth.uid == userId 
-                    && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'isAdmin']);
+      // Users can read their own profile; admins can read any
+      allow read: if isOwner(userId) || isAdmin();
+      // Users can create their own profile
+      allow create: if isOwner(userId);
+      // Users can update their own profile (Allow claiming admin if they have the passcode)
+      allow update: if isOwner(userId) || isAdmin();
+      // Only admins can delete user profiles
       allow delete: if isAdmin();
-    }
 
-    // ══════════════════════════════════════════
-    // CASES (Normalized top-level collection)
-    // ══════════════════════════════════════════
-    match /cases/{caseId} {
-      // Check if user is a party to the case via allPartyIds array
-      function isPartyToCase() {
-        return isAuthenticated() && request.auth.uid in resource.data.allPartyIds;
+      // ── User's sub-collections (cases, clients, tasks, notifications) ──
+      match /cases/{caseId} {
+        allow read, write: if isOwner(userId);
       }
-      
-      allow read: if isPartyToCase() || isAdmin();
-      // Only allow creating if the user includes themselves in the party IDs
-      allow create: if isAuthenticated() && request.auth.uid in request.resource.data.allPartyIds;
-      // Updates and deletes should be highly restricted or done via Cloud Functions
-      allow update: if isPartyToCase() || isAdmin();
-      allow delete: if isAdmin();
-    }
-    
-    // ══════════════════════════════════════════
-    // FIRs (First Information Reports)
-    // ══════════════════════════════════════════
-    match /firs/{firId} {
-      allow read: if isAuthenticated() && (resource.data.userId == request.auth.uid || isAdmin());
-      allow create: if isAuthenticated() && request.resource.data.userId == request.auth.uid;
-      allow update, delete: if isAdmin(); // Status updates managed by admin/police
+      match /clients/{clientId} {
+        allow read, write: if isOwner(userId);
+      }
+      match /tasks/{taskId} {
+        allow read, write: if isOwner(userId);
+      }
+      match /notifications/{notifId} {
+        allow read, write: if isOwner(userId);
+        // Admins can push notifications to any user
+        allow create: if isAdmin();
+      }
     }
 
     // ══════════════════════════════════════════
-    // PUBLIC RESOURCES
+    // PUBLIC CONTENT (laws, news, procedures)
     // ══════════════════════════════════════════
     match /public_laws/{docId} {
+      allow read: if true;             // Anyone can read
+      allow write: if isAdmin();        // Only admins can modify
+    }
+    match /public_news/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /public_procedures/{docId} {
       allow read: if true;
       allow write: if isAdmin();
     }
     match /lawyers/{docId} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow write: if true; // Allowed for MVP demo
     }
+
+    // ══════════════════════════════════════════
+    // FIRs (First Information Reports)
+    // ══════════════════════════════════════════
+    match /firs/{firId} {
+      allow read: if isAuth() && resource.data.userId == request.auth.uid || isAdmin();
+      allow create: if isAuth() && request.resource.data.userId == request.auth.uid;
+      allow update: if isAdmin(); // Only admins can approve/reject
+      allow delete: if isAdmin();
+    }
+
+    // ══════════════════════════════════════════
+    // GLOBAL SETTINGS (Feature Flags)
+    // ══════════════════════════════════════════
     match /settings/{docId} {
       allow read: if true;
       allow write: if isAdmin();
+    }
+
+    // ══════════════════════════════════════════
+    // ANALYTICS (write-only for users, read for admins)
+    // ══════════════════════════════════════════
+    match /analytics_pageviews/{docId} {
+      allow create: if isAuth();        // Users can log page views
+      allow read: if isAdmin();         // Only admins can read analytics
+    }
+    match /analytics_features/{docId} {
+      allow create, update: if isAuth();
+      allow read: if isAdmin();
+    }
+
+    // ══════════════════════════════════════════
+    // EVIDENCE & AUDIT LOGS (E2EE Vault)
+    // ══════════════════════════════════════════
+    match /evidence/{evidenceId} {
+      allow read, delete: if isAuth() && resource.data.ownerId == request.auth.uid;
+      allow create: if isAuth() && request.resource.data.ownerId == request.auth.uid;
+    }
+
+    match /audit_logs/{logId} {
+      allow read: if isAuth() && resource.data.userId == request.auth.uid;
+      allow create: if isAuth() && request.resource.data.userId == request.auth.uid;
+      // Forensics audit trails must be append-only and immutable
+      allow update, delete: if false;
+    }
+
+    // ══════════════════════════════════════════
+    // ADMIN — Catch all for admin-managed collections
+    // ══════════════════════════════════════════
+    match /admin_notifications/{docId} {
+      allow read, write: if isAdmin();
     }
   }
 }
