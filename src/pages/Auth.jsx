@@ -12,6 +12,7 @@ export default function Auth() {
   const [showPass, setShowPass] = useState(false);
   const [loginMode, setLoginMode] = useState('email');
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
   const { login, register, loginWithGoogle, switchDemoUser } = useAuth();
   const { theme } = useTheme();
   const { t } = useLang();
@@ -37,23 +38,42 @@ export default function Auth() {
     court_officer: t('courtOfficer') + ' Demo',
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => {
+    setError('');
+    try {
+      let res;
       if (mode === 'login') {
-        login(loginMode === 'email' ? form.email : form.phone, form.password, role);
+        res = await login(loginMode === 'email' ? form.email : form.phone, form.password, role);
       } else {
-        register({ ...form, role });
+        res = await register({ ...form, role });
       }
+      if (res && res.success) {
+        navigate('/dashboard');
+      } else {
+        setError(res?.error || 'Authentication failed.');
+      }
+    } catch (err) {
+      console.error(err);
+      setError('An unexpected error occurred.');
+    } finally {
       setLoading(false);
-      navigate('/dashboard');
-    }, 800);
+    }
   };
 
-  const handleDemo = (r) => {
+  const handleDemo = async (r) => {
     setLoading(true);
-    setTimeout(() => { switchDemoUser(r); setLoading(false); navigate('/dashboard'); }, 600);
+    setError('');
+    try {
+      await switchDemoUser(r);
+      navigate('/dashboard');
+    } catch (err) {
+      console.error(err);
+      setError('Demo login failed.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   const selectedRole = roles.find(r => r.id === role);
@@ -144,7 +164,23 @@ export default function Auth() {
           </div>
 
           {/* Google Button */}
-          <button id="auth-google-btn" className="btn w-full mb-4" onClick={() => { loginWithGoogle(role); navigate('/dashboard'); }}
+          <button id="auth-google-btn" type="button" className="btn w-full mb-4" 
+            onClick={async () => {
+              setLoading(true);
+              setError('');
+              try {
+                const res = await loginWithGoogle(role);
+                if (res && res.success) {
+                  navigate('/dashboard');
+                } else {
+                  setError(res?.error || 'Google login failed.');
+                }
+              } catch (err) {
+                setError(err.message || 'Google login failed.');
+              } finally {
+                setLoading(false);
+              }
+            }}
             style={{ background: 'rgba(255,255,255,0.9)', color: '#374151', borderRadius: '0.75rem', justifyContent: 'center', fontWeight: 700, border: '1px solid rgba(0,0,0,0.12)' }}>
             <Chrome size={18} /> {t('loginWithGoogle')} as {selectedRole?.label}
           </button>
@@ -152,6 +188,12 @@ export default function Auth() {
 
           {/* Form */}
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            {error && (
+              <div className="alert alert-danger" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(239, 68, 68, 0.1)', color: '#ef4444', border: '1px solid rgba(239, 68, 68, 0.2)', padding: '0.75rem', borderRadius: '0.5rem', fontSize: '0.85rem', marginBottom: '0.5rem' }}>
+                <span>⚠️</span>
+                <span>{error}</span>
+              </div>
+            )}
             {mode === 'register' && (
               <div className="form-group">
                 <label className="form-label" style={{ color: labelColor }}>{t('fullName')}</label>

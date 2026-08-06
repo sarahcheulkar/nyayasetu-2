@@ -8,13 +8,13 @@ import { getFirestore } from 'firebase/firestore';
 import { getStorage } from 'firebase/storage';
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDRtgo6FxicT4pZDwwMLsveDc5_VoTXM",
-  authDomain: "nyayasetu-231327.firebaseapp.com",
-  projectId: "nyayasetu-231327",
-  storageBucket: "nyayasetu-231327.appspot.com",
-  messagingSenderId: "409921627004",
-  appId: "1:409921627004:web:0e0756d4ad6986ff237af9",
-  measurementId: "G-YSXERLFDHJ"
+  apiKey: "AIzaSyCxeceCniQAU-OPt5OCjgxaB8-qvIMv5Io",
+  authDomain: "nyayasetu-2c98c.firebaseapp.com",
+  projectId: "nyayasetu-2c98c",
+  storageBucket: "nyayasetu-2c98c.firebasestorage.app",
+  messagingSenderId: "985827277699",
+  appId: "1:985827277699:web:f0fe53c1179e88a8acd4b6",
+  measurementId: "G-8DS4MQ9SDV"
 };
 
 let app, auth, db, storage;

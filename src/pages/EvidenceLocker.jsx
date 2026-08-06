@@ -16,6 +16,20 @@ import {
   getAuditLogsForFile 
 } from '../firebase/collections';
 
+const blobToBase64 = (blob) => {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
+};
+
+const base64ToBlob = async (base64DataUrl) => {
+  const res = await fetch(base64DataUrl);
+  return await res.blob();
+};
+
 const FILE_TYPES = {
   document: { icon: FileText, color: '#3b82f6', label: 'Document' },
   image: { icon: Image, color: '#10b981', label: 'Image' },
@@ -62,7 +76,7 @@ function getFriendlyErrorMessage(error, actionType = 'upload') {
 }
 
 export default function EvidenceLocker() {
-  const { user } = useAuth();
+  const { user, isFirebase } = useAuth();
   const [files, setFiles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
@@ -94,7 +108,7 @@ export default function EvidenceLocker() {
     }
     try {
       setLoading(true);
-      const list = await getEvidenceList(user.uid);
+      const list = await getEvidenceList(user.id || user.uid);
       setFiles(list);
     } catch (error) {
       console.error("Error fetching evidence files:", error);
@@ -110,8 +124,24 @@ export default function EvidenceLocker() {
   // Triggers E2EE Pin Modal on File Selection
   const handleFiles = (selectedFiles) => {
     if (!user || !storage) return alert("Please log in to upload files.");
+    if (!isFirebase) {
+      alert("Upload Disabled: Demo accounts are not allowed to upload files to Cloud Storage. Please register a real account to test uploads.");
+      return;
+    }
     const file = selectedFiles[0]; // Encrypt one file at a time for safety
     if (!file) return;
+
+    const MAX_LIMIT = 25 * 1024 * 1024; // 25 MB limit
+    if (file.size > MAX_LIMIT) {
+      alert(`Error: File size (${(file.size / 1024 / 1024).toFixed(2)} MB) exceeds the maximum limit of 25MB.`);
+      return;
+    }
+
+    const currentTotalSize = files.reduce((a, f) => a + (f.size || 0), 0);
+    if (currentTotalSize + file.size > MAX_LIMIT) {
+      alert(`Upload blocked: This file (${(file.size / 1024 / 1024).toFixed(2)} MB) would exceed your total 25MB Forensic Vault storage limit. Currently using ${(currentTotalSize / 1024 / 1024).toFixed(2)} MB.`);
+      return;
+    }
 
     setCurrentFile(file);
     setPinMode('encrypt');
@@ -135,12 +165,35 @@ export default function EvidenceLocker() {
       // 1. Encrypt file client-side
       const { encryptedBlob, hash } = await encryptFile(currentFile, pinInput);
 
-      // 2. Upload E2EE packet to Storage
-      setProcessingMessage("Uploading encrypted packet to forensics vault...");
-      const fileRefPath = `evidence/${user.uid}/${Date.now()}_${currentFile.name}`;
-      const storageRef = ref(storage, fileRefPath);
-      const snapshot = await uploadBytes(storageRef, encryptedBlob);
-      const downloadUrl = await getDownloadURL(snapshot.ref);
+      let downloadUrl = '';
+      let refPath = '';
+      let payload = null;
+
+      // 2. Try to upload E2EE packet to Storage, fallback to Firestore if restricted
+      if (storage) {
+        try {
+          setProcessingMessage("Uploading encrypted packet to forensics vault...");
+          const fileRefPath = `evidence/${user.id || user.uid}/${Date.now()}_${currentFile.name}`;
+          const storageRef = ref(storage, fileRefPath);
+          const snapshot = await uploadBytes(storageRef, encryptedBlob);
+          downloadUrl = await getDownloadURL(snapshot.ref);
+          refPath = snapshot.ref.fullPath;
+        } catch (storageError) {
+          console.warn("Storage upload failed, falling back to database storage:", storageError);
+          // Firestore document limit is 1MB. Capping file payload size at 750KB to account for Base64 overhead
+          if (encryptedBlob.size > 750 * 1024) {
+            throw new Error("Free storage limit exceeded: Files larger than 750KB require Firebase Storage to be enabled. Please upload a smaller file.");
+          }
+          setProcessingMessage("Cloud Storage restricted. Saving to secure database...");
+          payload = await blobToBase64(encryptedBlob);
+        }
+      } else {
+        if (encryptedBlob.size > 750 * 1024) {
+          throw new Error("Free storage limit exceeded: Files larger than 750KB require Firebase Storage to be enabled. Please upload a smaller file.");
+        }
+        setProcessingMessage("Saving securely to database...");
+        payload = await blobToBase64(encryptedBlob);
+      }
 
       // 3. Save reference and checksum in Firestore
       setProcessingMessage("Recording integrity hash in database...");
@@ -149,15 +202,16 @@ export default function EvidenceLocker() {
         size: currentFile.size,
         type: getFileType(currentFile.type),
         hash: hash,
-        url: downloadUrl,
-        refPath: snapshot.ref.fullPath,
+        url: downloadUrl || null,
+        refPath: refPath || null,
+        payload: payload || null, // Stored directly in Firestore if storage isn't available
         mimeType: currentFile.type || 'application/octet-stream'
       };
-      const fileId = await uploadEvidenceMetadata(user.uid, fileMetadata);
+      const fileId = await uploadEvidenceMetadata(user.id || user.uid, fileMetadata);
 
       // 4. Log the audit event for chain of custody
       setProcessingMessage("Registering Chain of Custody event...");
-      await logAuditEvent(user.uid, fileId, currentFile.name, 'UPLOADED');
+      await logAuditEvent(user.id || user.uid, fileId, currentFile.name, 'UPLOADED');
 
       // Update UI state
       const newFileObj = {
@@ -188,13 +242,22 @@ export default function EvidenceLocker() {
     }
 
     setProcessing(true);
-    setProcessingMessage("Downloading encrypted data package...");
     setPinError('');
 
     try {
-      // 1. Download encrypted file as Blob (bypasses CORS issue using Storage SDK)
-      const storageRef = ref(storage, currentFile.refPath);
-      const encryptedBlob = await getBlob(storageRef);
+      let encryptedBlob;
+
+      // 1. Download encrypted file as Blob or fetch from Firestore payload field
+      if (currentFile.payload) {
+        setProcessingMessage("Fetching data package from database...");
+        encryptedBlob = await base64ToBlob(currentFile.payload);
+      } else if (storage && currentFile.refPath) {
+        setProcessingMessage("Downloading encrypted data package...");
+        const storageRef = ref(storage, currentFile.refPath);
+        encryptedBlob = await getBlob(storageRef);
+      } else {
+        throw new Error("Unable to locate secure payload. Storage path is missing.");
+      }
 
       // 2. Decrypt locally
       setProcessingMessage("Decrypting payload & checking digital signatures...");
@@ -205,7 +268,7 @@ export default function EvidenceLocker() {
         setVerifiedFiles(prev => ({ ...prev, [currentFile.id]: 'verified' }));
 
         // 4. Write Chain of Custody Audit Log
-        await logAuditEvent(user.uid, currentFile.id, currentFile.name, 'VIEWED');
+        await logAuditEvent(user.id || user.uid, currentFile.id, currentFile.name, 'VIEWED');
 
         // 5. Trigger local download of decrypted file
         const decryptedBlob = new Blob([decryptedBuffer], { type: currentFile.mimeType || 'application/octet-stream' });
@@ -241,15 +304,21 @@ export default function EvidenceLocker() {
     if (!confirm(`Delete ${fileObj.name}? This will permanently remove the encrypted evidence and metadata. This action is recorded.`)) return;
 
     try {
-      // 1. Delete from Firebase Storage
-      const storageRef = ref(storage, fileObj.refPath);
-      await deleteObject(storageRef);
+      // 1. Delete from Firebase Storage if it exists
+      if (fileObj.refPath && storage) {
+        try {
+          const storageRef = ref(storage, fileObj.refPath);
+          await deleteObject(storageRef);
+        } catch (storageErr) {
+          console.warn("Storage deletion error, continuing metadata purge:", storageErr);
+        }
+      }
 
       // 2. Delete metadata from Firestore
       await deleteEvidenceMetadata(fileObj.id);
 
       // 3. Append Chain of Custody event
-      await logAuditEvent(user.uid, fileObj.id, fileObj.name, 'DELETED');
+      await logAuditEvent(user.id || user.uid, fileObj.id, fileObj.name, 'DELETED');
 
       // Update local state
       setFiles(files.filter(f => f.id !== fileObj.id));
@@ -321,7 +390,7 @@ export default function EvidenceLocker() {
           { label: 'Total Evidence Items', value: files.length, color: '#0d9488' },
           { label: 'Verified Items', value: Object.values(verifiedFiles).filter(v => v === 'verified').length, color: '#10b981' },
           { label: 'Security Status', value: 'ACTIVE', color: '#3b82f6', subtitle: 'Zero Trust Access' },
-          { label: 'Total Vault Space', value: `${(files.reduce((a, f) => a + (f.size || 0), 0) / 1024 / 1024).toFixed(2)} MB`, color: '#f59e0b' },
+          { label: 'Vault Space Used', value: `${(files.reduce((a, f) => a + (f.size || 0), 0) / 1024 / 1024).toFixed(2)} / 25 MB`, color: '#f59e0b' },
         ].map((s, i) => (
           <div key={i} className="stat-card" style={{ borderLeft: `4px solid ${s.color}` }}>
             <div className="stat-value" style={{ color: s.color }}>{s.value}</div>
@@ -331,13 +400,34 @@ export default function EvidenceLocker() {
         ))}
       </div>
 
+      {/* Storage Progress Bar */}
+      {(() => {
+        const totalSize = files.reduce((a, f) => a + (f.size || 0), 0);
+        const percent = Math.min(100, (totalSize / (25 * 1024 * 1024)) * 100);
+        return (
+          <div className="card mb-6" style={{ padding: '1rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.85rem', fontWeight: 600, marginBottom: '0.5rem', flexWrap: 'wrap' }}>
+              <span style={{ color: 'var(--text-primary)' }}>Forensic Vault Storage Space (Cumulative Quota)</span>
+              <span style={{ color: percent > 90 ? 'var(--color-danger)' : 'var(--text-muted)' }}>
+                {percent.toFixed(1)}% ({formatSize(totalSize)} of 25.0 MB used)
+              </span>
+            </div>
+            <div style={{ width: '100%', height: '8px', background: 'var(--border-light)', borderRadius: '4px', overflow: 'hidden' }}>
+              <div style={{ width: `${percent}%`, height: '100%', background: percent > 90 ? 'var(--color-danger)' : 'var(--teal-600)', transition: 'width 0.3s ease' }} />
+            </div>
+          </div>
+        );
+      })()}
+
       {/* Upload Zone */}
       <div className={`upload-zone mb-6 ${dragging ? 'dragging' : ''} ${uploading ? 'uploading' : ''}`}
         id="evidence-upload-zone"
-        onClick={() => !uploading && fileRef.current.click()}
-        onDragOver={e => { e.preventDefault(); setDragging(true); }}
+        onClick={() => !uploading && isFirebase && fileRef.current.click()}
+        onDragOver={e => { e.preventDefault(); if (isFirebase) setDragging(true); }}
         onDragLeave={() => setDragging(false)}
-        onDrop={e => { e.preventDefault(); setDragging(false); handleFiles(e.dataTransfer.files); }}>
+        onDrop={e => { e.preventDefault(); setDragging(false); if (isFirebase) handleFiles(e.dataTransfer.files); }}
+        style={{ cursor: isFirebase ? 'pointer' : 'not-allowed', opacity: isFirebase ? 1 : 0.7 }}
+      >
         <input ref={fileRef} type="file" hidden onChange={e => handleFiles(e.target.files)} />
         
         {uploading ? (
@@ -345,10 +435,19 @@ export default function EvidenceLocker() {
             <Loader2 size={40} className="spin" color="var(--teal-600)" style={{ marginBottom: '1rem' }} />
             <h4>Uploading securely to forensics vault...</h4>
           </>
+        ) : !isFirebase ? (
+          <>
+            <ShieldAlert size={40} color="var(--color-danger)" style={{ marginBottom: '1rem' }} />
+            <h4 style={{ color: 'var(--color-danger)', fontWeight: 700 }}>Upload Blocked (Demo Session)</h4>
+            <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '0.25rem', maxWidth: '380px', margin: '0.25rem auto 0', lineHeight: 1.4 }}>
+              To protect database and storage resource limits, file uploads are disabled for demo accounts. Please sign out and register a new custom account to test E2EE uploads.
+            </p>
+          </>
         ) : (
           <>
             <Upload size={40} color="var(--text-muted)" style={{ marginBottom: '1rem' }} />
             <h4>Drop a file here or click to upload securely</h4>
+            <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>Maximum cumulative limit of 25MB per user</p>
             <button className="btn btn-primary" style={{ marginTop: '1rem', background: '#0d9488', borderColor: '#0d9488' }} onClick={e => { e.stopPropagation(); fileRef.current.click(); }}>
               <Upload size={16} /> Select File
             </button>

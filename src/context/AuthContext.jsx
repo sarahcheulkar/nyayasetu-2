@@ -139,46 +139,58 @@ export function AuthProvider({ children }) {
     return () => { if (unsubscribe) unsubscribe(); };
   }, []);
 
+  const isDemoCredential = (email) => {
+    return [
+      'arjun.sharma@gmail.com',
+      'rahul.k@lawyersdelhi.com',
+      'admin@mehtaassociates.in',
+      'registrar.pune@maharashtra.gov.in'
+    ].includes(email?.toLowerCase());
+  };
+
   // ── Login ──
   const login = async (identifier, password, fallbackRole = 'citizen') => {
-    // Try Firebase first
+    // Check if it matches a demo account
+    if (isDemoCredential(identifier)) {
+      const found = findUser(identifier, password);
+      if (found) {
+        const session = { ...found, id: found.id || `DEMO-${Date.now()}` };
+        delete session.password;
+        setUser(session);
+        setAuthMode('demo');
+        localStorage.setItem('ns_user', JSON.stringify(session));
+        return { success: true, demo: true };
+      }
+    }
+
+    // Try Firebase Auth
     if (auth && signInWithEmailAndPassword) {
       try {
         await signInWithEmailAndPassword(auth, identifier, password);
         return { success: true };
       } catch (e) {
-        console.log('[Auth] Firebase login failed:', e.code);
+        console.error('[Auth] Firebase login failed:', e.code);
+        let errorMsg = 'Authentication failed. Please check your credentials.';
+        if (e.code === 'auth/invalid-credential' || e.code === 'auth/wrong-password' || e.code === 'auth/user-not-found') {
+          errorMsg = 'Incorrect email or password.';
+        } else if (e.code === 'auth/invalid-email') {
+          errorMsg = 'Invalid email address format.';
+        } else if (e.code === 'auth/network-request-failed') {
+          errorMsg = 'Network error. Please check your internet connection.';
+        }
+        return { success: false, error: errorMsg };
       }
     }
 
-    // Demo fallback
-    let found = findUser(identifier, password);
-    if (!found) {
-      found = users.find(u => u.email === identifier || u.phone === identifier);
-      if (found) found = { ...found };
-    }
-    if (!found) {
-      found = {
-        id: `DEMO-${Date.now()}`,
-        role: fallbackRole,
-        name: identifier.includes('@')
-          ? identifier.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
-          : 'Guest User',
-        email: identifier, phone: '', avatar: identifier.slice(0, 2).toUpperCase(),
-        location: 'India', kycVerified: false,
-        joinedDate: new Date().toISOString().split('T')[0],
-      };
-    }
-    const session = { ...found, id: found.id || `DEMO-${Date.now()}` };
-    delete session.password;
-    setUser(session);
-    setAuthMode('demo');
-    localStorage.setItem('ns_user', JSON.stringify(session));
-    return { success: true, demo: true };
+    return { success: false, error: 'Firebase Auth is not initialized.' };
   };
 
   // ── Register ──
   const register = async (data) => {
+    if (isDemoCredential(data.email)) {
+      return { success: false, error: 'Cannot register with a demo email address.' };
+    }
+
     if (auth && createUserWithEmailAndPassword) {
       try {
         const cred = await createUserWithEmailAndPassword(auth, data.email, data.password);
@@ -192,28 +204,27 @@ export function AuthProvider({ children }) {
             avatar: data.name ? data.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() : 'NU',
             location: data.location || 'India', kycVerified: false,
             joinedDate: new Date().toISOString().split('T')[0],
-            ...(data.role === 'lawyer' && { barCouncilId: data.barCouncilId || '' }),
-            ...(data.role === 'law_firm' && { firmRegNumber: data.firmRegNumber || '' }),
-            ...(data.role === 'court_officer' && { govEmployeeId: data.govEmployeeId || '' }),
+            ...(data.role === 'lawyer' && { barCouncilId: data.barId || '' }),
+            ...(data.role === 'law_firm' && { firmRegNumber: data.regNo || '' }),
+            ...(data.role === 'court_officer' && { govEmployeeId: data.employeeId || '' }),
           });
         }
         return { success: true };
       } catch (e) {
-        console.log('[Auth] Firebase register failed:', e.code);
+        console.error('[Auth] Firebase register failed:', e.code);
+        let errorMsg = 'Registration failed. Please try again.';
+        if (e.code === 'auth/email-already-in-use') {
+          errorMsg = 'This email is already registered.';
+        } else if (e.code === 'auth/weak-password') {
+          errorMsg = 'Password is too weak. Please use at least 6 characters.';
+        } else if (e.code === 'auth/invalid-email') {
+          errorMsg = 'Invalid email address format.';
+        }
+        return { success: false, error: errorMsg };
       }
     }
 
-    // Demo fallback
-    const newUser = {
-      id: `DEMO-${Date.now()}`, ...data,
-      avatar: data.name ? data.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() : 'NU',
-      kycVerified: false, joinedDate: new Date().toISOString().split('T')[0],
-    };
-    delete newUser.password;
-    setUser(newUser);
-    setAuthMode('demo');
-    localStorage.setItem('ns_user', JSON.stringify(newUser));
-    return { success: true, demo: true };
+    return { success: false, error: 'Firebase Auth is not initialized.' };
   };
 
   // ── Google Login ──
@@ -236,19 +247,10 @@ export function AuthProvider({ children }) {
         return { success: true };
       } catch (e) {
         console.error('[Auth] Google sign-in failed:', e);
+        return { success: false, error: e.message || 'Google sign-in failed.' };
       }
     }
-    // Demo fallback
-    const googleUser = {
-      id: `DEMO-GOOGLE-${Date.now()}`, role,
-      name: 'Google User', email: 'user@gmail.com', avatar: 'GU',
-      location: 'India', kycVerified: false,
-      joinedDate: new Date().toISOString().split('T')[0],
-    };
-    setUser(googleUser);
-    setAuthMode('demo');
-    localStorage.setItem('ns_user', JSON.stringify(googleUser));
-    return { success: true, demo: true };
+    return { success: false, error: 'Google authentication is not configured.' };
   };
 
   // ── Demo Switch ──
