@@ -23,9 +23,9 @@ export function GlobalStateProvider({ children }) {
   const { user, isFirebase } = useAuth();
 
   // ── State ──
-  const [cases, setCases] = useState(myLawyerData.cases || []);
-  const [clients, setClients] = useState(myLawyerData.clients || []);
-  const [tasks, setTasks] = useState(myLawyerData.upcomingTasks || []);
+  const [cases, setCases] = useState([]);
+  const [clients, setClients] = useState([]);
+  const [tasks, setTasks] = useState([]);
   const [notifications, setNotifications] = useState([
     { id: 1, title: 'Welcome to NyayaSetu!', desc: 'Your AI-powered legal companion is ready.', type: 'info', time: 'Just now' },
   ]);
@@ -37,7 +37,25 @@ export function GlobalStateProvider({ children }) {
 
   // ── Real-time Firestore listeners when authenticated with Firebase ──
   useEffect(() => {
-    if (!user?.id || !isFirebase) return;
+    if (!user?.id) {
+      setCases([]);
+      setClients([]);
+      setTasks([]);
+      return;
+    }
+
+    if (!isFirebase) {
+      // Demo accounts: load presentation dummy data
+      setCases(myLawyerData.cases || []);
+      setClients(myLawyerData.clients || []);
+      setTasks(myLawyerData.upcomingTasks || []);
+      return;
+    }
+
+    // Real Firebase accounts: start clean and fetch from Firestore
+    setCases([]);
+    setClients([]);
+    setTasks([]);
 
     let unsubscribers = [];
 
@@ -56,7 +74,7 @@ export function GlobalStateProvider({ children }) {
         // Cases listener
         unsubscribers.push(
           C.onCases(user.id, (firestoreCases) => {
-            if (firestoreCases.length > 0) setCases(firestoreCases);
+            setCases(firestoreCases || []);
           })
         );
 
@@ -64,7 +82,7 @@ export function GlobalStateProvider({ children }) {
         if (user.role === 'lawyer' || user.role === 'law_firm') {
           unsubscribers.push(
             C.onClients(user.id, (firestoreClients) => {
-              if (firestoreClients.length > 0) setClients(firestoreClients);
+              setClients(firestoreClients || []);
             })
           );
         }
@@ -72,19 +90,17 @@ export function GlobalStateProvider({ children }) {
         // Tasks listener
         unsubscribers.push(
           C.onTasks(user.id, (firestoreTasks) => {
-            if (firestoreTasks.length > 0) setTasks(firestoreTasks);
+            setTasks(firestoreTasks || []);
           })
         );
 
         // Notifications listener
         unsubscribers.push(
           C.onNotifications(user.id, (firestoreNotifs) => {
-            if (firestoreNotifs.length > 0) {
-              setNotifications(firestoreNotifs.map(n => ({
-                ...n,
-                time: n.createdAt ? formatTimeAgo(n.createdAt.toDate?.() || new Date()) : 'Just now',
-              })));
-            }
+            setNotifications(firestoreNotifs.map(n => ({
+              ...n,
+              time: n.createdAt ? formatTimeAgo(n.createdAt.toDate?.() || new Date()) : 'Just now',
+            })));
           })
         );
       } catch (e) {
@@ -94,7 +110,7 @@ export function GlobalStateProvider({ children }) {
 
     setupListeners();
     return () => unsubscribers.forEach(unsub => { try { unsub(); } catch {} });
-  }, [user?.id, isFirebase]);
+  }, [user?.id, isFirebase, user?.role]);
 
   // ── Actions ──
 
