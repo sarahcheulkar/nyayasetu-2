@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { mockCases, supremeCourtUpdates } from '../data/courts';
 import { legalNewsFeed } from '../utils/aiEngine';
+import { useGlobalState } from '../context/GlobalStateContext';
 import LawyerDashboard from './LawyerDashboard';
 import LawFirmDashboard from './LawFirmDashboard';
 import CourtDashboard from './CourtDashboard';
@@ -18,6 +19,7 @@ import CourtDashboard from './CourtDashboard';
 // ──────────────────────────────────────────────
 function CitizenDashboard({ user }) {
   const { t, lang } = useLang();
+  const { cases } = useGlobalState();
   const scorecard = user?.legalScorecard || { rightsKnowledge: 0, firReadiness: 0, overallScore: 0 };
 
   const quickActions = [
@@ -105,27 +107,36 @@ function CitizenDashboard({ user }) {
             <Briefcase size={18} color="var(--teal-600)" /> {t('myCases')}
           </h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-            {mockCases.slice(0, 3).map(c => (
-              <div key={c.id} id={`citizen-case-${c.id}`} className="card" style={{ padding: '1rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.5rem' }}>
-                  <div style={{ fontWeight: 700, fontSize: '0.875rem', flex: 1 }}><TranslatedText>{c.title}</TranslatedText></div>
-                  <span className={`badge ${c.status === 'Pending Trial' ? 'badge-warning' : c.status === 'Mediation' ? 'badge-info' : 'badge-success'}`} style={{ fontSize: '0.6rem', flexShrink: 0, marginLeft: '0.5rem' }}><TranslatedText>{c.status}</TranslatedText></span>
-                </div>
-                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}><TranslatedText>{c.court}</TranslatedText></div>
-                <div style={{ fontSize: '0.78rem', marginTop: '0.375rem' }}>
-                  <TranslatedText>Next Hearing:</TranslatedText> <strong style={{ color: 'var(--teal-600)' }}><TranslatedText>{c.nextHearing}</TranslatedText></strong>
-                </div>
-                <div className="timeline" style={{ marginTop: '0.875rem' }}>
-                  {c.timeline.slice(0, 3).map((t, i) => (
-                    <div key={i} className="timeline-item">
-                      <div className={`timeline-dot ${t.status === 'active' ? 'active' : ''}`} />
-                      <div className="timeline-date" style={{ fontSize: '0.68rem' }}><TranslatedText>{t.date}</TranslatedText></div>
-                      <div className="timeline-content" style={{ fontSize: '0.78rem', fontWeight: t.status === 'active' ? 700 : 400, color: t.status === 'active' ? 'var(--teal-600)' : t.status === 'pending' ? 'var(--text-muted)' : undefined }}><TranslatedText>{t.event}</TranslatedText></div>
-                    </div>
-                  ))}
-                </div>
+            {cases.length === 0 ? (
+              <div className="card text-center" style={{ padding: '2rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem' }}>
+                <Scale size={32} color="var(--text-muted)" />
+                <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)' }}>No active cases found.</p>
               </div>
-            ))}
+            ) : (
+              cases.slice(0, 3).map(c => (
+                <div key={c.id} id={`citizen-case-${c.id}`} className="card" style={{ padding: '1rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.5rem' }}>
+                    <div style={{ fontWeight: 700, fontSize: '0.875rem', flex: 1 }}><TranslatedText>{c.title}</TranslatedText></div>
+                    <span className={`badge ${c.status === 'Pending Trial' ? 'badge-warning' : c.status === 'Mediation' ? 'badge-info' : 'badge-success'}`} style={{ fontSize: '0.6rem', flexShrink: 0, marginLeft: '0.5rem' }}><TranslatedText>{c.status}</TranslatedText></span>
+                  </div>
+                  <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}><TranslatedText>{c.court}</TranslatedText></div>
+                  <div style={{ fontSize: '0.78rem', marginTop: '0.375rem' }}>
+                    <TranslatedText>Next Hearing:</TranslatedText> <strong style={{ color: 'var(--teal-600)' }}><TranslatedText>{c.nextHearing}</TranslatedText></strong>
+                  </div>
+                  {c.timeline && c.timeline.length > 0 && (
+                    <div className="timeline" style={{ marginTop: '0.875rem' }}>
+                      {c.timeline.slice(0, 3).map((t, i) => (
+                        <div key={i} className="timeline-item">
+                          <div className={`timeline-dot ${t.status === 'active' ? 'active' : ''}`} />
+                          <div className="timeline-date" style={{ fontSize: '0.68rem' }}><TranslatedText>{t.date}</TranslatedText></div>
+                          <div className="timeline-content" style={{ fontSize: '0.78rem', fontWeight: t.status === 'active' ? 700 : 400, color: t.status === 'active' ? 'var(--teal-600)' : t.status === 'pending' ? 'var(--text-muted)' : undefined }}><TranslatedText>{t.event}</TranslatedText></div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))
+            )}
             <Link to="/cases" className="btn btn-secondary" style={{ justifyContent: 'center' }}>{t('viewAllCases')} <ChevronRight size={16} /></Link>
           </div>
         </div>
