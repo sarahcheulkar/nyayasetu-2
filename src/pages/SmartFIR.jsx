@@ -3,6 +3,8 @@ import { FileText, Download, Printer, ChevronRight, CheckCircle, AlertCircle } f
 import { ipcSections, bnsSections } from '../data/ipc_bns';
 import { submitFIR } from '../firebase/collections';
 import { useAuth } from '../context/AuthContext';
+import { generateSmartFIR } from '../utils/aiEngine';
+import { Bot, Sparkles } from 'lucide-react';
 
 const incidentTypes = [
   { id: 'theft', label: '🔓 Theft / Robbery', sections: ['BNS-303', 'BNS-309'], description: 'theft, robbery, burglary, house-breaking' },
@@ -28,8 +30,28 @@ export default function SmartFIR() {
   });
   const [generated, setGenerated] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [aiInput, setAiInput] = useState('');
+  const [isAiLoading, setIsAiLoading] = useState(false);
   const { user } = useAuth();
   const upd = (k, v) => setFirData(f => ({ ...f, [k]: v }));
+
+  const handleAiGeneration = async () => {
+    if (!aiInput.trim()) return;
+    setIsAiLoading(true);
+    try {
+      const aiData = await generateSmartFIR(aiInput);
+      setFirData(prev => ({
+        ...prev,
+        incidentType: aiData.incidentType || 'theft',
+        description: aiData.extractedFacts || prev.description,
+        accusedDescription: aiData.accusedInfo !== 'Unknown' ? aiData.accusedInfo : prev.accusedDescription
+      }));
+      setStep(1); // Move to review details
+    } catch (err) {
+      alert(`AI failed to process. Server response: ${String(err.message || err)}. Please check your API key and try again, or proceed manually.`);
+    }
+    setIsAiLoading(false);
+  };
 
   const selectedIncident = incidentTypes.find(i => i.id === firData.incidentType);
 
@@ -152,6 +174,27 @@ Your right to a free copy of FIR is guaranteed under Section 173 BNSS.
             {/* Step 0: Incident Type */}
             {step === 0 && (
               <div className="animate-fadeIn">
+                {/* AI Drafting Mode */}
+                <div style={{ background: 'linear-gradient(135deg, rgba(124,58,237,0.1), rgba(13,148,136,0.05))', borderRadius: '1rem', padding: '1.5rem', marginBottom: '2rem', border: '1px solid rgba(124,58,237,0.2)' }}>
+                  <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#7c3aed', marginBottom: '1rem' }}>
+                    <Bot size={20} /> AI Smart Drafter (Gemini 1.5)
+                  </h3>
+                  <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
+                    Don't know legal jargon? Just describe what happened to you in plain English, Hindi, or Marathi. Our AI will automatically select the right BNS sections and format it into a legal FIR.
+                  </p>
+                  <textarea className="form-textarea" style={{ minHeight: 120, marginBottom: '1rem', borderColor: 'rgba(124,58,237,0.3)', background: 'var(--bg-card)' }}
+                    placeholder="Example: My phone was snatched by two men on a bike while I was walking near Connaught Place yesterday evening..."
+                    value={aiInput} onChange={e => setAiInput(e.target.value)} />
+                  <button className="btn btn-primary" style={{ background: 'linear-gradient(135deg, #7c3aed, #0d9488)', border: 'none', width: '100%' }}
+                    onClick={handleAiGeneration} disabled={isAiLoading || !aiInput.trim()}>
+                    {isAiLoading ? 'Analyzing & Drafting...' : <><Sparkles size={16} /> Auto-Draft FIR with AI</>}
+                  </button>
+                </div>
+
+                <div style={{ textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.85rem', marginBottom: '1.5rem', fontWeight: 600 }}>
+                  — OR SELECT MANUALLY —
+                </div>
+
                 <h3 className="mb-4">Select Type of Incident</h3>
                 <div className="grid-auto" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))' }}>
                   {incidentTypes.map(inc => (

@@ -4,8 +4,9 @@ import {
   XCircle, Clock, AlertCircle, Search, Filter, Plus,
   Download, Printer, ChevronRight, Users, TrendingUp, Archive
 } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
 import { courtData } from '../data/dashboard_data';
+import { useAuth } from '../context/AuthContext';
+import { useGlobalState } from '../context/GlobalStateContext';
 import { Bar, Doughnut } from 'react-chartjs-2';
 import { Chart, ArcElement, Tooltip, Legend, CategoryScale, LinearScale, BarElement } from 'chart.js';
 
@@ -21,32 +22,47 @@ const statusStyle = {
 
 export default function CourtDashboard() {
   const { user } = useAuth();
+  const { cases, updateCaseStatus } = useGlobalState();
   const [tab, setTab] = useState('Cause List');
-  const [orderForm, setOrderForm] = useState({ caseNo: '', orderType: '', orderText: '', nextDate: '', bail: '' });
+  const [orderForm, setOrderForm] = useState({ caseId: '', orderType: '', orderText: '', nextDate: '', bail: '' });
   const [orderSaved, setOrderSaved] = useState(false);
   const [orders, setOrders] = useState(courtData.recentOrders);
   const [search, setSearch] = useState('');
   const upd = (k, v) => setOrderForm(f => ({ ...f, [k]: v }));
   const d = courtData;
 
-  const filteredCauseList = d.causeList.filter(c =>
-    !search || c.caseNo.toLowerCase().includes(search.toLowerCase()) ||
-    c.title.toLowerCase().includes(search.toLowerCase())
+  const todayHearingsList = cases.filter(c => c.nextHearing === new Date().toISOString().split('T')[0]);
+  
+  const filteredCauseList = cases.filter(c =>
+    !search || c.title.toLowerCase().includes(search.toLowerCase()) ||
+    c.id?.toLowerCase().includes(search.toLowerCase())
   );
 
-  const saveOrder = () => {
-    if (!orderForm.caseNo || !orderForm.orderText) return;
-    const newOrder = {
-      id: orders.length + 1,
-      caseNo: orderForm.caseNo,
-      order: orderForm.orderText,
-      date: new Date().toISOString().split('T')[0],
-      type: orderForm.orderType || 'Court Order',
-    };
-    setOrders([newOrder, ...orders]);
-    setOrderSaved(true);
-    setOrderForm({ caseNo: '', orderType: '', orderText: '', nextDate: '', bail: '' });
-    setTimeout(() => setOrderSaved(false), 3000);
+  const saveOrder = async () => {
+    if (!orderForm.caseId || !orderForm.orderText) return;
+    
+    try {
+      await updateCaseStatus(orderForm.caseId, {
+        stage: orderForm.orderType || 'Order Recorded',
+        nextHearing: orderForm.nextDate || 'Not Scheduled',
+        status: orderForm.orderType?.includes('Judgment') || orderForm.orderType?.includes('Decree') || orderForm.orderType?.includes('Acquittal') || orderForm.orderType?.includes('Conviction') ? 'Disposed' : 'Active'
+      });
+
+      const newOrder = {
+        id: orders.length + 1,
+        caseNo: orderForm.caseId,
+        order: orderForm.orderText,
+        date: new Date().toISOString().split('T')[0],
+        type: orderForm.orderType || 'Court Order',
+      };
+      setOrders([newOrder, ...orders]);
+      setOrderSaved(true);
+      setOrderForm({ caseId: '', orderType: '', orderText: '', nextDate: '', bail: '' });
+      setTimeout(() => setOrderSaved(false), 3000);
+    } catch (err) {
+      console.error(err);
+      alert('Failed to record order.');
+    }
   };
 
   const disposalData = {
@@ -78,7 +94,7 @@ export default function CourtDashboard() {
         </div>
         <div style={{ display: 'flex', gap: '0.625rem', flexWrap: 'wrap', alignItems: 'center' }}>
           <div style={{ textAlign: 'center', padding: '0.625rem 1rem', background: 'rgba(180,83,9,0.1)', borderRadius: '0.75rem', border: '1px solid rgba(180,83,9,0.2)' }}>
-            <div style={{ fontWeight: 800, fontSize: '1.5rem', color: '#b45309' }}>{d.todayHearings}</div>
+            <div style={{ fontWeight: 800, fontSize: '1.5rem', color: '#b45309' }}>{todayHearingsList.length > 0 ? todayHearingsList.length : d.todayHearings}</div>
             <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Today's Hearings</div>
           </div>
           <button id="court-print-causelist" className="btn btn-secondary btn-sm" onClick={() => window.print()}>
@@ -134,28 +150,29 @@ export default function CourtDashboard() {
                 </tr>
               </thead>
               <tbody>
-                {filteredCauseList.map((item, i) => {
-                  const s = statusStyle[item.status] || statusStyle.Awaited;
+                {(filteredCauseList.length > 0 ? filteredCauseList : d.causeList).map((item, i) => {
+                  const statusVal = item.status || 'Active';
+                  const s = statusStyle[statusVal] || statusStyle.Awaited;
                   return (
-                    <tr key={item.srNo} style={{ borderBottom: '1px solid var(--border-light)', background: i % 2 === 0 ? 'transparent' : 'rgba(13,148,136,0.02)' }}>
-                      <td style={{ padding: '0.875rem 0.75rem', fontWeight: 700, color: '#b45309' }}>{item.srNo}</td>
-                      <td style={{ padding: '0.875rem 0.75rem', fontFamily: 'monospace', fontSize: '0.8rem', color: 'var(--teal-600)', fontWeight: 600 }}>{item.caseNo}</td>
+                    <tr key={item.id || item.srNo} style={{ borderBottom: '1px solid var(--border-light)', background: i % 2 === 0 ? 'transparent' : 'rgba(13,148,136,0.02)' }}>
+                      <td style={{ padding: '0.875rem 0.75rem', fontWeight: 700, color: '#b45309' }}>{item.srNo || (i + 1)}</td>
+                      <td style={{ padding: '0.875rem 0.75rem', fontFamily: 'monospace', fontSize: '0.8rem', color: 'var(--teal-600)', fontWeight: 600 }}>{item.id || item.caseNo}</td>
                       <td style={{ padding: '0.875rem 0.75rem', fontWeight: 600, maxWidth: 200 }}>
                         <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.title}</div>
                       </td>
                       <td style={{ padding: '0.875rem 0.75rem' }}>
                         <span className="badge badge-primary" style={{ fontSize: '0.65rem' }}>{item.type}</span>
                       </td>
-                      <td style={{ padding: '0.875rem 0.75rem', fontWeight: 700, fontFamily: 'monospace', fontSize: '0.8rem', color: '#b45309' }}>{item.time}</td>
+                      <td style={{ padding: '0.875rem 0.75rem', fontWeight: 700, fontFamily: 'monospace', fontSize: '0.8rem', color: '#b45309' }}>{item.time || '10:30 AM'}</td>
                       <td style={{ padding: '0.875rem 0.75rem' }}>
                         <span style={{ fontSize: '0.72rem', background: 'rgba(13,148,136,0.1)', color: 'var(--teal-600)', padding: '0.15rem 0.5rem', borderRadius: '0.375rem', fontWeight: 600 }}>{item.stage}</span>
                       </td>
                       <td style={{ padding: '0.875rem 0.75rem', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                        <div>{item.counsel[0]}</div>
-                        {item.counsel[1] && <div style={{ color: 'var(--color-danger)' }}>vs {item.counsel[1]}</div>}
+                        <div>{item.clientEmail || (item.counsel ? item.counsel[0] : 'Party A')}</div>
+                        <div style={{ color: 'var(--color-danger)' }}>vs {item.lawyerId ? 'Lawyer Assigned' : (item.counsel ? item.counsel[1] : 'Party B')}</div>
                       </td>
                       <td style={{ padding: '0.875rem 0.75rem' }}>
-                        <span style={{ fontWeight: 700, fontSize: '0.75rem', color: s.color, background: s.bg, padding: '0.2rem 0.625rem', borderRadius: '1rem' }}>{item.status}</span>
+                        <span style={{ fontWeight: 700, fontSize: '0.75rem', color: s.color, background: s.bg, padding: '0.2rem 0.625rem', borderRadius: '1rem' }}>{statusVal}</span>
                       </td>
                     </tr>
                   );
@@ -250,12 +267,11 @@ export default function CourtDashboard() {
               )}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 <div className="form-group">
-                  <label className="form-label">Case Number</label>
-                  <input id="order-caseno" className="form-input" placeholder="e.g. Sessions Case 145/2025"
-                    value={orderForm.caseNo} onChange={e => upd('caseNo', e.target.value)} list="caseno-list" />
-                  <datalist id="caseno-list">
-                    {d.causeList.map(c => <option key={c.caseNo} value={c.caseNo} />)}
-                  </datalist>
+                  <label className="form-label">Case</label>
+                  <select id="order-caseno" className="form-select" value={orderForm.caseId} onChange={e => upd('caseId', e.target.value)}>
+                    <option value="">Select a case...</option>
+                    {cases.map(c => <option key={c.id} value={c.id}>{c.title}</option>)}
+                  </select>
                 </div>
 
                 <div className="form-group">

@@ -62,17 +62,20 @@ function getFriendlyErrorMessage(error, actionType = 'upload') {
   if (errMsg.includes('retry-limit-exceeded') || errMsg.includes('timeout')) {
     return "Unable to connect to the secure vault. Please check your internet connection or try again later.";
   }
-  if (errMsg.includes('unauthorized') || errMsg.includes('permission-denied')) {
-    return "Access denied. You do not have permission to access this secure vault.";
+  if (errMsg.includes('unauthorized') || errMsg.includes('permission-denied') || errMsg.includes('missing or insufficient permissions')) {
+    return "Firebase Permission Denied: Your database rules are blocking this request. Please update your Firestore/Storage Security Rules to test mode.";
   }
   if (errMsg.includes('quota-exceeded')) {
     return "The secure vault is full. Please contact support.";
+  }
+  if (errMsg.includes('free storage limit exceeded')) {
+    return String(error?.message || error);
   }
   if (errMsg.includes('mac check failed') || errMsg.includes('decrypted-failed') || errMsg.includes('decryption failed')) {
     return "Incorrect PIN. The file could not be unlocked.";
   }
   
-  return `Unable to ${actionType} file. Please check your connection and try again.`;
+  return `Unable to ${actionType} file. Server response: ${String(error?.message || error)}`;
 }
 
 export default function EvidenceLocker() {

@@ -3,6 +3,70 @@
 
 import { tokenMatches, tokenize } from './textMatch.js';
 import { retrieveSections, formatSectionAnswer, RETRIEVAL_MIN_SCORE, RETRIEVAL_HIGH_SCORE } from './legalRetrieval.js';
+import { GoogleGenerativeAI } from '@google/generative-ai';
+
+// Initialize Gemini API (Uses mock key if env var is not set - for demo purposes)
+const genAI = new GoogleGenerativeAI(import.meta.env.VITE_GEMINI_API_KEY || 'MOCK_KEY_DEMO_MODE');
+
+/**
+ * Generate structured FIR data from natural language complaint.
+ */
+export async function generateSmartFIR(incidentText) {
+  try {
+    const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
+    if (!apiKey || apiKey === 'MOCK_KEY_DEMO_MODE' || apiKey === 'YOUR_GEMINI_API_KEY_HERE') {
+      // Demo fallback if no real key provided yet
+      console.warn("Using Mock Gemini AI Mode (No API Key). Returning simulated response.");
+      return new Promise(resolve => setTimeout(() => resolve({
+        incidentType: 'theft',
+        incidentLabel: 'Theft / Robbery',
+        sections: ['BNS-303 (Theft)'],
+        accusedInfo: 'Two men on a motorcycle',
+        extractedFacts: incidentText,
+        missingInfo: ['Time of incident', 'Exact location', 'Your name and contact']
+      }), 1500));
+    }
+
+    const prompt = `You are an expert Indian criminal lawyer. Parse the following citizen complaint and extract the structured information to draft an FIR under the new Bharatiya Nyaya Sanhita (BNS) 2023.
+      
+Complaint: "${incidentText}"
+
+Output your response ONLY as a valid JSON object with the following schema:
+{
+  "incidentType": "id of the type (e.g. theft, assault, fraud, domestic, cyber, accident, harassment, missingperson, property)",
+  "incidentLabel": "Human readable label (e.g. Theft / Robbery)",
+  "sections": ["Array of applicable BNS/BNSS/Other sections"],
+  "accusedInfo": "Extracted accused details (or 'Unknown')",
+  "extractedFacts": "Cleaned up professional legal wording of the incident facts",
+  "missingInfo": ["Array of critical information missing from the complaint that the police will need (e.g., date, time, location)"]
+}`;
+
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${apiKey}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { temperature: 0.2 }
+      })
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(`[${response.status}] ${errorData.error?.message || response.statusText}`);
+    }
+
+    const data = await response.json();
+    const text = data.candidates[0].content.parts[0].text;
+    
+    // Clean up potential markdown code blocks from JSON response
+    const cleanJson = text.replace(/```json/g, '').replace(/```/g, '').trim();
+    return JSON.parse(cleanJson);
+  } catch (err) {
+    console.error("Gemini FIR Generation Error:", err);
+    throw err;
+  }
+}
+
 
 // ── Multilingual keyword helper ──────────────────────────────────────────────
 // Each rule has both English and Indic-script keywords so voice dictation in

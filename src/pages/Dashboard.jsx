@@ -242,6 +242,22 @@ export default function Dashboard() {
     </div>
   );
 
+  // Check if professional user is verified
+  if (user.status === 'pending_verification' && user.role !== 'citizen') {
+    return (
+      <div className="page-container text-center" style={{ paddingTop: '4rem' }}>
+        <div style={{ width: 64, height: 64, background: 'rgba(245,158,11,0.1)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem' }}>
+          <Scale size={32} color="#f59e0b" />
+        </div>
+        <h2>Account Pending Verification</h2>
+        <p className="mb-4" style={{ color: 'var(--text-muted)', maxWidth: 400, margin: '0 auto 2rem', lineHeight: 1.6 }}>
+          Thank you for registering as a <strong>{user.role}</strong>. Your account is currently under review by the Bar Council / Admin team. You will receive an email once your credentials are verified.
+        </p>
+        <button className="btn btn-secondary" onClick={() => window.location.reload()}>Refresh Status</button>
+      </div>
+    );
+  }
+
   // Route to role-specific dashboard
   if (user.role === 'lawyer')       return <LawyerDashboard />;
   if (user.role === 'law_firm')     return <LawFirmDashboard />;

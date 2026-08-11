@@ -26,6 +26,7 @@ export function GlobalStateProvider({ children }) {
   const [cases, setCases] = useState([]);
   const [clients, setClients] = useState([]);
   const [tasks, setTasks] = useState([]);
+  const [timeLogs, setTimeLogs] = useState([]);
   const [notifications, setNotifications] = useState([
     { id: 1, title: 'Welcome to NyayaSetu!', desc: 'Your AI-powered legal companion is ready.', type: 'info', time: 'Just now' },
   ]);
@@ -71,18 +72,30 @@ export function GlobalStateProvider({ children }) {
       }
 
       try {
-        // Cases listener
-        unsubscribers.push(
-          C.onCases(user.id, (firestoreCases) => {
-            setCases(firestoreCases || []);
-          })
-        );
+        // Cases listener based on Role
+        let casesUnsub;
+        if (user.role === 'lawyer') {
+          casesUnsub = C.onLawyerCases(user.id, (firestoreCases) => setCases(firestoreCases || []));
+        } else if (user.role === 'law_firm') {
+          casesUnsub = C.onFirmCases(user.id, (firestoreCases) => setCases(firestoreCases || []));
+        } else if (user.role === 'court_officer') {
+          casesUnsub = C.onCourtCases(user.id, (firestoreCases) => setCases(firestoreCases || []));
+        } else {
+          // Default Citizen
+          casesUnsub = C.onCases(user.id, (firestoreCases) => setCases(firestoreCases || []));
+        }
+        unsubscribers.push(casesUnsub);
 
-        // Clients listener (for lawyers)
+        // Clients & TimeLogs listener (for lawyers)
         if (user.role === 'lawyer' || user.role === 'law_firm') {
           unsubscribers.push(
             C.onClients(user.id, (firestoreClients) => {
               setClients(firestoreClients || []);
+            })
+          );
+          unsubscribers.push(
+            C.onTimeLogs(user.id, (firestoreTimeLogs) => {
+              setTimeLogs(firestoreTimeLogs || []);
             })
           );
         }
@@ -195,17 +208,38 @@ export function GlobalStateProvider({ children }) {
     setNotifications(prev => [{ ...notif, id: Date.now(), time: 'Just now' }, ...prev]);
   };
 
-  const updateCaseStatus = async (caseId, newStatus) => {
+  const updateCaseStatus = async (caseId, updates) => {
     if (isFirebase && user?.id) {
       try {
         const C = await getCollections();
-        if (C) await C.updateCase(user.id, caseId, { stage: newStatus });
+        if (C) {
+          // Find the case to get its citizenId
+          const targetCase = cases.find(c => c.id === caseId);
+          if (!targetCase) throw new Error('Case not found locally');
+          
+          // Construct timeline event if stage/status changes
+          const eventMessage = updates.stage 
+            ? `Case stage updated to ${updates.stage}` 
+            : `Case updated`;
+            
+          const newTimeline = [...(targetCase.timeline || [])];
+          newTimeline.unshift({
+            date: new Date().toLocaleDateString('en-GB'),
+            event: eventMessage,
+            status: 'active'
+          });
+
+          await C.updateCase(targetCase.citizenId, caseId, { 
+            ...updates,
+            timeline: newTimeline
+          });
+        }
         return;
       } catch (e) {
         console.error('[State] Firestore updateCase failed, using local:', e);
       }
     }
-    setCases(prev => prev.map(c => c.id === caseId ? { ...c, stage: newStatus } : c));
+    setCases(prev => prev.map(c => c.id === caseId ? { ...c, ...updates } : c));
   };
 
   return (
@@ -213,6 +247,7 @@ export function GlobalStateProvider({ children }) {
       cases, addCase, updateCaseStatus,
       clients, addClient,
       tasks, addTask,
+      timeLogs,
       notifications, addNotification,
       globalSettings, setGlobalSettings,
     }}>

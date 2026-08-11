@@ -52,6 +52,10 @@ export function onUserProfile(uid, callback) {
 export async function addCase(uid, caseData) {
   const ref = await addDoc(collection(db, 'users', uid, 'cases'), {
     ...caseData,
+    citizenId: uid, // Foreign Key
+    lawyerId: caseData.lawyerId || null,
+    firmId: caseData.firmId || null,
+    courtId: caseData.courtId || null,
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
     status: caseData.status || 'pending',
@@ -59,7 +63,7 @@ export async function addCase(uid, caseData) {
   return ref.id;
 }
 
-/** Get all cases for a user */
+/** Get all cases for a citizen */
 export async function getCases(uid) {
   const snap = await getDocs(
     query(collection(db, 'users', uid, 'cases'), orderBy('createdAt', 'desc'))
@@ -67,7 +71,7 @@ export async function getCases(uid) {
   return snap.docs.map(d => ({ id: d.id, ...d.data() }));
 }
 
-/** Listen to cases in real-time */
+/** Listen to cases in real-time (Citizen) */
 export function onCases(uid, callback) {
   return onSnapshot(
     query(collection(db, 'users', uid, 'cases'), orderBy('createdAt', 'desc')),
@@ -75,17 +79,46 @@ export function onCases(uid, callback) {
   );
 }
 
-/** Update a case */
-export async function updateCase(uid, caseId, data) {
-  await updateDoc(doc(db, 'users', uid, 'cases', caseId), {
+// ── RELATIONAL TRACKING (Lawyers, Firms, Courts) ── //
+
+/** Listen to assigned cases in real-time (Lawyer) */
+export function onLawyerCases(lawyerId, callback) {
+  const { collectionGroup } = require('firebase/firestore');
+  return onSnapshot(
+    query(collectionGroup(db, 'cases'), where('lawyerId', '==', lawyerId), orderBy('createdAt', 'desc')),
+    (snap) => callback(snap.docs.map(d => ({ id: d.id, ...d.data() })))
+  );
+}
+
+/** Listen to assigned cases in real-time (Law Firm) */
+export function onFirmCases(firmId, callback) {
+  const { collectionGroup } = require('firebase/firestore');
+  return onSnapshot(
+    query(collectionGroup(db, 'cases'), where('firmId', '==', firmId), orderBy('createdAt', 'desc')),
+    (snap) => callback(snap.docs.map(d => ({ id: d.id, ...d.data() })))
+  );
+}
+
+/** Listen to assigned cases in real-time (Court) */
+export function onCourtCases(courtId, callback) {
+  const { collectionGroup } = require('firebase/firestore');
+  return onSnapshot(
+    query(collectionGroup(db, 'cases'), where('courtId', '==', courtId), orderBy('createdAt', 'desc')),
+    (snap) => callback(snap.docs.map(d => ({ id: d.id, ...d.data() })))
+  );
+}
+
+/** Update a case (works if you know the citizen UID) */
+export async function updateCase(citizenUid, caseId, data) {
+  await updateDoc(doc(db, 'users', citizenUid, 'cases', caseId), {
     ...data,
     updatedAt: serverTimestamp(),
   });
 }
 
 /** Delete a case */
-export async function deleteCase(uid, caseId) {
-  await deleteDoc(doc(db, 'users', uid, 'cases', caseId));
+export async function deleteCase(citizenUid, caseId) {
+  await deleteDoc(doc(db, 'users', citizenUid, 'cases', caseId));
 }
 
 // ══════════════════════════════════════════════════════════
@@ -103,6 +136,29 @@ export async function addClient(uid, clientData) {
 export async function getClients(uid) {
   const snap = await getDocs(collection(db, 'users', uid, 'clients'));
   return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+}
+
+// ══════════════════════════════════════════════════════════
+// TIME LOGS (for Lawyers/Firms)
+// ══════════════════════════════════════════════════════════
+
+/** Add billable time log */
+export async function addTimeLog(uid, logData) {
+  const ref = await addDoc(collection(db, 'users', uid, 'time_logs'), {
+    ...logData,
+    lawyerId: uid,
+    firmId: logData.firmId || null,
+    createdAt: serverTimestamp(),
+  });
+  return ref.id;
+}
+
+/** Listen to time logs in real-time */
+export function onTimeLogs(uid, callback) {
+  return onSnapshot(
+    query(collection(db, 'users', uid, 'time_logs'), orderBy('createdAt', 'desc')),
+    (snap) => callback(snap.docs.map(d => ({ id: d.id, ...d.data() })))
+  );
 }
 
 export function onClients(uid, callback) {

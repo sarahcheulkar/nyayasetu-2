@@ -2,12 +2,14 @@ import { useState } from 'react';
 import {
   Scale, Briefcase, Users, DollarSign, Clock, CheckSquare,
   Calendar, FileText, BookOpen, TrendingUp, Star, Phone,
-  Mail, Plus, Search, Filter, ChevronRight, Download,
-  AlertCircle, CheckCircle, Circle, PlayCircle, Timer
+  AlertCircle, CheckCircle, Circle, PlayCircle, Timer, Plus
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { myLawyerData } from '../data/dashboard_data';
 import { Link } from 'react-router-dom';
+import { useGlobalState } from '../context/GlobalStateContext';
+import NewCaseModal from '../components/NewCaseModal';
+import LogTimeModal from '../components/LogTimeModal';
 import { Doughnut, Bar } from 'react-chartjs-2';
 import {
   Chart, ArcElement, Tooltip, Legend,
@@ -34,9 +36,12 @@ const stageColors = {
 
 export default function LawyerDashboard() {
   const { user } = useAuth();
+  const { cases, clients, timeLogs } = useGlobalState();
   const [tab, setTab] = useState('My Dashboard');
   const [tasksDone, setTasksDone] = useState([]);
   const [selectedCase, setSelectedCase] = useState(null);
+  const [showNewCaseModal, setShowNewCaseModal] = useState(false);
+  const [showLogTimeModal, setShowLogTimeModal] = useState(false);
   const d = myLawyerData;
 
   const toggleTask = (id) =>
@@ -52,17 +57,17 @@ export default function LawyerDashboard() {
   };
 
   const feeData = {
-    labels: d.timeLog.map(t => t.date.slice(5)),
+    labels: (timeLogs?.length > 0 ? timeLogs : d.timeLog).map(t => t.date.slice(5)),
     datasets: [{
       label: 'Billing (₹)',
-      data: d.timeLog.map(t => t.billing),
+      data: (timeLogs?.length > 0 ? timeLogs : d.timeLog).map(t => t.billing),
       backgroundColor: '#0d9488',
       borderRadius: 6,
     }]
   };
 
-  const totalFees = d.cases.reduce((a, c) => a + c.fee, 0);
-  const paidFees = d.cases.reduce((a, c) => a + c.paid, 0);
+  const totalFees = cases.reduce((a, c) => a + c.fee, 0);
+  const paidFees = cases.reduce((a, c) => a + c.paid, 0);
   const unpaidFees = totalFees - paidFees;
 
   return (
@@ -84,9 +89,15 @@ export default function LawyerDashboard() {
         </div>
         <div style={{ display: 'flex', gap: '0.625rem', flexWrap: 'wrap' }}>
           <Link to="/smart-fir" className="btn btn-ghost btn-sm"><FileText size={14} /> New FIR Draft</Link>
-          <button id="lawyer-new-case" className="btn btn-primary btn-sm" onClick={() => alert("Feature coming soon")}><Plus size={14} /> New Case</button>
+          <button id="lawyer-new-case" className="btn btn-primary btn-sm" onClick={() => setShowNewCaseModal(true)}><Plus size={14} /> New Case</button>
         </div>
       </div>
+
+      <NewCaseModal 
+        isOpen={showNewCaseModal} 
+        onClose={() => setShowNewCaseModal(false)} 
+        onSuccess={() => alert('Case registered successfully!')} 
+      />
 
       {/* Tabs */}
       <div className="tabs mb-6" style={{ overflowX: 'auto' }}>
@@ -106,7 +117,7 @@ export default function LawyerDashboard() {
               { icon: Briefcase, label: 'Active Cases', value: d.activeCases, sub: `${d.totalCases} total`, color: '#7c3aed' },
               { icon: TrendingUp, label: 'Win Rate',     value: `${Math.round(d.wonCases / (d.wonCases + d.lostCases) * 100)}%`, sub: `${d.wonCases}W / ${d.lostCases}L`, color: '#10b981' },
               { icon: DollarSign, label: 'This Month',   value: `₹${(d.monthlyEarnings / 1000).toFixed(0)}K`, sub: `₹${(unpaidFees / 1000).toFixed(0)}K pending`, color: '#0d9488' },
-              { icon: Clock, label: 'Hours (this week)', value: `${d.timeLog.reduce((a,t) => a + t.hours, 0)}h`, sub: 'Billable hours', color: '#f59e0b' },
+              { icon: Clock, label: 'Hours (this week)', value: `${(timeLogs?.length > 0 ? timeLogs : d.timeLog).reduce((a,t) => a + t.hours, 0)}h`, sub: 'Billable hours', color: '#f59e0b' },
             ].map((s, i) => (
               <div key={i} id={`lawyer-kpi-${i}`} className="stat-card">
                 <div className="stat-icon" style={{ background: `${s.color}20` }}><s.icon size={20} color={s.color} /></div>
@@ -123,7 +134,7 @@ export default function LawyerDashboard() {
               <h4 style={{ marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Calendar size={16} color="#7c3aed" /> Upcoming Hearings
               </h4>
-              {d.cases.slice(0, 4).map(c => (
+              {cases.slice(0, 4).map(c => (
                 <div key={c.id} id={`lawyer-hearing-${c.id}`} style={{ display: 'flex', gap: '0.875rem', alignItems: 'center', padding: '0.75rem', background: 'var(--bg-secondary)', borderRadius: '0.75rem', marginBottom: '0.625rem' }}>
                   <div style={{ width: 8, height: 8, borderRadius: '50%', background: priorityConfig[c.priority].color, flexShrink: 0 }} />
                   <div style={{ flex: 1, minWidth: 0 }}>
@@ -144,7 +155,7 @@ export default function LawyerDashboard() {
               <Doughnut data={verdictData} options={{ plugins: { legend: { position: 'bottom' } }, cutout: '62%' }} />
               <div style={{ textAlign: 'center', marginTop: '0.75rem' }}>
                 <span style={{ fontWeight: 800, fontSize: '1.5rem', color: '#10b981' }}>
-                  {Math.round(d.wonCases / (d.wonCases + d.lostCases) * 100)}%
+                  {(d.wonCases + d.lostCases) > 0 ? Math.round(d.wonCases / (d.wonCases + d.lostCases) * 100) : 0}%
                 </span>
                 <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Win Rate</div>
               </div>
@@ -194,7 +205,7 @@ export default function LawyerDashboard() {
                 <strong>₹{(totalFees / 1000).toFixed(0)}K</strong>
               </div>
               <div className="progress-bar">
-                <div className="progress-fill" style={{ width: `${(paidFees / totalFees) * 100}%` }} />
+                <div className="progress-fill" style={{ width: `${totalFees > 0 ? (paidFees / totalFees) * 100 : 0}%` }} />
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', marginTop: '0.375rem' }}>
                 <span style={{ color: '#10b981' }}>✓ Received: ₹{(paidFees / 1000).toFixed(0)}K</span>
@@ -221,7 +232,7 @@ export default function LawyerDashboard() {
 
           <div style={{ display: 'grid', gridTemplateColumns: selectedCase ? '1fr 1fr' : '1fr', gap: '1.5rem' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem' }}>
-              {d.cases.map(c => {
+              {cases.map(c => {
                 const { color, bg, dot } = priorityConfig[c.priority];
                 return (
                   <button key={c.id} id={`lawyer-case-${c.id}`}
@@ -339,7 +350,7 @@ export default function LawyerDashboard() {
               <Calendar size={16} color="#7c3aed" /> April 2026 — Hearing Schedule
             </h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              {d.cases.map(c => (
+              {cases.map(c => (
                 <div key={c.id} id={`cal-entry-${c.id}`} style={{ display: 'flex', gap: '1rem', alignItems: 'center', padding: '1rem', background: 'var(--bg-secondary)', borderRadius: '0.75rem', borderLeft: `4px solid ${priorityConfig[c.priority].color}` }}>
                   <div style={{ width: 52, height: 52, borderRadius: '0.75rem', background: `${priorityConfig[c.priority].color}15`, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontSize: '0.8rem', fontWeight: 800, color: priorityConfig[c.priority].color, lineHeight: 1.3, flexShrink: 0 }}>
                     {c.nextHearing.split('-').slice(1).reverse().map((v, i) => (
@@ -388,9 +399,9 @@ export default function LawyerDashboard() {
             <div className="card">
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem' }}>
                 <h4 style={{ margin: 0 }}>Time Log</h4>
-                <button id="lawyer-log-time" className="btn btn-primary btn-sm" onClick={() => alert("Feature coming soon")}><Plus size={14} /> Log Time</button>
+                <button id="lawyer-log-time" className="btn btn-primary btn-sm" onClick={() => setShowLogTimeModal(true)}><Plus size={14} /> Log Time</button>
               </div>
-              {d.timeLog.map((entry, i) => (
+              {(timeLogs?.length > 0 ? timeLogs : d.timeLog).map((entry, i) => (
                 <div key={i} style={{ padding: '0.75rem', background: 'var(--bg-secondary)', borderRadius: '0.75rem', marginBottom: '0.5rem' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.25rem' }}>
                     <strong style={{ fontSize: '0.875rem', fontFamily: 'monospace' }}>{entry.case}</strong>
@@ -467,6 +478,12 @@ export default function LawyerDashboard() {
           </div>
         </div>
       )}
+
+      <LogTimeModal 
+        isOpen={showLogTimeModal} 
+        onClose={() => setShowLogTimeModal(false)} 
+        onSuccess={() => alert('Time logged successfully!')} 
+      />
     </div>
   );
 }

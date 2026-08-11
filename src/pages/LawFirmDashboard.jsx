@@ -7,6 +7,8 @@ import {
   BarChart2, PieChart, Search, Filter, Download, Send
 } from 'lucide-react';
 import { lawFirmData } from '../data/dashboard_data';
+import { useAuth } from '../context/AuthContext';
+import { useGlobalState } from '../context/GlobalStateContext';
 import { Bar, Doughnut } from 'react-chartjs-2';
 import { Chart, ArcElement, Tooltip, Legend, CategoryScale, LinearScale, BarElement } from 'chart.js';
 
@@ -21,8 +23,15 @@ const statusConfig = {
 const tabs = ['Overview', 'Cases & Hearings', 'Clients', 'Team', 'Billing', 'Documents'];
 
 export default function LawFirmDashboard() {
+  const { user } = useAuth();
+  const { cases, timeLogs } = useGlobalState();
   const [active, setActive] = useState('Overview');
   const d = lawFirmData;
+  
+  const totalRevenue = timeLogs.reduce((acc, log) => acc + log.billing, 0) || 0;
+  const activeCasesCount = cases.length;
+  const upcomingHearingsList = cases.filter(c => c.nextHearing && c.nextHearing !== 'Not Scheduled');
+  
   const revenueGrowth = ((d.revenue.thisMonth - d.revenue.lastMonth) / d.revenue.lastMonth * 100).toFixed(1);
 
   const barData = {
@@ -52,12 +61,11 @@ export default function LawFirmDashboard() {
           ⚖️
         </div>
         <div style={{ flex: 1 }}>
-          <h1 style={{ fontSize: '1.5rem', margin: 0 }}>{d.name}</h1>
+          <h1 style={{ fontSize: '1.5rem', margin: 0 }}>{user?.name || d.name}</h1>
           <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.375rem', flexWrap: 'wrap' }}>
             <span className="badge badge-primary">Law Firm</span>
-            <span className="badge badge-gray">Reg: {d.regNo}</span>
-            <span className="badge badge-gray">{d.location}</span>
-            <span className="badge badge-success">Est. {d.founded}</span>
+            <span className="badge badge-gray">Reg: {user?.firmRegNumber || d.regNo}</span>
+            <span className="badge badge-gray">{user?.location || d.location}</span>
           </div>
         </div>
         <div style={{ display: 'flex', gap: '0.625rem' }}>
@@ -88,10 +96,10 @@ export default function LawFirmDashboard() {
           {/* KPI Cards */}
           <div className="grid-4 mb-6">
             {[
-              { icon: Briefcase, label: 'Active Cases', value: d.activeCases, sub: `${d.totalCases} total`, color: '#0d9488' },
+              { icon: Briefcase, label: 'Active Cases', value: activeCasesCount, sub: `${cases.length} total`, color: '#0d9488' },
               { icon: Users, label: 'Team Members', value: d.totalLawyers, sub: `${d.clients.length} clients`, color: '#7c3aed' },
-              { icon: DollarSign, label: 'This Month Revenue', value: `₹${(d.revenue.thisMonth / 100000).toFixed(1)}L`, sub: revenueGrowth > 0 ? `+${revenueGrowth}% vs last month` : `${revenueGrowth}% vs last month`, color: '#10b981', trend: revenueGrowth },
-              { icon: Clock, label: 'Upcoming Hearings', value: d.upcomingHearings.length, sub: 'Next 7 days', color: '#f59e0b' },
+              { icon: DollarSign, label: 'Total Revenue', value: `₹${(totalRevenue / 1000).toFixed(1)}K`, sub: 'From Time Logs', color: '#10b981', trend: 1 },
+              { icon: Clock, label: 'Upcoming Hearings', value: upcomingHearingsList.length, sub: 'Scheduled', color: '#f59e0b' },
             ].map((s, i) => (
               <div key={i} id={`firm-kpi-${i}`} className="stat-card">
                 <div className="stat-icon" style={{ background: `${s.color}20` }}><s.icon size={20} color={s.color} /></div>
@@ -128,17 +136,17 @@ export default function LawFirmDashboard() {
               <button className="btn btn-ghost btn-sm" onClick={() => alert("Feature coming soon")}>View All <ChevronRight size={14} /></button>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              {d.upcomingHearings.map(h => (
+              {(upcomingHearingsList.length > 0 ? upcomingHearingsList : d.upcomingHearings).map(h => (
                 <div key={h.id} id={`firm-hearing-${h.id}`} style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '0.875rem', background: 'var(--bg-secondary)', borderRadius: '0.75rem', flexWrap: 'wrap' }}>
                   <div style={{ width: 44, height: 44, borderRadius: '0.75rem', background: 'linear-gradient(135deg, #0d9488, #14b8a6)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: '0.7rem', fontWeight: 800, textAlign: 'center', lineHeight: 1.2, flexShrink: 0 }}>
-                    {new Date(h.date).getDate()}<br />{new Date(h.date).toLocaleString('en', { month: 'short' })}
+                    {h.date ? new Date(h.date).getDate() : 'TBD'}<br />{h.date ? new Date(h.date).toLocaleString('en', { month: 'short' }) : '...'}
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontWeight: 700, fontSize: '0.875rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{h.case}</div>
-                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{h.court} • {h.time}</div>
+                    <div style={{ fontWeight: 700, fontSize: '0.875rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{h.case || h.title}</div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{h.court} • {h.time || '10:30 AM'}</div>
                   </div>
                   <span className="badge badge-primary" style={{ fontSize: '0.65rem', flexShrink: 0 }}>{h.type}</span>
-                  <span style={{ fontSize: '0.78rem', color: 'var(--teal-600)', fontWeight: 600, flexShrink: 0 }}>{h.lawyer.split('.').pop().trim().split(' ')[0]}</span>
+                  <span style={{ fontSize: '0.78rem', color: 'var(--teal-600)', fontWeight: 600, flexShrink: 0 }}>{h.lawyerId ? 'Lawyer Assigned' : 'Unassigned'}</span>
                 </div>
               ))}
             </div>
@@ -168,18 +176,20 @@ export default function LawFirmDashboard() {
                 </tr>
               </thead>
               <tbody>
-                {d.upcomingHearings.map((h, i) => (
+                {(cases.length > 0 ? cases : d.upcomingHearings).map((h, i) => (
                   <tr key={h.id} style={{ borderBottom: '1px solid var(--border-light)' }}>
                     <td style={{ padding: '0.875rem' }}>
-                      <div style={{ fontWeight: 600 }}>{h.case}</div>
+                      <div style={{ fontWeight: 600 }}>{h.title || h.case}</div>
                     </td>
-                    <td style={{ padding: '0.875rem', color: 'var(--text-muted)' }}>{d.clients[i % d.clients.length]?.name || '—'}</td>
+                    <td style={{ padding: '0.875rem', color: 'var(--text-muted)' }}>{h.clientEmail || (d.clients[i % d.clients.length]?.name) || '—'}</td>
                     <td style={{ padding: '0.875rem', color: 'var(--text-muted)', fontSize: '0.8rem' }}>{h.court}</td>
                     <td style={{ padding: '0.875rem' }}><span className="badge badge-primary" style={{ fontSize: '0.65rem' }}>{h.type}</span></td>
-                    <td style={{ padding: '0.875rem', color: 'var(--teal-600)', fontWeight: 600, fontFamily: 'monospace', fontSize: '0.8rem' }}>{h.date}</td>
-                    <td style={{ padding: '0.875rem', fontSize: '0.8rem' }}>{h.lawyer.split('.').pop().trim()}</td>
+                    <td style={{ padding: '0.875rem', color: 'var(--teal-600)', fontWeight: 600, fontFamily: 'monospace', fontSize: '0.8rem' }}>{h.nextHearing || h.date || 'Not Scheduled'}</td>
+                    <td style={{ padding: '0.875rem', fontSize: '0.8rem' }}>{h.lawyerId ? 'Lawyer Assigned' : (h.lawyer ? h.lawyer.split('.').pop().trim() : 'Unassigned')}</td>
                     <td style={{ padding: '0.875rem' }}>
-                      <span className={`badge ${i < 2 ? 'badge-danger' : i < 4 ? 'badge-warning' : 'badge-gray'}`} style={{ fontSize: '0.65rem' }}>{i < 2 ? '🔴 High' : i < 4 ? '🟡 Med' : '🟢 Low'}</span>
+                      <span className={`badge ${h.priority === 'high' || i < 2 ? 'badge-danger' : h.priority === 'medium' || i < 4 ? 'badge-warning' : 'badge-gray'}`} style={{ fontSize: '0.65rem' }}>
+                        {h.priority === 'high' || i < 2 ? '🔴 High' : h.priority === 'medium' || i < 4 ? '🟡 Med' : '🟢 Low'}
+                      </span>
                     </td>
                   </tr>
                 ))}
@@ -265,7 +275,7 @@ export default function LawFirmDashboard() {
         <div className="animate-fadeIn">
           <div className="grid-3 mb-6">
             {[
-              { label: 'This Month', value: `₹${(d.revenue.thisMonth / 100000).toFixed(2)}L`, color: '#0d9488', sub: 'Billed' },
+              { label: 'Total Billed', value: `₹${(totalRevenue / 1000).toFixed(1)}K`, color: '#0d9488', sub: 'From all lawyers' },
               { label: 'Outstanding', value: `₹${(d.clients.reduce((a, c) => a + c.outstanding, 0) / 100000).toFixed(2)}L`, color: '#f59e0b', sub: 'Pending payment' },
               { label: 'Overdue', value: '₹95K', color: '#ef4444', sub: 'Immediate action needed' },
             ].map((s, i) => (
