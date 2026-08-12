@@ -23,14 +23,18 @@ const statusConfig = {
 const tabs = ['Overview', 'Cases & Hearings', 'Clients', 'Team', 'Billing', 'Documents'];
 
 export default function LawFirmDashboard() {
-  const { user } = useAuth();
-  const { cases, timeLogs } = useGlobalState();
+  const { user, isFirebase } = useAuth();
+  const { cases, timeLogs, clients } = useGlobalState();
   const [active, setActive] = useState('Overview');
   const d = lawFirmData;
   
   const totalRevenue = timeLogs.reduce((acc, log) => acc + log.billing, 0) || 0;
   const activeCasesCount = cases.length;
   const upcomingHearingsList = cases.filter(c => c.nextHearing && c.nextHearing !== 'Not Scheduled');
+
+  const hearings = isFirebase ? cases.filter(c => c.nextHearing && c.nextHearing !== 'Not Scheduled') : (upcomingHearingsList.length > 0 ? upcomingHearingsList : d.upcomingHearings);
+  const firmCases = isFirebase ? cases : (cases.length > 0 ? cases : d.upcomingHearings);
+  const firmClients = isFirebase ? clients : d.clients;
   
   const revenueGrowth = ((d.revenue.thisMonth - d.revenue.lastMonth) / d.revenue.lastMonth * 100).toFixed(1);
 
@@ -136,19 +140,25 @@ export default function LawFirmDashboard() {
               <button className="btn btn-ghost btn-sm" onClick={() => alert("Feature coming soon")}>View All <ChevronRight size={14} /></button>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              {(upcomingHearingsList.length > 0 ? upcomingHearingsList : d.upcomingHearings).map(h => (
-                <div key={h.id} id={`firm-hearing-${h.id}`} style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '0.875rem', background: 'var(--bg-secondary)', borderRadius: '0.75rem', flexWrap: 'wrap' }}>
-                  <div style={{ width: 44, height: 44, borderRadius: '0.75rem', background: 'linear-gradient(135deg, #0d9488, #14b8a6)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: '0.7rem', fontWeight: 800, textAlign: 'center', lineHeight: 1.2, flexShrink: 0 }}>
-                    {h.date ? new Date(h.date).getDate() : 'TBD'}<br />{h.date ? new Date(h.date).toLocaleString('en', { month: 'short' }) : '...'}
-                  </div>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontWeight: 700, fontSize: '0.875rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{h.case || h.title}</div>
-                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{h.court} • {h.time || '10:30 AM'}</div>
-                  </div>
-                  <span className="badge badge-primary" style={{ fontSize: '0.65rem', flexShrink: 0 }}>{h.type}</span>
-                  <span style={{ fontSize: '0.78rem', color: 'var(--teal-600)', fontWeight: 600, flexShrink: 0 }}>{h.lawyerId ? 'Lawyer Assigned' : 'Unassigned'}</span>
+              {hearings.length === 0 ? (
+                <div style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-muted)' }}>
+                  No upcoming hearings scheduled.
                 </div>
-              ))}
+              ) : (
+                hearings.map(h => (
+                  <div key={h.id || h.srNo} id={`firm-hearing-${h.id || h.srNo}`} style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '0.875rem', background: 'var(--bg-secondary)', borderRadius: '0.75rem', flexWrap: 'wrap' }}>
+                    <div style={{ width: 44, height: 44, borderRadius: '0.75rem', background: 'linear-gradient(135deg, #0d9488, #14b8a6)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: '0.7rem', fontWeight: 800, textAlign: 'center', lineHeight: 1.2, flexShrink: 0 }}>
+                      {h.date || h.nextHearing ? new Date(h.date || h.nextHearing).getDate() : 'TBD'}<br />{h.date || h.nextHearing ? new Date(h.date || h.nextHearing).toLocaleString('en', { month: 'short' }) : '...'}
+                    </div>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ fontWeight: 700, fontSize: '0.875rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{h.case || h.title}</div>
+                      <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{h.court} • {h.time || '10:30 AM'}</div>
+                    </div>
+                    <span className="badge badge-primary" style={{ fontSize: '0.65rem', flexShrink: 0 }}>{h.type}</span>
+                    <span style={{ fontSize: '0.78rem', color: 'var(--teal-600)', fontWeight: 600, flexShrink: 0 }}>{h.lawyerId || h.lawyer ? 'Lawyer Assigned' : 'Unassigned'}</span>
+                  </div>
+                ))
+              )}
             </div>
           </div>
         </div>
@@ -176,23 +186,31 @@ export default function LawFirmDashboard() {
                 </tr>
               </thead>
               <tbody>
-                {(cases.length > 0 ? cases : d.upcomingHearings).map((h, i) => (
-                  <tr key={h.id} style={{ borderBottom: '1px solid var(--border-light)' }}>
-                    <td style={{ padding: '0.875rem' }}>
-                      <div style={{ fontWeight: 600 }}>{h.title || h.case}</div>
-                    </td>
-                    <td style={{ padding: '0.875rem', color: 'var(--text-muted)' }}>{h.clientEmail || (d.clients[i % d.clients.length]?.name) || '—'}</td>
-                    <td style={{ padding: '0.875rem', color: 'var(--text-muted)', fontSize: '0.8rem' }}>{h.court}</td>
-                    <td style={{ padding: '0.875rem' }}><span className="badge badge-primary" style={{ fontSize: '0.65rem' }}>{h.type}</span></td>
-                    <td style={{ padding: '0.875rem', color: 'var(--teal-600)', fontWeight: 600, fontFamily: 'monospace', fontSize: '0.8rem' }}>{h.nextHearing || h.date || 'Not Scheduled'}</td>
-                    <td style={{ padding: '0.875rem', fontSize: '0.8rem' }}>{h.lawyerId ? 'Lawyer Assigned' : (h.lawyer ? h.lawyer.split('.').pop().trim() : 'Unassigned')}</td>
-                    <td style={{ padding: '0.875rem' }}>
-                      <span className={`badge ${h.priority === 'high' || i < 2 ? 'badge-danger' : h.priority === 'medium' || i < 4 ? 'badge-warning' : 'badge-gray'}`} style={{ fontSize: '0.65rem' }}>
-                        {h.priority === 'high' || i < 2 ? '🔴 High' : h.priority === 'medium' || i < 4 ? '🟡 Med' : '🟢 Low'}
-                      </span>
+                {firmCases.length === 0 ? (
+                  <tr>
+                    <td colSpan="7" style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
+                      No active cases found.
                     </td>
                   </tr>
-                ))}
+                ) : (
+                  firmCases.map((h, i) => (
+                    <tr key={h.id || h.srNo} style={{ borderBottom: '1px solid var(--border-light)' }}>
+                      <td style={{ padding: '0.875rem' }}>
+                        <div style={{ fontWeight: 600 }}>{h.title || h.case}</div>
+                      </td>
+                      <td style={{ padding: '0.875rem', color: 'var(--text-muted)' }}>{h.clientEmail || (d.clients[i % d.clients.length]?.name) || '—'}</td>
+                      <td style={{ padding: '0.875rem', color: 'var(--text-muted)', fontSize: '0.8rem' }}>{h.court}</td>
+                      <td style={{ padding: '0.875rem' }}><span className="badge badge-primary" style={{ fontSize: '0.65rem' }}>{h.type}</span></td>
+                      <td style={{ padding: '0.875rem', color: 'var(--teal-600)', fontWeight: 600, fontFamily: 'monospace', fontSize: '0.8rem' }}>{h.nextHearing || h.date || 'Not Scheduled'}</td>
+                      <td style={{ padding: '0.875rem', fontSize: '0.8rem' }}>{h.lawyerId ? 'Lawyer Assigned' : (h.lawyer ? h.lawyer.split('.').pop().trim() : 'Unassigned')}</td>
+                      <td style={{ padding: '0.875rem' }}>
+                        <span className={`badge ${h.priority === 'high' || i < 2 ? 'badge-danger' : h.priority === 'medium' || i < 4 ? 'badge-warning' : 'badge-gray'}`} style={{ fontSize: '0.65rem' }}>
+                          {h.priority === 'high' || i < 2 ? '🔴 High' : h.priority === 'medium' || i < 4 ? '🟡 Med' : '🟢 Low'}
+                        </span>
+                      </td>
+                    </tr>
+                  ))
+                )}
               </tbody>
             </table>
           </div>
@@ -203,35 +221,42 @@ export default function LawFirmDashboard() {
       {active === 'Clients' && (
         <div className="animate-fadeIn">
           <div className="grid-auto" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
-            {d.clients.map(client => (
-              <div key={client.id} id={`firm-client-${client.id}`} className="card">
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.875rem', marginBottom: '1rem' }}>
-                  <div style={{ width: 44, height: 44, borderRadius: '50%', background: client.type === 'Corporate' ? 'linear-gradient(135deg, #1d4ed8, #3b82f6)' : client.type === 'Government' ? 'linear-gradient(135deg, #0d9488, #14b8a6)' : 'linear-gradient(135deg, #7c3aed, #a78bfa)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '0.875rem', flexShrink: 0 }}>
-                    {client.name.split(' ').map(w => w[0]).slice(0, 2).join('')}
-                  </div>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontWeight: 700, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{client.name}</div>
-                    <span className={`badge ${client.type === 'Corporate' ? 'badge-info' : client.type === 'Government' ? 'badge-success' : 'badge-gray'}`} style={{ fontSize: '0.6rem' }}>{client.type}</span>
-                  </div>
-                  <span className={`badge ${client.status === 'Active' ? 'badge-success' : 'badge-gray'}`} style={{ fontSize: '0.6rem' }}>{client.status}</span>
-                </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginBottom: '1rem' }}>
-                  <div style={{ background: 'var(--bg-secondary)', borderRadius: '0.625rem', padding: '0.625rem', textAlign: 'center' }}>
-                    <div style={{ fontWeight: 800, color: '#0d9488', fontSize: '1.25rem' }}>{client.cases}</div>
-                    <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Cases</div>
-                  </div>
-                  <div style={{ background: 'var(--bg-secondary)', borderRadius: '0.625rem', padding: '0.625rem', textAlign: 'center' }}>
-                    <div style={{ fontWeight: 800, color: client.outstanding > 0 ? '#ef4444' : '#10b981', fontSize: '1rem' }}>₹{(client.outstanding / 1000).toFixed(0)}K</div>
-                    <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Outstanding</div>
-                  </div>
-                </div>
-                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: '0.875rem' }}>Client since: <strong>{client.since}</strong></div>
-                <div style={{ display: 'flex', gap: '0.5rem' }}>
-                  <button className="btn btn-primary btn-sm" style={{ flex: 1, justifyContent: 'center' }} onClick={() => alert("Feature coming soon")}><Mail size={12} /> Contact</button>
-                  <button className="btn btn-secondary btn-sm" style={{ flex: 1, justifyContent: 'center' }} onClick={() => alert("Feature coming soon")}><FileText size={12} /> New Invoice</button>
-                </div>
+            {firmClients.length === 0 ? (
+              <div className="card text-center" style={{ padding: '2rem', gridColumn: 'span 3', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem' }}>
+                <Users size={32} color="var(--text-muted)" />
+                <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.85rem' }}>No clients registered.</p>
               </div>
-            ))}
+            ) : (
+              firmClients.map(client => (
+                <div key={client.id} id={`firm-client-${client.id}`} className="card">
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.875rem', marginBottom: '1rem' }}>
+                    <div style={{ width: 44, height: 44, borderRadius: '50%', background: client.type === 'Corporate' ? 'linear-gradient(135deg, #1d4ed8, #3b82f6)' : client.type === 'Government' ? 'linear-gradient(135deg, #0d9488, #14b8a6)' : 'linear-gradient(135deg, #7c3aed, #a78bfa)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '0.875rem', flexShrink: 0 }}>
+                      {(client.name || '').split(' ').map(w => w[0]).slice(0, 2).join('')}
+                    </div>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ fontWeight: 700, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{client.name}</div>
+                      <span className={`badge ${client.type === 'Corporate' ? 'badge-info' : client.type === 'Government' ? 'badge-success' : 'badge-gray'}`} style={{ fontSize: '0.6rem' }}>{client.type}</span>
+                    </div>
+                    <span className={`badge ${client.status === 'Active' ? 'badge-success' : 'badge-gray'}`} style={{ fontSize: '0.6rem' }}>{client.status}</span>
+                  </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginBottom: '1rem' }}>
+                    <div style={{ background: 'var(--bg-secondary)', borderRadius: '0.625rem', padding: '0.625rem', textAlign: 'center' }}>
+                      <div style={{ fontWeight: 800, color: '#0d9488', fontSize: '1.25rem' }}>{client.cases || 0}</div>
+                      <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Cases</div>
+                    </div>
+                    <div style={{ background: 'var(--bg-secondary)', borderRadius: '0.625rem', padding: '0.625rem', textAlign: 'center' }}>
+                      <div style={{ fontWeight: 800, color: (client.outstanding || 0) > 0 ? '#ef4444' : '#10b981', fontSize: '1rem' }}>₹{((client.outstanding || 0) / 1000).toFixed(0)}K</div>
+                      <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Outstanding</div>
+                    </div>
+                  </div>
+                  <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: '0.875rem' }}>Client since: <strong>{client.since || '2025'}</strong></div>
+                  <div style={{ display: 'flex', gap: '0.5rem' }}>
+                    <button className="btn btn-primary btn-sm" style={{ flex: 1, justifyContent: 'center' }} onClick={() => alert("Feature coming soon")}><Mail size={12} /> Contact</button>
+                    <button className="btn btn-secondary btn-sm" style={{ flex: 1, justifyContent: 'center' }} onClick={() => alert("Feature coming soon")}><FileText size={12} /> New Invoice</button>
+                  </div>
+                </div>
+              ))
+            )}
           </div>
         </div>
       )}

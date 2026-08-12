@@ -21,7 +21,7 @@ const statusStyle = {
 };
 
 export default function CourtDashboard() {
-  const { user } = useAuth();
+  const { user, isFirebase } = useAuth();
   const { cases, updateCaseStatus } = useGlobalState();
   const [tab, setTab] = useState('Cause List');
   const [orderForm, setOrderForm] = useState({ caseId: '', orderType: '', orderText: '', nextDate: '', bail: '' });
@@ -30,6 +30,9 @@ export default function CourtDashboard() {
   const [search, setSearch] = useState('');
   const upd = (k, v) => setOrderForm(f => ({ ...f, [k]: v }));
   const d = courtData;
+
+  const causeList = isFirebase ? filteredCauseList : (filteredCauseList.length > 0 ? filteredCauseList : d.causeList);
+  const registry = isFirebase ? cases : d.caseRegistry;
 
   const todayHearingsList = cases.filter(c => c.nextHearing === new Date().toISOString().split('T')[0]);
   
@@ -150,33 +153,41 @@ export default function CourtDashboard() {
                 </tr>
               </thead>
               <tbody>
-                {(filteredCauseList.length > 0 ? filteredCauseList : d.causeList).map((item, i) => {
-                  const statusVal = item.status || 'Active';
-                  const s = statusStyle[statusVal] || statusStyle.Awaited;
-                  return (
-                    <tr key={item.id || item.srNo} style={{ borderBottom: '1px solid var(--border-light)', background: i % 2 === 0 ? 'transparent' : 'rgba(13,148,136,0.02)' }}>
-                      <td style={{ padding: '0.875rem 0.75rem', fontWeight: 700, color: '#b45309' }}>{item.srNo || (i + 1)}</td>
-                      <td style={{ padding: '0.875rem 0.75rem', fontFamily: 'monospace', fontSize: '0.8rem', color: 'var(--teal-600)', fontWeight: 600 }}>{item.id || item.caseNo}</td>
-                      <td style={{ padding: '0.875rem 0.75rem', fontWeight: 600, maxWidth: 200 }}>
-                        <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.title}</div>
-                      </td>
-                      <td style={{ padding: '0.875rem 0.75rem' }}>
-                        <span className="badge badge-primary" style={{ fontSize: '0.65rem' }}>{item.type}</span>
-                      </td>
-                      <td style={{ padding: '0.875rem 0.75rem', fontWeight: 700, fontFamily: 'monospace', fontSize: '0.8rem', color: '#b45309' }}>{item.time || '10:30 AM'}</td>
-                      <td style={{ padding: '0.875rem 0.75rem' }}>
-                        <span style={{ fontSize: '0.72rem', background: 'rgba(13,148,136,0.1)', color: 'var(--teal-600)', padding: '0.15rem 0.5rem', borderRadius: '0.375rem', fontWeight: 600 }}>{item.stage}</span>
-                      </td>
-                      <td style={{ padding: '0.875rem 0.75rem', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                        <div>{item.clientEmail || (item.counsel ? item.counsel[0] : 'Party A')}</div>
-                        <div style={{ color: 'var(--color-danger)' }}>vs {item.lawyerId ? 'Lawyer Assigned' : (item.counsel ? item.counsel[1] : 'Party B')}</div>
-                      </td>
-                      <td style={{ padding: '0.875rem 0.75rem' }}>
-                        <span style={{ fontWeight: 700, fontSize: '0.75rem', color: s.color, background: s.bg, padding: '0.2rem 0.625rem', borderRadius: '1rem' }}>{statusVal}</span>
-                      </td>
-                    </tr>
-                  );
-                })}
+                {causeList.length === 0 ? (
+                  <tr>
+                    <td colSpan="8" style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
+                      No hearings scheduled for today.
+                    </td>
+                  </tr>
+                ) : (
+                  causeList.map((item, i) => {
+                    const statusVal = item.status || 'Active';
+                    const s = statusStyle[statusVal] || statusStyle.Awaited;
+                    return (
+                      <tr key={item.id || item.srNo || item.caseNo} style={{ borderBottom: '1px solid var(--border-light)', background: i % 2 === 0 ? 'transparent' : 'rgba(13,148,136,0.02)' }}>
+                        <td style={{ padding: '0.875rem 0.75rem', fontWeight: 700, color: '#b45309' }}>{item.srNo || (i + 1)}</td>
+                        <td style={{ padding: '0.875rem 0.75rem', fontFamily: 'monospace', fontSize: '0.8rem', color: 'var(--teal-600)', fontWeight: 600 }}>{item.id || item.caseNo}</td>
+                        <td style={{ padding: '0.875rem 0.75rem', fontWeight: 600, maxWidth: 200 }}>
+                          <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.title}</div>
+                        </td>
+                        <td style={{ padding: '0.875rem 0.75rem' }}>
+                          <span className="badge badge-primary" style={{ fontSize: '0.65rem' }}>{item.type}</span>
+                        </td>
+                        <td style={{ padding: '0.875rem 0.75rem', fontWeight: 700, fontFamily: 'monospace', fontSize: '0.8rem', color: '#b45309' }}>{item.time || '10:30 AM'}</td>
+                        <td style={{ padding: '0.875rem 0.75rem' }}>
+                          <span style={{ fontSize: '0.72rem', background: 'rgba(13,148,136,0.1)', color: 'var(--teal-600)', padding: '0.15rem 0.5rem', borderRadius: '0.375rem', fontWeight: 600 }}>{item.stage}</span>
+                        </td>
+                        <td style={{ padding: '0.875rem 0.75rem', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                          <div>{item.clientEmail || (item.counsel ? item.counsel[0] : 'Party A')}</div>
+                          <div style={{ color: 'var(--color-danger)' }}>vs {item.lawyerId ? 'Lawyer Assigned' : (item.counsel ? item.counsel[1] : 'Party B')}</div>
+                        </td>
+                        <td style={{ padding: '0.875rem 0.75rem' }}>
+                          <span style={{ fontWeight: 700, fontSize: '0.75rem', color: s.color, background: s.bg, padding: '0.2rem 0.625rem', borderRadius: '1rem' }}>{statusVal}</span>
+                        </td>
+                      </tr>
+                    );
+                  })
+                )}
               </tbody>
             </table>
           </div>
@@ -206,21 +217,29 @@ export default function CourtDashboard() {
                 </tr>
               </thead>
               <tbody>
-                {d.caseRegistry.map((c, i) => (
-                  <tr key={c.caseNo} style={{ borderBottom: '1px solid var(--border-light)', background: i % 2 === 0 ? 'transparent' : 'rgba(13,148,136,0.02)' }}>
-                    <td style={{ padding: '0.875rem 0.75rem', fontFamily: 'monospace', fontSize: '0.8rem', color: 'var(--teal-600)', fontWeight: 700 }}>{c.caseNo}</td>
-                    <td style={{ padding: '0.875rem 0.75rem', fontWeight: 600, maxWidth: 180 }}>
-                      <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.title}</div>
+                {registry.length === 0 ? (
+                  <tr>
+                    <td colSpan="9" style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
+                      No cases registered in the court system.
                     </td>
-                    <td style={{ padding: '0.875rem 0.75rem', fontSize: '0.78rem', color: 'var(--text-muted)' }}>{c.filed}</td>
-                    <td style={{ padding: '0.875rem 0.75rem' }}><span className="badge badge-primary" style={{ fontSize: '0.65rem' }}>{c.type}</span></td>
-                    <td style={{ padding: '0.875rem 0.75rem' }}><span style={{ fontSize: '0.72rem', background: 'rgba(13,148,136,0.1)', color: 'var(--teal-600)', padding: '0.15rem 0.5rem', borderRadius: '0.375rem', fontWeight: 600 }}>{c.stage}</span></td>
-                    <td style={{ padding: '0.875rem 0.75rem', fontSize: '0.8rem' }}>{c.accused}</td>
-                    <td style={{ padding: '0.875rem 0.75rem' }}><span className="badge badge-gray" style={{ fontSize: '0.6rem' }}>{c.sections}</span></td>
-                    <td style={{ padding: '0.875rem 0.75rem', fontSize: '0.78rem', color: 'var(--text-muted)' }}>{c.lastDate}</td>
-                    <td style={{ padding: '0.875rem 0.75rem', fontWeight: 700, color: '#b45309', fontFamily: 'monospace', fontSize: '0.8rem' }}>{c.nextDate}</td>
                   </tr>
-                ))}
+                ) : (
+                  registry.map((c, i) => (
+                    <tr key={c.caseNo || c.id} style={{ borderBottom: '1px solid var(--border-light)', background: i % 2 === 0 ? 'transparent' : 'rgba(13,148,136,0.02)' }}>
+                      <td style={{ padding: '0.875rem 0.75rem', fontFamily: 'monospace', fontSize: '0.8rem', color: 'var(--teal-600)', fontWeight: 700 }}>{c.caseNo || c.id}</td>
+                      <td style={{ padding: '0.875rem 0.75rem', fontWeight: 600, maxWidth: 180 }}>
+                        <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.title}</div>
+                      </td>
+                      <td style={{ padding: '0.875rem 0.75rem', fontSize: '0.78rem', color: 'var(--text-muted)' }}>{c.filed || '2026-08-12'}</td>
+                      <td style={{ padding: '0.875rem 0.75rem' }}><span className="badge badge-primary" style={{ fontSize: '0.65rem' }}>{c.type}</span></td>
+                      <td style={{ padding: '0.875rem 0.75rem' }}><span style={{ fontSize: '0.72rem', background: 'rgba(13,148,136,0.1)', color: 'var(--teal-600)', padding: '0.15rem 0.5rem', borderRadius: '0.375rem', fontWeight: 600 }}>{c.stage}</span></td>
+                      <td style={{ padding: '0.875rem 0.75rem', fontSize: '0.8rem' }}>{c.accused || c.client || 'Unknown'}</td>
+                      <td style={{ padding: '0.875rem 0.75rem' }}><span className="badge badge-gray" style={{ fontSize: '0.6rem' }}>{Array.isArray(c.sections) ? c.sections.join(', ') : (c.sections || 'N/A')}</span></td>
+                      <td style={{ padding: '0.875rem 0.75rem', fontSize: '0.78rem', color: 'var(--text-muted)' }}>{c.lastDate || 'N/A'}</td>
+                      <td style={{ padding: '0.875rem 0.75rem', fontWeight: 700, fontFamily: 'monospace', fontSize: '0.8rem', color: '#b45309' }}>{c.nextHearing}</td>
+                    </tr>
+                  ))
+                )}
               </tbody>
             </table>
           </div>

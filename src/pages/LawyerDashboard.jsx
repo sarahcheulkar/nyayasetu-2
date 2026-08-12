@@ -35,8 +35,8 @@ const stageColors = {
 };
 
 export default function LawyerDashboard() {
-  const { user } = useAuth();
-  const { cases, clients, timeLogs } = useGlobalState();
+  const { user, isFirebase } = useAuth();
+  const { cases, clients, timeLogs, tasks } = useGlobalState();
   const [tab, setTab] = useState('My Dashboard');
   const [tasksDone, setTasksDone] = useState([]);
   const [selectedCase, setSelectedCase] = useState(null);
@@ -44,32 +44,49 @@ export default function LawyerDashboard() {
   const [showLogTimeModal, setShowLogTimeModal] = useState(false);
   const d = myLawyerData;
 
+  const activeCasesCount = isFirebase ? cases.filter(c => c.status !== 'Disposed').length : d.activeCases;
+  const totalCasesCount = isFirebase ? cases.length : d.totalCases;
+  const wonCount = isFirebase ? cases.filter(c => c.status === 'Disposed' && c.verdict === 'Won').length : d.wonCases;
+  const lostCount = isFirebase ? cases.filter(c => c.status === 'Disposed' && c.verdict === 'Lost').length : d.lostCases;
+  const pendingCount = isFirebase ? cases.filter(c => c.status !== 'Disposed').length : d.pendingCases;
+  const earningsThisMonth = isFirebase ? timeLogs.reduce((a, t) => a + t.billing, 0) : d.monthlyEarnings;
+  
+  const totalFees = cases.reduce((a, c) => a + c.fee, 0);
+  const paidFees = cases.reduce((a, c) => a + c.paid, 0);
+  const unpaidFees = totalFees - paidFees;
+  const unpaidFeesCount = isFirebase ? unpaidFees : (totalFees - paidFees);
+
+  const billableHours = isFirebase 
+    ? timeLogs.reduce((a, t) => a + t.hours, 0)
+    : (timeLogs?.length > 0 ? timeLogs : d.timeLog).reduce((a, t) => a + t.hours, 0);
+
+  const upcomingHearings = isFirebase ? cases.filter(c => c.nextHearing && c.nextHearing !== 'Not Scheduled') : (cases.length > 0 ? cases : d.cases);
+  const upcomingTasks = isFirebase ? tasks : d.upcomingTasks;
+  const clientList = isFirebase ? clients : d.clients;
+  const timeLogEntries = isFirebase ? timeLogs : (timeLogs?.length > 0 ? timeLogs : d.timeLog);
+  const feeStatusCases = isFirebase ? cases : d.cases;
+
   const toggleTask = (id) =>
     setTasksDone(t => t.includes(id) ? t.filter(x => x !== id) : [...t, id]);
 
   const verdictData = {
     labels: ['Won', 'Lost', 'Pending'],
     datasets: [{
-      data: [d.wonCases, d.lostCases, d.pendingCases],
+      data: [wonCount, lostCount, pendingCount],
       backgroundColor: ['#10b981', '#ef4444', '#f59e0b'],
       borderWidth: 0,
     }]
   };
 
   const feeData = {
-    labels: (timeLogs?.length > 0 ? timeLogs : d.timeLog).map(t => t.date.slice(5)),
+    labels: timeLogEntries.map(t => String(t.date || '').slice(5)),
     datasets: [{
       label: 'Billing (₹)',
-      data: (timeLogs?.length > 0 ? timeLogs : d.timeLog).map(t => t.billing),
+      data: timeLogEntries.map(t => t.billing),
       backgroundColor: '#0d9488',
       borderRadius: 6,
     }]
   };
-
-  const totalFees = cases.reduce((a, c) => a + c.fee, 0);
-  const paidFees = cases.reduce((a, c) => a + c.paid, 0);
-  const unpaidFees = totalFees - paidFees;
-
   return (
     <div className="page-container animate-fadeIn">
       {/* Lawyer Header */}
@@ -114,10 +131,10 @@ export default function LawyerDashboard() {
           {/* KPIs */}
           <div className="grid-4 mb-6">
             {[
-              { icon: Briefcase, label: 'Active Cases', value: d.activeCases, sub: `${d.totalCases} total`, color: '#7c3aed' },
-              { icon: TrendingUp, label: 'Win Rate',     value: `${Math.round(d.wonCases / (d.wonCases + d.lostCases) * 100)}%`, sub: `${d.wonCases}W / ${d.lostCases}L`, color: '#10b981' },
-              { icon: DollarSign, label: 'This Month',   value: `₹${(d.monthlyEarnings / 1000).toFixed(0)}K`, sub: `₹${(unpaidFees / 1000).toFixed(0)}K pending`, color: '#0d9488' },
-              { icon: Clock, label: 'Hours (this week)', value: `${(timeLogs?.length > 0 ? timeLogs : d.timeLog).reduce((a,t) => a + t.hours, 0)}h`, sub: 'Billable hours', color: '#f59e0b' },
+              { icon: Briefcase, label: 'Active Cases', value: activeCasesCount, sub: `${totalCasesCount} total`, color: '#7c3aed' },
+              { icon: TrendingUp, label: 'Win Rate',     value: winRatePercent, sub: `${wonCount}W / ${lostCount}L`, color: '#10b981' },
+              { icon: DollarSign, label: 'This Month',   value: `₹${(earningsThisMonth / 1000).toFixed(0)}K`, sub: `₹${(unpaidFeesCount / 1000).toFixed(0)}K pending`, color: '#0d9488' },
+              { icon: Clock, label: 'Hours (this week)', value: `${billableHours}h`, sub: 'Billable hours', color: '#f59e0b' },
             ].map((s, i) => (
               <div key={i} id={`lawyer-kpi-${i}`} className="stat-card">
                 <div className="stat-icon" style={{ background: `${s.color}20` }}><s.icon size={20} color={s.color} /></div>
@@ -134,19 +151,25 @@ export default function LawyerDashboard() {
               <h4 style={{ marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Calendar size={16} color="#7c3aed" /> Upcoming Hearings
               </h4>
-              {cases.slice(0, 4).map(c => (
-                <div key={c.id} id={`lawyer-hearing-${c.id}`} style={{ display: 'flex', gap: '0.875rem', alignItems: 'center', padding: '0.75rem', background: 'var(--bg-secondary)', borderRadius: '0.75rem', marginBottom: '0.625rem' }}>
-                  <div style={{ width: 8, height: 8, borderRadius: '50%', background: priorityConfig[c.priority].color, flexShrink: 0 }} />
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontWeight: 700, fontSize: '0.875rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.title}</div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{c.court}</div>
-                  </div>
-                  <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                    <div style={{ fontWeight: 700, fontSize: '0.8rem', color: '#7c3aed', fontFamily: 'monospace' }}>{c.nextHearing}</div>
-                    <span style={{ fontSize: '0.65rem', background: `${stageColors[c.stage] || '#6b7280'}20`, color: stageColors[c.stage] || '#6b7280', padding: '0.1rem 0.4rem', borderRadius: '0.375rem', fontWeight: 600 }}>{c.stage}</span>
-                  </div>
+              {upcomingHearings.length === 0 ? (
+                <div style={{ textAlign: 'center', padding: '2.5rem', color: 'var(--text-muted)', background: 'var(--bg-secondary)', borderRadius: '0.75rem' }}>
+                  No upcoming hearings scheduled.
                 </div>
-              ))}
+              ) : (
+                upcomingHearings.slice(0, 4).map(c => (
+                  <div key={c.id} id={`lawyer-hearing-${c.id}`} style={{ display: 'flex', gap: '0.875rem', alignItems: 'center', padding: '0.75rem', background: 'var(--bg-secondary)', borderRadius: '0.75rem', marginBottom: '0.625rem' }}>
+                    <div style={{ width: 8, height: 8, borderRadius: '50%', background: priorityConfig[c.priority || 'medium'].color, flexShrink: 0 }} />
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ fontWeight: 700, fontSize: '0.875rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.title}</div>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{c.court}</div>
+                    </div>
+                    <div style={{ textAlign: 'right', flexShrink: 0 }}>
+                      <div style={{ fontWeight: 700, fontSize: '0.8rem', color: '#7c3aed', fontFamily: 'monospace' }}>{c.nextHearing}</div>
+                      <span style={{ fontSize: '0.65rem', background: `${stageColors[c.stage] || '#6b7280'}20`, color: stageColors[c.stage] || '#6b7280', padding: '0.1rem 0.4rem', borderRadius: '0.375rem', fontWeight: 600 }}>{c.stage}</span>
+                    </div>
+                  </div>
+                ))
+              )}
             </div>
 
             {/* Verdict Chart */}
@@ -155,7 +178,7 @@ export default function LawyerDashboard() {
               <Doughnut data={verdictData} options={{ plugins: { legend: { position: 'bottom' } }, cutout: '62%' }} />
               <div style={{ textAlign: 'center', marginTop: '0.75rem' }}>
                 <span style={{ fontWeight: 800, fontSize: '1.5rem', color: '#10b981' }}>
-                  {(d.wonCases + d.lostCases) > 0 ? Math.round(d.wonCases / (d.wonCases + d.lostCases) * 100) : 0}%
+                  {winRatePercent}
                 </span>
                 <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Win Rate</div>
               </div>
@@ -166,31 +189,37 @@ export default function LawyerDashboard() {
           <div className="card mb-6">
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
               <h4 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <CheckSquare size={16} color="#7c3aed" /> Pending Tasks ({d.upcomingTasks.filter(t => !tasksDone.includes(t.id)).length})
+                <CheckSquare size={16} color="#7c3aed" /> Pending Tasks ({upcomingTasks.filter(t => !tasksDone.includes(t.id)).length})
               </h4>
               <button className="btn btn-primary btn-sm" id="lawyer-add-task" onClick={() => alert("Feature coming soon")}><Plus size={14} /> Add Task</button>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.625rem' }}>
-              {d.upcomingTasks.map(task => {
-                const done = tasksDone.includes(task.id);
-                const { color, bg, dot } = priorityConfig[task.priority];
-                return (
-                  <div key={task.id} id={`task-${task.id}`}
-                    style={{ display: 'flex', alignItems: 'center', gap: '0.875rem', padding: '0.875rem', background: done ? 'rgba(16,185,129,0.05)' : bg, borderRadius: '0.75rem', border: `1px solid ${done ? '#10b981' : color}20`, opacity: done ? 0.6 : 1 }}>
-                    <button onClick={() => toggleTask(task.id)} style={{ background: 'none', border: 'none', cursor: 'pointer', flexShrink: 0 }}>
-                      {done ? <CheckCircle size={20} color="#10b981" /> : <Circle size={20} color={color} />}
-                    </button>
-                    <div style={{ flex: 1 }}>
-                      <div style={{ fontWeight: 600, fontSize: '0.875rem', textDecoration: done ? 'line-through' : 'none', color: done ? 'var(--text-muted)' : 'var(--text-primary)' }}>{task.task}</div>
-                      {task.case && <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontFamily: 'monospace' }}>#{task.case}</div>}
+              {upcomingTasks.length === 0 ? (
+                <div style={{ textAlign: 'center', padding: '2.5rem', color: 'var(--text-muted)', background: 'var(--bg-secondary)', borderRadius: '0.75rem' }}>
+                  No pending tasks.
+                </div>
+              ) : (
+                upcomingTasks.map(task => {
+                  const done = tasksDone.includes(task.id);
+                  const { color, bg, dot } = priorityConfig[task.priority || 'medium'];
+                  return (
+                    <div key={task.id} id={`task-${task.id}`}
+                      style={{ display: 'flex', alignItems: 'center', gap: '0.875rem', padding: '0.875rem', background: done ? 'rgba(16,185,129,0.05)' : bg, borderRadius: '0.75rem', border: `1px solid ${done ? '#10b981' : color}20`, opacity: done ? 0.6 : 1 }}>
+                      <button onClick={() => toggleTask(task.id)} style={{ background: 'none', border: 'none', cursor: 'pointer', flexShrink: 0 }}>
+                        {done ? <CheckCircle size={20} color="#10b981" /> : <Circle size={20} color={color} />}
+                      </button>
+                      <div style={{ flex: 1 }}>
+                        <div style={{ fontWeight: 600, fontSize: '0.875rem', textDecoration: done ? 'line-through' : 'none', color: done ? 'var(--text-muted)' : 'var(--text-primary)' }}>{task.task || task.text}</div>
+                        {task.case && <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontFamily: 'monospace' }}>#{task.case}</div>}
+                      </div>
+                      <div style={{ textAlign: 'right', flexShrink: 0 }}>
+                        <div style={{ fontSize: '0.72rem', color: color, fontWeight: 600 }}>Due: {task.deadline || task.due}</div>
+                        <span style={{ fontSize: '0.65rem', background: bg, color, padding: '0.1rem 0.4rem', borderRadius: '0.375rem' }}>{dot} {task.priority}</span>
+                      </div>
                     </div>
-                    <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                      <div style={{ fontSize: '0.72rem', color: color, fontWeight: 600 }}>Due: {task.deadline}</div>
-                      <span style={{ fontSize: '0.65rem', background: bg, color, padding: '0.1rem 0.4rem', borderRadius: '0.375rem' }}>{dot} {task.priority}</span>
-                    </div>
-                  </div>
-                );
-              })}
+                  );
+                })
+              )}
             </div>
           </div>
 
@@ -232,35 +261,41 @@ export default function LawyerDashboard() {
 
           <div style={{ display: 'grid', gridTemplateColumns: selectedCase ? '1fr 1fr' : '1fr', gap: '1.5rem' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem' }}>
-              {cases.map(c => {
-                const { color, bg, dot } = priorityConfig[c.priority];
-                return (
-                  <button key={c.id} id={`lawyer-case-${c.id}`}
-                    onClick={() => setSelectedCase(selectedCase?.id === c.id ? null : c)}
-                    style={{ width: '100%', textAlign: 'left', padding: '1.25rem', borderRadius: '1rem', border: `1.5px solid ${selectedCase?.id === c.id ? '#7c3aed' : 'var(--border-light)'}`, background: selectedCase?.id === c.id ? 'rgba(124,58,237,0.05)' : 'var(--bg-card)', cursor: 'pointer', fontFamily: 'var(--font-sans)', transition: 'all 0.2s' }}>
-                    <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
-                      <span className="badge badge-primary" style={{ fontFamily: 'monospace', fontSize: '0.65rem' }}>{c.id}</span>
-                      <span style={{ fontSize: '0.7rem', background: bg, color, padding: '0.1rem 0.5rem', borderRadius: '1rem', fontWeight: 700 }}>{dot} {c.priority} priority</span>
-                      <span style={{ marginLeft: 'auto', fontSize: '0.72rem', background: `${stageColors[c.stage] || '#6b7280'}20`, color: stageColors[c.stage] || '#6b7280', padding: '0.1rem 0.5rem', borderRadius: '0.375rem', fontWeight: 600 }}>{c.stage}</span>
-                    </div>
-                    <div style={{ fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.375rem' }}>{c.title}</div>
-                    <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>{c.court}</div>
-                    <div style={{ display: 'flex', gap: '1.5rem', fontSize: '0.78rem' }}>
-                      <span>👤 Client: <strong>{c.client}</strong></span>
-                      <span>📅 Next: <strong style={{ color: '#7c3aed' }}>{c.nextHearing}</strong></span>
-                    </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '0.75rem', padding: '0.625rem', background: 'var(--bg-secondary)', borderRadius: '0.625rem' }}>
-                      <span style={{ fontSize: '0.78rem' }}>Fee: <strong>₹{(c.fee / 1000).toFixed(0)}K</strong></span>
-                      <span style={{ fontSize: '0.78rem', color: c.paid === c.fee ? '#10b981' : '#f59e0b' }}>
-                        {c.paid === c.fee ? '✓ Fully Paid' : `Paid: ₹${(c.paid / 1000).toFixed(0)}K`}
-                      </span>
-                    </div>
-                    <div className="tags" style={{ marginTop: '0.625rem' }}>
-                      {c.sections.map(s => <span key={s} className="badge badge-primary" style={{ fontSize: '0.6rem' }}>{s}</span>)}
-                    </div>
-                  </button>
-                );
-              })}
+              {cases.length === 0 ? (
+                <div className="card text-center" style={{ padding: '2rem', gridColumn: 'span 2' }}>
+                  <p style={{ margin: 0, color: 'var(--text-muted)' }}>No cases registered.</p>
+                </div>
+              ) : (
+                cases.map(c => {
+                  const { color, bg, dot } = priorityConfig[c.priority || 'medium'];
+                  return (
+                    <button key={c.id} id={`lawyer-case-${c.id}`}
+                      onClick={() => setSelectedCase(selectedCase?.id === c.id ? null : c)}
+                      style={{ width: '100%', textAlign: 'left', padding: '1.25rem', borderRadius: '1rem', border: `1.5px solid ${selectedCase?.id === c.id ? '#7c3aed' : 'var(--border-light)'}`, background: selectedCase?.id === c.id ? 'rgba(124,58,237,0.05)' : 'var(--bg-card)', cursor: 'pointer', fontFamily: 'var(--font-sans)', transition: 'all 0.2s' }}>
+                      <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+                        <span className="badge badge-primary" style={{ fontFamily: 'monospace', fontSize: '0.65rem' }}>{c.id}</span>
+                        <span style={{ fontSize: '0.7rem', background: bg, color, padding: '0.1rem 0.5rem', borderRadius: '1rem', fontWeight: 700 }}>{dot} {c.priority} priority</span>
+                        <span style={{ marginLeft: 'auto', fontSize: '0.72rem', background: `${stageColors[c.stage] || '#6b7280'}20`, color: stageColors[c.stage] || '#6b7280', padding: '0.1rem 0.5rem', borderRadius: '0.375rem', fontWeight: 600 }}>{c.stage}</span>
+                      </div>
+                      <div style={{ fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.375rem' }}>{c.title}</div>
+                      <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>{c.court}</div>
+                      <div style={{ display: 'flex', gap: '1.5rem', fontSize: '0.78rem' }}>
+                        <span>👤 Client: <strong>{c.client || c.clientEmail}</strong></span>
+                        <span>📅 Next: <strong style={{ color: '#7c3aed' }}>{c.nextHearing}</strong></span>
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '0.75rem', padding: '0.625rem', background: 'var(--bg-secondary)', borderRadius: '0.625rem' }}>
+                        <span style={{ fontSize: '0.78rem' }}>Fee: <strong>₹{(c.fee / 1000).toFixed(0)}K</strong></span>
+                        <span style={{ fontSize: '0.78rem', color: c.paid === c.fee ? '#10b981' : '#f59e0b' }}>
+                          {c.paid === c.fee ? '✓ Fully Paid' : `Paid: ₹${(c.paid / 1000).toFixed(0)}K`}
+                        </span>
+                      </div>
+                      <div className="tags" style={{ marginTop: '0.625rem' }}>
+                        {c.sections && c.sections.map(s => <span key={s} className="badge badge-primary" style={{ fontSize: '0.6rem' }}>{s}</span>)}
+                      </div>
+                    </button>
+                  );
+                })
+              )}
             </div>
 
             {selectedCase && (
@@ -310,34 +345,41 @@ export default function LawyerDashboard() {
             <button id="lawyer-new-client" className="btn btn-primary btn-sm" onClick={() => alert("Feature coming soon")}><Plus size={14} /> New Client</button>
           </div>
           <div className="grid-auto">
-            {d.clients.map(client => (
-              <div key={client.id} id={`lawyer-client-${client.id}`} className="card">
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.875rem', marginBottom: '1rem' }}>
-                  <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'linear-gradient(135deg, #7c3aed, #a78bfa)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '0.875rem', flexShrink: 0 }}>
-                    {client.name.split(' ').map(w => w[0]).join('').slice(0, 2)}
-                  </div>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontWeight: 700, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{client.name}</div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{client.type}</div>
-                  </div>
-                </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.625rem', marginBottom: '1rem' }}>
-                  {[
-                    ['Cases', client.cases, '#7c3aed'],
-                    ['Outstanding', client.outstanding > 0 ? `₹${(client.outstanding / 1000).toFixed(0)}K` : '✓ Clear', client.outstanding > 0 ? '#ef4444' : '#10b981'],
-                  ].map(([label, val, color]) => (
-                    <div key={label} style={{ background: 'var(--bg-secondary)', borderRadius: '0.625rem', padding: '0.625rem', textAlign: 'center' }}>
-                      <div style={{ fontWeight: 800, color, fontSize: '1rem' }}>{val}</div>
-                      <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{label}</div>
-                    </div>
-                  ))}
-                </div>
-                <div style={{ display: 'flex', gap: '0.5rem' }}>
-                  <a href={`tel:${client.phone}`} className="btn btn-primary btn-sm" style={{ flex: 1, justifyContent: 'center' }}><Phone size={12} /> Call</a>
-                  <a href={`mailto:${client.email}`} className="btn btn-secondary btn-sm" style={{ flex: 1, justifyContent: 'center' }}><Mail size={12} /> Email</a>
-                </div>
+            {clientList.length === 0 ? (
+              <div className="card text-center" style={{ padding: '2rem', gridColumn: 'span 3', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem' }}>
+                <Users size={32} color="var(--text-muted)" />
+                <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.85rem' }}>No clients registered.</p>
               </div>
-            ))}
+            ) : (
+              clientList.map(client => (
+                <div key={client.id} id={`lawyer-client-${client.id}`} className="card">
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.875rem', marginBottom: '1rem' }}>
+                    <div style={{ width: 44, height: 44, borderRadius: '50%', background: 'linear-gradient(135deg, #7c3aed, #a78bfa)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '0.875rem', flexShrink: 0 }}>
+                      {(client.name || '').split(' ').map(w => w[0]).join('').slice(0, 2)}
+                    </div>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ fontWeight: 700, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{client.name}</div>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{client.type}</div>
+                    </div>
+                  </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.625rem', marginBottom: '1rem' }}>
+                    {[
+                      ['Cases', client.cases || 0, '#7c3aed'],
+                      ['Outstanding', (client.outstanding || 0) > 0 ? `₹${(client.outstanding / 1000).toFixed(0)}K` : '✓ Clear', (client.outstanding || 0) > 0 ? '#ef4444' : '#10b981'],
+                    ].map(([label, val, color]) => (
+                      <div key={label} style={{ background: 'var(--bg-secondary)', borderRadius: '0.625rem', padding: '0.625rem', textAlign: 'center' }}>
+                        <div style={{ fontWeight: 800, color, fontSize: '1rem' }}>{val}</div>
+                        <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{label}</div>
+                      </div>
+                    ))}
+                  </div>
+                  <div style={{ display: 'flex', gap: '0.5rem' }}>
+                    <a href={`tel:${client.phone}`} className="btn btn-primary btn-sm" style={{ flex: 1, justifyContent: 'center' }}><Phone size={12} /> Call</a>
+                    <a href={`mailto:${client.email}`} className="btn btn-secondary btn-sm" style={{ flex: 1, justifyContent: 'center' }}><Mail size={12} /> Email</a>
+                  </div>
+                </div>
+              ))
+            )}
           </div>
         </div>
       )}
@@ -401,16 +443,22 @@ export default function LawyerDashboard() {
                 <h4 style={{ margin: 0 }}>Time Log</h4>
                 <button id="lawyer-log-time" className="btn btn-primary btn-sm" onClick={() => setShowLogTimeModal(true)}><Plus size={14} /> Log Time</button>
               </div>
-              {(timeLogs?.length > 0 ? timeLogs : d.timeLog).map((entry, i) => (
-                <div key={i} style={{ padding: '0.75rem', background: 'var(--bg-secondary)', borderRadius: '0.75rem', marginBottom: '0.5rem' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.25rem' }}>
-                    <strong style={{ fontSize: '0.875rem', fontFamily: 'monospace' }}>{entry.case}</strong>
-                    <span style={{ fontWeight: 700, color: '#0d9488', fontSize: '0.875rem' }}>₹{(entry.billing / 1000).toFixed(1)}K</span>
-                  </div>
-                  <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{entry.task}</div>
-                  <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>{entry.date} • {entry.hours}h</div>
+              {timeLogEntries.length === 0 ? (
+                <div style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-muted)' }}>
+                  No time logs recorded.
                 </div>
-              ))}
+              ) : (
+                timeLogEntries.map((entry, i) => (
+                  <div key={i} style={{ padding: '0.75rem', background: 'var(--bg-secondary)', borderRadius: '0.75rem', marginBottom: '0.5rem' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.25rem' }}>
+                      <strong style={{ fontSize: '0.875rem', fontFamily: 'monospace' }}>{entry.case}</strong>
+                      <span style={{ fontWeight: 700, color: '#0d9488', fontSize: '0.875rem' }}>₹{(entry.billing / 1000).toFixed(1)}K</span>
+                    </div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{entry.task}</div>
+                    <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>{entry.date} • {entry.hours}h</div>
+                  </div>
+                ))
+              )}
             </div>
           </div>
           <div className="card">
@@ -418,17 +466,23 @@ export default function LawyerDashboard() {
               <h4 style={{ margin: 0 }}>Fee Status per Case</h4>
               <button className="btn btn-secondary btn-sm" onClick={() => alert("Feature coming soon")}><Download size={14} /> Export</button>
             </div>
-            {d.cases.map(c => (
-              <div key={c.id} style={{ marginBottom: '1rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', marginBottom: '0.375rem' }}>
-                  <span style={{ fontWeight: 600 }}>{c.title.split('(')[0].trim()}</span>
-                  <span style={{ color: c.paid === c.fee ? '#10b981' : '#f59e0b', fontWeight: 700 }}>₹{(c.paid / 1000).toFixed(0)}K / ₹{(c.fee / 1000).toFixed(0)}K</span>
-                </div>
-                <div className="progress-bar">
-                  <div className="progress-fill" style={{ width: `${(c.paid / c.fee) * 100}%`, background: c.paid === c.fee ? '#10b981' : '#f59e0b' }} />
-                </div>
+            {feeStatusCases.length === 0 ? (
+              <div style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-muted)' }}>
+                No case fee statuses found.
               </div>
-            ))}
+            ) : (
+              feeStatusCases.map(c => (
+                <div key={c.id} style={{ marginBottom: '1rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', marginBottom: '0.375rem' }}>
+                    <span style={{ fontWeight: 600 }}>{(c.title || '').split('(')[0].trim()}</span>
+                    <span style={{ color: c.paid === c.fee ? '#10b981' : '#f59e0b', fontWeight: 700 }}>₹{(c.paid / 1000).toFixed(0)}K / ₹{(c.fee / 1000).toFixed(0)}K</span>
+                  </div>
+                  <div className="progress-bar">
+                    <div className="progress-fill" style={{ width: `${c.fee > 0 ? (c.paid / c.fee) * 100 : 0}%`, background: c.paid === c.fee ? '#10b981' : '#f59e0b' }} />
+                  </div>
+                </div>
+              ))
+            )}
           </div>
         </div>
       )}
