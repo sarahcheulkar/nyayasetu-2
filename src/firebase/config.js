@@ -8,13 +8,13 @@ import { getFirestore } from 'firebase/firestore';
 import { getStorage } from 'firebase/storage';
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCxeceCniQAU-OPt5OCjgxaB8-qvIMv5Io",
-  authDomain: "nyayasetu-2c98c.firebaseapp.com",
-  projectId: "nyayasetu-2c98c",
-  storageBucket: "nyayasetu-2c98c.firebasestorage.app",
-  messagingSenderId: "985827277699",
-  appId: "1:985827277699:web:f0fe53c1179e88a8acd4b6",
-  measurementId: "G-8DS4MQ9SDV"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID
 };
 
 let app, auth, db, storage;
