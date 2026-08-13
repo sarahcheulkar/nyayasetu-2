@@ -3,7 +3,7 @@ import {
   Scale, Briefcase, Users, DollarSign, Clock, CheckSquare,
   Calendar, FileText, BookOpen, TrendingUp, Star, Phone,
   AlertCircle, CheckCircle, Circle, PlayCircle, Timer, Plus,
-  Building2, Send, LogOut, Search, Download, ChevronRight
+  Building2, Send, LogOut, Search, Download, ChevronRight, Mail
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { myLawyerData } from '../data/dashboard_data';
@@ -616,6 +616,39 @@ export default function LawyerDashboard() {
       {/* ═══ RESEARCH TAB ═══ */}
       {tab === 'Research' && (
         <div className="animate-fadeIn">
+          {/* Quick Search Bar */}
+          <div className="card mb-6" style={{ padding: '1rem 1.5rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <div style={{ flex: 1, position: 'relative' }}>
+              <Search size={18} style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
+              <input 
+                id="research-search-input"
+                type="text" 
+                className="form-input" 
+                placeholder="Search IPC, BNS, or Landmark Cases..." 
+                style={{ width: '100%', paddingLeft: '3rem', height: '3rem', fontSize: '1rem', borderRadius: '999px' }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && e.target.value.trim()) {
+                    window.location.href = '/law-search?q=' + encodeURIComponent(e.target.value);
+                  }
+                }}
+              />
+            </div>
+            <button 
+              className="btn btn-primary" 
+              style={{ height: '3rem', padding: '0 2rem', borderRadius: '999px' }}
+              onClick={() => {
+                const val = document.getElementById('research-search-input').value;
+                if (val.trim()) {
+                  window.location.href = '/law-search?q=' + encodeURIComponent(val);
+                } else {
+                  window.location.href = '/law-search';
+                }
+              }}
+            >
+              Search DB
+            </button>
+          </div>
+
           <div className="grid-2 mb-6">
             <div className="card">
               <h4 className="mb-4" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
