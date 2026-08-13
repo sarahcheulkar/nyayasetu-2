@@ -340,6 +340,11 @@ export default function SituationAnalyzer() {
               <div style={{ fontWeight: 800, fontSize: '1.25rem', color: severityConfig[result.severity]?.color }}>
                 {result.confidence}%
               </div>
+              {result.predictedBy && (
+                <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: '0.25rem', opacity: 0.8 }}>
+                  Predicted by: {result.predictedBy}
+                </div>
+              )}
             </div>
           </div>
 

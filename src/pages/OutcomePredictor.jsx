@@ -229,6 +229,11 @@ export default function OutcomePredictor() {
                 <div className="progress-bar" style={{ marginTop: '0.75rem' }}>
                   <div className="progress-fill" style={{ width: `${result.confidence}%` }} />
                 </div>
+                {result.predictedBy && (
+                  <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '0.75rem', opacity: 0.8 }}>
+                    Predicted by: {result.predictedBy}
+                  </div>
+                )}
               </div>
 
               {/* Visual Charts Grid */}
