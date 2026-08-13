@@ -3,7 +3,7 @@ import {
   Scale, Briefcase, Users, DollarSign, Clock, CheckSquare,
   Calendar, FileText, BookOpen, TrendingUp, Star, Phone,
   AlertCircle, CheckCircle, Circle, PlayCircle, Timer, Plus,
-  Building2, Send, LogOut
+  Building2, Send, LogOut, Search, Download, ChevronRight
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { myLawyerData } from '../data/dashboard_data';

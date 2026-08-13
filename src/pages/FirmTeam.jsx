@@ -83,7 +83,7 @@ export default function FirmTeam() {
 
   const handleAcceptRequest = async (req) => {
     try {
-      await acceptFirmRequest(req.id, req.lawyerId, user.id, user.name || 'Law Firm');
+      await acceptFirmRequest(req.id, req.lawyerId, user.id, user.name || 'Law Firm', req.lawyerName);
       alert('Request accepted successfully.');
     } catch (e) {
       alert(`Error accepting request: ${e.message}`);
@@ -290,14 +290,22 @@ export default function FirmTeam() {
                       <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.375rem' }}>{member.specialization || 'Advocate & Legal Counsel'}</div>
                     </div>
                   </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0.5rem', marginBottom: '1rem' }}>
-                    {[['Experience', `${member.experience || 3}yr`, '#7c3aed'], ['Rating', member.rating || '5.0', '#f59e0b']].map(([label, val, color]) => (
-                      <div key={label} style={{ textAlign: 'center', background: 'var(--bg-secondary)', borderRadius: '0.625rem', padding: '0.5rem' }}>
-                        <div style={{ fontWeight: 800, color, fontSize: '1rem' }}>{val}</div>
-                        <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{label}</div>
-                      </div>
-                    ))}
-                  </div>
+                  {(member.experience || member.rating) && (
+                    <div style={{ display: 'grid', gridTemplateColumns: `repeat(${[member.experience, member.rating].filter(Boolean).length}, 1fr)`, gap: '0.5rem', marginBottom: '1rem' }}>
+                      {member.experience && (
+                        <div style={{ textAlign: 'center', background: 'var(--bg-secondary)', borderRadius: '0.625rem', padding: '0.5rem' }}>
+                          <div style={{ fontWeight: 800, color: '#7c3aed', fontSize: '1rem' }}>{member.experience}yr</div>
+                          <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>Experience</div>
+                        </div>
+                      )}
+                      {member.rating && (
+                        <div style={{ textAlign: 'center', background: 'var(--bg-secondary)', borderRadius: '0.625rem', padding: '0.5rem' }}>
+                          <div style={{ fontWeight: 800, color: '#f59e0b', fontSize: '1rem' }}>{member.rating}</div>
+                          <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>Rating</div>
+                        </div>
+                      )}
+                    </div>
+                  )}
                   <div style={{ display: 'flex', gap: '0.5rem' }}>
                     <button className="btn btn-ghost btn-sm w-full" style={{ justifyContent: 'center' }}>Review Activities</button>
                   </div>

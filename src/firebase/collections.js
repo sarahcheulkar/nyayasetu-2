@@ -507,6 +507,15 @@ export async function submitFirmRequest(lawyerId, lawyerName, lawyerEmail, searc
     updatedAt: serverTimestamp(),
   });
 
+  // Notify the Law Firm of the connection request
+  await addDoc(collection(db, 'users', firmData.id, 'notifications'), {
+    title: 'New Connection Request',
+    desc: `${lawyerName} (${lawyerEmail}) has requested to join your firm.`,
+    type: 'info',
+    read: false,
+    createdAt: serverTimestamp(),
+  });
+
   return firmData;
 }
 
@@ -538,7 +547,7 @@ export function onLawyerRequestStatus(lawyerId, callback) {
 }
 
 /** Accept a lawyer connection request */
-export async function acceptFirmRequest(requestId, lawyerId, firmId, firmName) {
+export async function acceptFirmRequest(requestId, lawyerId, firmId, firmName, lawyerName) {
   await updateDoc(doc(db, 'firm_connections', requestId), {
     status: 'accepted',
     updatedAt: serverTimestamp(),
@@ -550,9 +559,19 @@ export async function acceptFirmRequest(requestId, lawyerId, firmId, firmName) {
     updatedAt: serverTimestamp(),
   });
 
+  // Notify the Lawyer
   await addDoc(collection(db, 'users', lawyerId, 'notifications'), {
     title: 'Connection Approved',
     desc: `Your request to join ${firmName} has been approved.`,
+    type: 'success',
+    read: false,
+    createdAt: serverTimestamp(),
+  });
+
+  // Notify the Law Firm
+  await addDoc(collection(db, 'users', firmId, 'notifications'), {
+    title: 'Connection Accepted',
+    desc: `You accepted the connection request from ${lawyerName || 'the advocate'}.`,
     type: 'success',
     read: false,
     createdAt: serverTimestamp(),

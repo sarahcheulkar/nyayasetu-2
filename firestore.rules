@@ -19,29 +19,38 @@ service cloud.firestore {
     // USER PROFILES
     // ══════════════════════════════════════════
     match /users/{userId} {
-      // Users can read their own profile; admins can read any
-      allow read: if isOwner(userId) || isAdmin();
+      // Allow read for authenticated users to support search & association
+      allow read: if isAuth() || isAdmin();
       // Users can create their own profile
       allow create: if isOwner(userId);
       // Users can update their own profile (Allow claiming admin if they have the passcode)
-      allow update: if isOwner(userId) || isAdmin();
+      allow update: if isOwner(userId) || isAdmin() || (
+        isAuth() && 
+        resource.data.role == 'lawyer' && 
+        exists(/databases/$(database)/documents/firm_connections/$(userId + "_" + request.auth.uid))
+      );
       // Only admins can delete user profiles
       allow delete: if isAdmin();
 
-      // ── User's sub-collections (cases, clients, tasks, notifications) ──
+      // ── User's sub-collections (cases, clients, tasks, notifications, logs) ──
       match /cases/{caseId} {
-        allow read, write: if isOwner(userId);
+        allow read, update: if isOwner(userId) || (isAuth() && (resource.data.lawyerId == request.auth.uid || resource.data.firmId == request.auth.uid));
+        allow create, delete: if isOwner(userId);
       }
       match /clients/{clientId} {
         allow read, write: if isOwner(userId);
       }
       match /tasks/{taskId} {
-        allow read, write: if isOwner(userId);
+        allow read: if isOwner(userId) || (isAuth() && get(/databases/$(database)/documents/users/$(userId)).data.firmId == request.auth.uid);
+        allow write: if isOwner(userId);
       }
       match /notifications/{notifId} {
-        allow read, write: if isOwner(userId);
-        // Admins can push notifications to any user
-        allow create: if isAdmin();
+        allow read, update, delete: if isOwner(userId);
+        allow create: if isAuth();
+      }
+      match /time_logs/{logId} {
+        allow read: if isOwner(userId) || (isAuth() && get(/databases/$(database)/documents/users/$(userId)).data.firmId == request.auth.uid);
+        allow write: if isOwner(userId);
       }
     }
 
@@ -108,6 +117,14 @@ service cloud.firestore {
       allow create: if isAuth() && request.resource.data.userId == request.auth.uid;
       // Forensics audit trails must be append-only and immutable
       allow update, delete: if false;
+    }
+
+    // ══════════════════════════════════════════
+    // LAW FIRM CONNECTIONS
+    // ══════════════════════════════════════════
+    match /firm_connections/{connectionId} {
+      allow create: if isAuth() && request.auth.uid == request.resource.data.lawyerId;
+      allow read, update, delete: if isAuth() && (request.auth.uid == resource.data.lawyerId || request.auth.uid == resource.data.firmId);
     }
 
     // ══════════════════════════════════════════

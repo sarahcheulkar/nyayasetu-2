@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useLang } from '../../context/LanguageContext';
+import { useGlobalState } from '../../context/GlobalStateContext';
 import EmergencyMode from '../ui/EmergencyMode';
 import { Bell, Menu, User, Globe, AlertTriangle, Shield, LogOut, Moon, Sun, ChevronDown, Check, Scale, Search, X } from 'lucide-react';
 
@@ -10,10 +11,24 @@ export default function Navbar({ onMenuToggle, sidebarOpen }) {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const { lang, setLang, t } = useLang();
+  const { notifications } = useGlobalState();
   const [emergencyOpen, setEmergencyOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [userOpen, setUserOpen] = useState(false);
+  const [notifOpen, setNotifOpen] = useState(false);
   const navigate = useNavigate();
+
+  const unreadCount = notifications ? notifications.filter(n => !n.read).length : 0;
+
+  const handleMarkRead = async (notifId) => {
+    if (!user?.id) return;
+    try {
+      const { markNotificationRead } = await import('../../firebase/collections');
+      await markNotificationRead(user.id, notifId);
+    } catch (e) {
+      console.warn('Failed to mark notification as read:', e);
+    }
+  };
 
   const roleColors = { citizen: '#0d9488', lawyer: '#7c3aed', court_officer: '#1d4ed8' };
   const roleLabels = { citizen: t('citizen'), lawyer: t('lawyer'), court_officer: t('courtOfficer') };
@@ -99,17 +114,61 @@ export default function Navbar({ onMenuToggle, sidebarOpen }) {
 
           {/* Notifications */}
           {user && (
-            <button 
-              id="navbar-notifications" 
-              className="btn btn-ghost btn-icon" 
-              title="Notifications" 
-              aria-label="Notifications"
-              style={{ position: 'relative' }} 
-              onClick={() => alert("Feature coming soon")}
-            >
-              <Bell size={18} aria-hidden="true" />
-              <span style={{ position: 'absolute', top: 6, right: 6, width: 8, height: 8, background: '#ef4444', borderRadius: '50%' }} aria-hidden="true" />
-            </button>
+            <div style={{ position: 'relative' }}>
+              <button 
+                id="navbar-notifications" 
+                className="btn btn-ghost btn-icon" 
+                title="Notifications" 
+                aria-label="Notifications"
+                style={{ position: 'relative' }} 
+                onClick={() => setNotifOpen(!notifOpen)}
+              >
+                <Bell size={18} aria-hidden="true" />
+                {unreadCount > 0 && (
+                  <span style={{ position: 'absolute', top: 6, right: 6, width: 8, height: 8, background: '#ef4444', borderRadius: '50%' }} aria-hidden="true" />
+                )}
+              </button>
+              {notifOpen && (
+                <div className="glass-card" style={{ position: 'absolute', right: 0, top: '110%', minWidth: 320, maxWidth: 360, padding: '0.75rem', zIndex: 200, maxHeight: 400, overflowY: 'auto' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--border-light)', paddingBottom: '0.5rem', marginBottom: '0.5rem' }}>
+                    <span style={{ fontWeight: 700, fontSize: '0.9rem' }}>Notifications</span>
+                    {unreadCount > 0 && (
+                      <span className="badge badge-danger" style={{ fontSize: '0.65rem' }}>{unreadCount} new</span>
+                    )}
+                  </div>
+                  {!notifications || notifications.length === 0 ? (
+                    <div style={{ padding: '2rem 1rem', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+                      No notifications yet.
+                    </div>
+                  ) : (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                      {notifications.map(n => (
+                        <div 
+                          key={n.id} 
+                          onClick={() => handleMarkRead(n.id)}
+                          style={{ 
+                            padding: '0.625rem', 
+                            borderRadius: '0.5rem', 
+                            background: n.read ? 'transparent' : 'var(--bg-secondary)', 
+                            borderLeft: n.read ? 'none' : '3px solid var(--primary-color)', 
+                            cursor: 'pointer',
+                            transition: 'background 0.2s'
+                          }}
+                        >
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                            <span style={{ fontWeight: 600, fontSize: '0.8rem', color: n.read ? 'var(--text-secondary)' : 'var(--text-primary)' }}>{n.title || n.desc}</span>
+                            <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)', flexShrink: 0 }}>{n.time || 'Just now'}</span>
+                          </div>
+                          {n.title && n.desc && (
+                            <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '0.25rem', lineHeight: 1.3 }}>{n.desc}</div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
           )}
 
           {/* User Menu */}
