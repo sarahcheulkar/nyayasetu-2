@@ -621,6 +621,7 @@ export default function LawyerDashboard() {
             <div style={{ flex: 1, position: 'relative' }}>
               <Search size={18} style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
               <input 
+                id="research-search-input"
                 type="text" 
                 className="form-input" 
                 placeholder="Search IPC, BNS, or Landmark Cases..." 
@@ -632,9 +633,20 @@ export default function LawyerDashboard() {
                 }}
               />
             </div>
-            <Link to="/law-search" className="btn btn-primary" style={{ height: '3rem', padding: '0 2rem', borderRadius: '999px' }}>
+            <button 
+              className="btn btn-primary" 
+              style={{ height: '3rem', padding: '0 2rem', borderRadius: '999px' }}
+              onClick={() => {
+                const val = document.getElementById('research-search-input').value;
+                if (val.trim()) {
+                  window.location.href = '/law-search?q=' + encodeURIComponent(val);
+                } else {
+                  window.location.href = '/law-search';
+                }
+              }}
+            >
               Search DB
-            </Link>
+            </button>
           </div>
 
           <div className="grid-2 mb-6">
