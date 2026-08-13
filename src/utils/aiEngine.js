@@ -2,7 +2,7 @@
 // Supports English, Hindi (हिंदी), and Marathi (मराठी) keyword matching
 
 import { tokenMatches, tokenize } from './textMatch.js';
-import { retrieveSections, formatSectionAnswer, RETRIEVAL_MIN_SCORE, RETRIEVAL_HIGH_SCORE } from './legalRetrieval.js';
+import { retrieveSections, formatSectionAnswer, RETRIEVAL_MIN_SCORE, RETRIEVAL_HIGH_SCORE, lookupSection } from './legalRetrieval.js';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 
 // Initialize Gemini API (Uses mock key if env var is not set - for demo purposes)
@@ -637,22 +637,45 @@ function explainHits(hits) {
 
 export async function analyzeSituation(text, lang = 'en') {
   try {
-    const response = await fetch(`${API_BASE_URL}/classify-situation`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ description: text, language: lang })
-    });
+    const [situationRes, sectionRes] = await Promise.all([
+      fetch(`${API_BASE_URL}/classify-situation`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ description: text, language: lang })
+      }).catch(err => null),
+      fetch(`${API_BASE_URL}/recommend-sections`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ incident_description: text })
+      }).catch(err => null)
+    ]);
 
-    if (response.ok) {
-      const data = await response.json();
+    if (situationRes && situationRes.ok) {
+      const data = await situationRes.json();
+      
+      let sectionDetails = [];
+      if (sectionRes && sectionRes.ok) {
+          const secData = await sectionRes.json();
+          sectionDetails = secData.recommendations.map(r => {
+              const lookup = lookupSection(r.section);
+              return {
+                  label: r.section,
+                  description: lookup ? lookup.description : (r.description || `Relevance: ${r.relevance} (${r.confidence}%)`),
+                  punishment: lookup ? lookup.punishment : 'Refer to the Bare Act for precise punishment guidelines.',
+                  mapping: lookup ? (lookup.act === 'BNS' && lookup.ipcEquivalent ? `was ${lookup.ipcEquivalent.replace('-', ' ')}` : (lookup.act === 'IPC' && lookup.bnsEquivalent ? `now ${lookup.bnsEquivalent.replace('-', ' ')}` : '')) : ''
+              };
+          });
+      }
+
       return {
         rights: data.applicable_laws.map(law => ({ title: law, article: '', desc: 'Legal provision applicable to your situation.' })),
         eli5: data.summary,
         steps: data.recommended_steps,
-        emergencyAction: data.emergency_contacts ? data.emergency_contacts[0] : null,
+        emergencyAction: data.emergency_contacts && data.emergency_contacts.length > 0 ? data.emergency_contacts[0] : null,
         severity: data.priority.toLowerCase(),
-        confidence: Math.floor(data.confidence), // Removed * 100 because backend already returns 0-100
-        sections: data.applicable_laws
+        confidence: Math.floor(data.confidence),
+        sections: sectionDetails.length > 0 ? sectionDetails.map(d => d.label) : data.applicable_laws,
+        sectionDetails: sectionDetails.length > 0 ? sectionDetails : undefined
       };
     }
   } catch (error) {

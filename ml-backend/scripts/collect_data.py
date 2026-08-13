@@ -18,7 +18,7 @@ class LegalDataCollector:
         self.base_dir = "app/data"
         os.makedirs(self.base_dir, exist_ok=True)
 
-    def create_synthetic_cases_dataset(self, n_samples: int = 5000) -> pd.DataFrame:
+    def create_synthetic_cases_dataset(self, n_samples: int = 100000) -> pd.DataFrame:
         """Create synthetic case data for training"""
         print(f"Creating synthetic dataset with {n_samples} samples...")
 
@@ -241,7 +241,7 @@ class LegalDataCollector:
         print("Starting data collection process...")
 
         # Create cases dataset
-        cases_df = self.create_synthetic_cases_dataset(5000)
+        cases_df = self.create_synthetic_cases_dataset(100000)
         self.save_dataset(cases_df, "cases.csv")
 
         # Create situations dataset (for situation classifier)

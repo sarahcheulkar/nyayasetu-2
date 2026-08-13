@@ -4,6 +4,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.multiclass import OneVsRestClassifier
 from sklearn.preprocessing import MultiLabelBinarizer
 from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import AdaBoostClassifier
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score, classification_report
 import joblib
@@ -16,7 +17,7 @@ class SectionRecommender:
     def __init__(self, model_path: str = "models/section_recommender.pkl"):
         self.model_path = model_path
         self.model = None
-        self.vectorizer = TfidfVectorizer(max_features=5000, ngram_range=(1, 2))
+        self.vectorizer = TfidfVectorizer(max_features=15000, ngram_range=(1, 3))
         self.binarizer = MultiLabelBinarizer()
         self.section_list = []
         self.accuracy = 0.0
@@ -74,8 +75,9 @@ class SectionRecommender:
         # Split data
         X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 
-        # Multi-label classifier using one-vs-rest logistic regression
-        self.model = OneVsRestClassifier(LogisticRegression(random_state=42, max_iter=1000))
+        # Multi-label classifier using one-vs-rest with Balanced Logistic Regression
+        base_estimator = LogisticRegression(random_state=42, max_iter=1000, penalty='l2', C=10.0, class_weight='balanced')
+        self.model = OneVsRestClassifier(base_estimator)
 
         print("Training section recommender on full section labels...")
         self.model.fit(X_train, y_train)
