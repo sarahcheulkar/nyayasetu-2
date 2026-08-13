@@ -616,7 +616,7 @@ const situationRules = [
   },
 ];
 
-const API_BASE_URL = 'http://localhost:8000/api/v1';
+const API_BASE_URL = import.meta.env.VITE_ML_API_URL || 'http://localhost:8000/api/v1';
 
 // Turn RAG retrieval hits into explained section cards: the section label, a
 // plain-language meaning (description + punishment), and the IPC↔BNS mapping.

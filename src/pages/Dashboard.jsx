@@ -20,6 +20,7 @@ import CourtDashboard from './CourtDashboard';
 function CitizenDashboard({ user }) {
   const { t, lang } = useLang();
   const { cases } = useGlobalState();
+  const { isFirebase } = useAuth();
   const scorecard = user?.legalScorecard || { rightsKnowledge: 0, firReadiness: 0, overallScore: 0 };
 
   const quickActions = [
@@ -166,13 +167,20 @@ function CitizenDashboard({ user }) {
             <BookOpen size={18} color="var(--teal-600)" /> {t('mySavedSections')}
           </h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1.5rem' }}>
-            {(user?.savedSections || ['IPC-302', 'BNS-318']).map(s => (
-              <div key={s} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.75rem', background: 'var(--bg-secondary)', borderRadius: '0.75rem' }}>
-                <span className="badge badge-primary" style={{ fontFamily: 'monospace', fontSize: '0.75rem' }}>{s}</span>
-                <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', flex: 1 }}>Saved section</span>
-                <Link to="/ipc-bns" className="btn btn-ghost btn-icon btn-sm"><ChevronRight size={14} /></Link>
+            {(!user?.savedSections || user.savedSections.length === 0) && isFirebase ? (
+              <div className="card text-center" style={{ padding: '1rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem' }}>
+                <BookOpen size={24} color="var(--text-muted)" />
+                <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)' }}>No saved sections found.</p>
               </div>
-            ))}
+            ) : (
+              (user?.savedSections || ['IPC-302', 'BNS-318']).map(s => (
+                <div key={s} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.75rem', background: 'var(--bg-secondary)', borderRadius: '0.75rem' }}>
+                  <span className="badge badge-primary" style={{ fontFamily: 'monospace', fontSize: '0.75rem' }}>{s}</span>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', flex: 1 }}>Saved section</span>
+                  <Link to="/ipc-bns" className="btn btn-ghost btn-icon btn-sm"><ChevronRight size={14} /></Link>
+                </div>
+              ))
+            )}
             <Link to="/ipc-bns" className="btn btn-secondary btn-sm" style={{ justifyContent: 'center' }}><BookOpen size={14} /> {t('exploreAllSections')}</Link>
           </div>
 

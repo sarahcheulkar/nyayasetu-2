@@ -271,11 +271,28 @@ export default function Auth() {
             )}
 
             {mode === 'register' && role === 'court_officer' && (
-              <div className="form-group">
-                <label className="form-label" style={{ color: labelColor }}>Government Employee ID</label>
-                <input id="auth-empid" className="form-input" style={{ background: inputBg, borderColor: inputBorder, color: inputColor }}
-                  placeholder="Official employee ID" value={form.employeeId || ''} onChange={e => upd('employeeId', e.target.value)} />
-              </div>
+              <>
+                <div className="form-group">
+                  <label className="form-label" style={{ color: labelColor }}>Government Employee ID</label>
+                  <input id="auth-empid" className="form-input" style={{ background: inputBg, borderColor: inputBorder, color: inputColor }}
+                    placeholder="Official employee ID" value={form.employeeId || ''} onChange={e => upd('employeeId', e.target.value)} required />
+                </div>
+                <div className="form-group">
+                  <label className="form-label" style={{ color: labelColor }}>Court Name</label>
+                  <input id="auth-courtname" className="form-input" style={{ background: inputBg, borderColor: inputBorder, color: inputColor }}
+                    placeholder="e.g. Sessions Court, Pune" value={form.courtName || ''} onChange={e => upd('courtName', e.target.value)} required />
+                </div>
+                <div className="form-group">
+                  <label className="form-label" style={{ color: labelColor }}>Court Number / Section</label>
+                  <input id="auth-courtno" className="form-input" style={{ background: inputBg, borderColor: inputBorder, color: inputColor }}
+                    placeholder="e.g. Court No. 7" value={form.courtNo || ''} onChange={e => upd('courtNo', e.target.value)} required />
+                </div>
+                <div className="form-group">
+                  <label className="form-label" style={{ color: labelColor }}>District / City</label>
+                  <input id="auth-district" className="form-input" style={{ background: inputBg, borderColor: inputBorder, color: inputColor }}
+                    placeholder="e.g. Pune" value={form.district || ''} onChange={e => upd('district', e.target.value)} required />
+                </div>
+              </>
             )}
 
             <div className="form-group">

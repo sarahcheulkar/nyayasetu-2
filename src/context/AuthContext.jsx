@@ -206,7 +206,12 @@ export function AuthProvider({ children }) {
             joinedDate: new Date().toISOString().split('T')[0],
             ...(data.role === 'lawyer' && { barCouncilId: data.barId || '' }),
             ...(data.role === 'law_firm' && { firmRegNumber: data.regNo || '' }),
-            ...(data.role === 'court_officer' && { govEmployeeId: data.employeeId || '' }),
+            ...(data.role === 'court_officer' && { 
+              govEmployeeId: data.employeeId || '',
+              courtName: data.courtName || '',
+              courtNo: data.courtNo || '',
+              district: data.district || '',
+            }),
           });
         }
         return { success: true };

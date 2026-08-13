@@ -414,6 +414,40 @@ a:hover { color: var(--color-primary-light); }
 .search-input-wrapper .form-input { padding-left: 2.75rem; }
 .search-icon { position: absolute; left: 0.875rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
 
+/* ─── Input Group (Search bars) ─── */
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.input-group .input-icon {
+  position: absolute;
+  left: 0.875rem;
+  color: var(--text-muted);
+  pointer-events: none;
+  z-index: 2;
+}
+.input-group .input-field {
+  width: 100%;
+  padding: 0.625rem 0.875rem 0.625rem 2.75rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  transition: all var(--transition-fast);
+  outline: none;
+}
+.input-group .input-field:focus {
+  border-color: var(--saffron-500);
+  box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.18);
+}
+[data-theme="dark"] .input-group .input-field {
+  background: var(--bg-secondary);
+}
+
 /* ─── Gradient Backgrounds ─── */
 .gradient-teal { background: linear-gradient(135deg, var(--saffron-600) 0%, var(--saffron-400) 100%); }
 .gradient-primary { background: linear-gradient(135deg, var(--saffron-600) 0%, var(--saffron-400) 100%); }

@@ -1,4 +1,6 @@
 import { Calendar as CalendarIcon, Clock, MapPin, Plus } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+import { useGlobalState } from '../context/GlobalStateContext';
 
 // Mock schedule data
 const schedule = [
@@ -32,6 +34,22 @@ const schedule = [
 ];
 
 export default function LawyerCalendar() {
+  const { user } = useAuth();
+  const { cases } = useGlobalState();
+
+  const isDemo = ['arjun.sharma@gmail.com', 'rahul.k@lawyersdelhi.com', 'admin@mehtaassociates.in', 'registrar.pune@maharashtra.gov.in'].includes(user?.email?.toLowerCase());
+
+  const displaySchedule = isDemo ? schedule : cases
+    .filter(c => c.nextHearing && c.nextHearing !== 'Not Scheduled')
+    .map((c, index) => ({
+      id: c.id || index,
+      time: '10:30 AM',
+      title: `${c.stage || 'Hearing'} - ${c.title}`,
+      type: 'Court Appearance',
+      location: c.court || 'Scheduled Court Room',
+      duration: '1 hour',
+      status: 'Upcoming'
+    }));
   return (
     <div className="page-container animate-fadeIn">
       <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
@@ -93,33 +111,37 @@ export default function LawyerCalendar() {
 
         {/* Schedule list on the right */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          <h3 style={{ fontSize: '1.1rem', marginBottom: '0.5rem' }}>Schedule for Nov 15</h3>
-          {schedule.map(event => (
-            <div key={event.id} className="card" style={{ display: 'flex', gap: '1.5rem', padding: '1.25rem' }}>
-              <div style={{ minWidth: '80px', textAlign: 'right' }}>
-                <div style={{ fontWeight: 'bold', color: 'var(--teal-600)', fontSize: '1.1rem' }}>{event.time.split(' ')[0]}</div>
-                <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{event.time.split(' ')[1]}</div>
-              </div>
-              <div style={{ width: '2px', background: 'var(--border-light)', position: 'relative' }}>
-                <div style={{ position: 'absolute', top: 6, left: -4, width: 10, height: 10, borderRadius: '50%', background: 'var(--teal-500)' }} />
-              </div>
-              <div style={{ flex: 1 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                  <div style={{ fontWeight: 700, fontSize: '1.05rem', marginBottom: '0.25rem' }}>{event.title}</div>
-                  <span className="badge badge-primary" style={{ fontSize: '0.65rem' }}>{event.type}</span>
+          <h3 style={{ fontSize: '1.1rem', marginBottom: '0.5rem' }}>{isDemo ? 'Schedule for Nov 15' : 'Hearing Schedule'}</h3>
+          {displaySchedule.length === 0 ? (
+            <div className="card text-center" style={{ padding: '2rem' }}>No hearings scheduled.</div>
+          ) : (
+            displaySchedule.map(event => (
+              <div key={event.id} className="card" style={{ display: 'flex', gap: '1.5rem', padding: '1.25rem' }}>
+                <div style={{ minWidth: '80px', textAlign: 'right' }}>
+                  <div style={{ fontWeight: 'bold', color: 'var(--teal-600)', fontSize: '1.1rem' }}>{event.time.split(' ')[0]}</div>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{event.time.split(' ')[1]}</div>
                 </div>
-                <div style={{ display: 'flex', gap: '1rem', marginTop: '0.75rem', flexWrap: 'wrap', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}><MapPin size={14}/> {event.location}</div>
-                  {event.duration !== 'N/A' && (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}><Clock size={14}/> {event.duration}</div>
-                  )}
+                <div style={{ width: '2px', background: 'var(--border-light)', position: 'relative' }}>
+                  <div style={{ position: 'absolute', top: 6, left: -4, width: 10, height: 10, borderRadius: '50%', background: 'var(--teal-500)' }} />
+                </div>
+                <div style={{ flex: 1 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                    <div style={{ fontWeight: 700, fontSize: '1.05rem', marginBottom: '0.25rem' }}>{event.title}</div>
+                    <span className="badge badge-primary" style={{ fontSize: '0.65rem' }}>{event.type}</span>
+                  </div>
+                  <div style={{ display: 'flex', gap: '1rem', marginTop: '0.75rem', flexWrap: 'wrap', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}><MapPin size={14}/> {event.location}</div>
+                    {event.duration !== 'N/A' && (
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}><Clock size={14}/> {event.duration}</div>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))
+          )}
           
           <button className="btn btn-secondary" style={{ width: '100%', padding: '1rem', borderStyle: 'dashed' }}>
-            <Plus size={18} /> Add Event to Nov 15
+            <Plus size={18} /> Add Event
           </button>
         </div>
       </div>
