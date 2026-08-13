@@ -3,9 +3,10 @@ import numpy as np
 from sklearn.ensemble import RandomForestClassifier, VotingClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import LabelEncoder, StandardScaler
+from sklearn.preprocessing import LabelEncoder, StandardScaler, RobustScaler
 from sklearn.metrics import accuracy_score, classification_report
 from xgboost import XGBClassifier
+from catboost import CatBoostClassifier
 import joblib
 import os
 from datetime import datetime
@@ -17,7 +18,7 @@ class CaseOutcomePredictor:
         self.model_path = model_path
         self.model = None
         self.label_encoders = {}
-        self.scaler = StandardScaler()
+        self.scaler = RobustScaler()
         self.imputer = SimpleImputer(strategy='median')
         self.accuracy = 0.0
         self.last_trained = None
@@ -116,11 +117,12 @@ class CaseOutcomePredictor:
         X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 
         # Create ensemble model
-        rf_model = RandomForestClassifier(n_estimators=100, max_depth=12, random_state=42)
-        xgb_model = XGBClassifier(max_depth=7, learning_rate=0.1, n_estimators=100, random_state=42)
+        rf_model = RandomForestClassifier(n_estimators=300, max_depth=15, min_samples_split=5, random_state=42)
+        xgb_model = XGBClassifier(max_depth=10, learning_rate=0.05, n_estimators=300, reg_lambda=1.0, random_state=42)
+        cat_model = CatBoostClassifier(iterations=300, depth=8, learning_rate=0.05, l2_leaf_reg=3, verbose=0, random_state=42)
 
         self.model = VotingClassifier(
-            estimators=[('rf', rf_model), ('xgb', xgb_model)],
+            estimators=[('rf', rf_model), ('xgb', xgb_model), ('cat', cat_model)],
             voting='soft'
         )
 

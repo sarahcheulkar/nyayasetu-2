@@ -14,6 +14,17 @@
 import { ipcSections, bnsSections } from '../data/ipc_bns.js';
 import { tokenize, editDistance, STOPWORDS } from './textMatch.js';
 
+export function lookupSection(sectionId) {
+    if (!sectionId) return null;
+    const [act, ...rest] = sectionId.split('-');
+    const secNo = rest.join('-');
+    if (act === 'IPC') {
+        return ipcSections.find(s => s.section === secNo);
+    } else {
+        return bnsSections.find(s => s.section === secNo);
+    }
+}
+
 // ── Build the corpus: one document per statutory section ─────────────────────
 // We index BNS as the primary law (it replaced IPC in July 2024) and IPC for
 // historical lookups / the IPC↔BNS mapping the app advertises.

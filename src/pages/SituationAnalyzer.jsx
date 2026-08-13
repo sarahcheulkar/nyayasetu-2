@@ -75,26 +75,47 @@ export default function SituationAnalyzer() {
     }
   };
 
-  const startVoice = () => {
+  const startVoice = async () => {
     if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
-      alert('Voice input requires Chrome browser. Please open this page in Chrome.');
+      alert('Voice input requires a supported browser (Chrome, Edge, or Safari).');
       return;
     }
+
+    try {
+      // Force microphone permission prompt (Web Speech API often fails silently without this)
+      await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch (err) {
+      alert('Microphone permission denied. Please allow microphone access to use voice typing.');
+      return;
+    }
+
     const SR   = window.SpeechRecognition || window.webkitSpeechRecognition;
     const reco = new SR();
     reco.lang        = voiceLang;
     reco.continuous  = false;
     reco.interimResults = false;
     reco.maxAlternatives = 1;
+    
     reco.onresult = (e) => {
       const transcript = e.results[0][0].transcript;
       setText(prev => prev ? `${prev} ${transcript}` : transcript);
       setListening(false);
     };
-    reco.onerror = reco.onend = () => setListening(false);
-    reco.start();
-    setListening(true);
-    recogRef.current = reco;
+    
+    reco.onerror = (e) => {
+      console.error('Speech recognition error:', e.error);
+      setListening(false);
+    };
+    
+    reco.onend = () => setListening(false);
+    
+    try {
+        reco.start();
+        setListening(true);
+        recogRef.current = reco;
+    } catch (err) {
+        console.error('Failed to start speech recognition:', err);
+    }
   };
 
   const stopVoice = () => { recogRef.current?.stop(); setListening(false); };
@@ -319,6 +340,11 @@ export default function SituationAnalyzer() {
               <div style={{ fontWeight: 800, fontSize: '1.25rem', color: severityConfig[result.severity]?.color }}>
                 {result.confidence}%
               </div>
+              {result.predictedBy && (
+                <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: '0.25rem', opacity: 0.8 }}>
+                  Predicted by: {result.predictedBy}
+                </div>
+              )}
             </div>
           </div>
 

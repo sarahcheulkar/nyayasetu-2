@@ -70,7 +70,8 @@ def train_all_models():
     results.append(("Section Recommender", train_section_recommender()))
 
     # Train Situation Classifier
-    results.append(("Situation Classifier", train_situation_classifier()))
+    situations_path = os.path.join(os.path.dirname(__file__), "..", "app", "data", "situations_expanded.csv")
+    results.append(("Situation Classifier", train_situation_classifier(situations_path)))
 
     # Summary
     logger.info("\n" + "="*50)
@@ -116,7 +117,7 @@ def main():
 
     # Check if training data exists
     cases_path = os.path.join(args.data_dir, "combined_cases.csv")
-    situations_path = os.path.join(args.data_dir, "situations.csv")
+    situations_path = os.path.join(args.data_dir, "situations_expanded.csv")
 
     if not os.path.exists(cases_path):
         logger.warning(f"Combined training data not found at {cases_path}")

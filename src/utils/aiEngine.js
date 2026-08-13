@@ -2,7 +2,7 @@
 // Supports English, Hindi (हिंदी), and Marathi (मराठी) keyword matching
 
 import { tokenMatches, tokenize } from './textMatch.js';
-import { retrieveSections, formatSectionAnswer, RETRIEVAL_MIN_SCORE, RETRIEVAL_HIGH_SCORE } from './legalRetrieval.js';
+import { retrieveSections, formatSectionAnswer, RETRIEVAL_MIN_SCORE, RETRIEVAL_HIGH_SCORE, lookupSection } from './legalRetrieval.js';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 
 // Initialize Gemini API (Uses mock key if env var is not set - for demo purposes)
@@ -637,22 +637,46 @@ function explainHits(hits) {
 
 export async function analyzeSituation(text, lang = 'en') {
   try {
-    const response = await fetch(`${API_BASE_URL}/classify-situation`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ description: text, language: lang })
-    });
+    const [situationRes, sectionRes] = await Promise.all([
+      fetch(`${API_BASE_URL}/classify-situation`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ description: text, language: lang })
+      }).catch(err => null),
+      fetch(`${API_BASE_URL}/recommend-sections`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ incident_description: text })
+      }).catch(err => null)
+    ]);
 
-    if (response.ok) {
-      const data = await response.json();
+    if (situationRes && situationRes.ok) {
+      const data = await situationRes.json();
+      
+      let sectionDetails = [];
+      if (sectionRes && sectionRes.ok) {
+          const secData = await sectionRes.json();
+          sectionDetails = secData.recommendations.map(r => {
+              const lookup = lookupSection(r.section);
+              return {
+                  label: r.section,
+                  description: lookup ? lookup.description : (r.description || `Relevance: ${r.relevance} (${r.confidence}%)`),
+                  punishment: lookup ? lookup.punishment : 'Refer to the Bare Act for precise punishment guidelines.',
+                  mapping: lookup ? (lookup.act === 'BNS' && lookup.ipcEquivalent ? `was ${lookup.ipcEquivalent.replace('-', ' ')}` : (lookup.act === 'IPC' && lookup.bnsEquivalent ? `now ${lookup.bnsEquivalent.replace('-', ' ')}` : '')) : ''
+              };
+          });
+      }
+
       return {
         rights: data.applicable_laws.map(law => ({ title: law, article: '', desc: 'Legal provision applicable to your situation.' })),
         eli5: data.summary,
         steps: data.recommended_steps,
-        emergencyAction: data.emergency_contacts ? data.emergency_contacts[0] : null,
+        emergencyAction: data.emergency_contacts && data.emergency_contacts.length > 0 ? data.emergency_contacts[0] : null,
         severity: data.priority.toLowerCase(),
-        confidence: Math.floor(data.confidence), // Removed * 100 because backend already returns 0-100
-        sections: data.applicable_laws
+        confidence: Math.floor(data.confidence),
+        sections: sectionDetails.length > 0 ? sectionDetails.map(d => d.label) : data.applicable_laws,
+        sectionDetails: sectionDetails.length > 0 ? sectionDetails : undefined,
+        predictedBy: 'trained model'
       };
     }
   } catch (error) {
@@ -660,30 +684,23 @@ export async function analyzeSituation(text, lang = 'en') {
   }
 
   // ── Offline analysis (RAG + rules) ─────────────────────────────────────────
-  // Two complementary signals: (a) fuzzy match against the curated, actionable
-  // situation rules (helplines, steps, FIR templates); (b) RAG retrieval that
-  // ranks the BNS/IPC corpus to pin down the precise section(s) and explain
-  // them. Combining the two lets the analyzer handle far more situations than
-  // the 17 hand-written rules alone, and always explains the law it cites.
   const lower = text.toLowerCase();
-  const situation = matchSituation(lower);            // typo-tolerant rule match
+  const situation = matchSituation(lower);
   const hits = retrieveSections(text, 4);
   const sectionDetails = explainHits(hits);
   const strong = hits.length && hits[0].score >= RETRIEVAL_HIGH_SCORE;
 
-  // 1. A curated rule matched — return its rich guidance, enriched with the
-  //    retrieved, explained sections so the user sees what each law means.
+  // 1. A curated rule matched
   if (situation) {
     return {
       ...situation,
       sectionDetails: sectionDetails.length ? sectionDetails : undefined,
       confidence: strong ? 92 : sectionDetails.length ? 84 : 76,
+      predictedBy: 'API / Fallback'
     };
   }
 
-  // 2. No curated rule, but retrieval confidently identifies the section(s) —
-  //    build a grounded answer from the corpus (this is what lets the analyzer
-  //    handle situations we never hand-wrote a rule for).
+  // 2. No curated rule, but retrieval confidently identifies the section(s)
   if (hits.length && hits[0].score >= RETRIEVAL_MIN_SCORE) {
     const top = hits[0].doc;
     const mapped = top.ipcEquivalent ? `, formerly ${top.ipcEquivalent.replace('-', ' ')}`
@@ -694,8 +711,9 @@ export async function analyzeSituation(text, lang = 'en') {
         article: d.mapping ? `${d.act} ${d.number} (${d.mapping})` : `${d.act} ${d.number}`,
         desc: `${d.description} Punishment: ${d.punishment}.`,
       })),
-      sections: sectionDetails.map(d => d.label),
+      sections: hits.map(h => `${h.act}-${h.section}`),
       sectionDetails,
+      predictedBy: 'API / Fallback',
       eli5: `Your situation appears to involve ${top.title.toLowerCase()}. In simple terms: ${top.description}`,
       reason: `Based on your description, the most relevant law is ${top.act} Section ${top.number} (${top.title})${mapped}. ${top.description} The related sections listed below may also apply depending on the exact facts — describe more detail for a sharper match.`,
       steps: [
@@ -972,7 +990,8 @@ export async function predictOutcome(formData) {
           impact: f.impact,
           icon: f.impact === 'positive' ? '✅' : '⚠️'
         })),
-        confidence: data.confidence_score
+        confidence: data.confidence_score,
+        predictedBy: 'trained model'
       };
     }
   } catch (error) {

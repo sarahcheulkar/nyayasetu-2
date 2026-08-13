@@ -154,7 +154,7 @@ export default function OutcomePredictor() {
             </div>
 
             <div className="form-group">
-              <label className="form-label">Evidence Strength</label>
+              <label className="form-label">Evidence strength against my client</label>
               <select id="outcome-evidence" className="form-select" value={form.evidenceStrength} onChange={e => upd('evidenceStrength', e.target.value)}>
                 <option value="">Select evidence strength...</option>
                 {evidenceLevels.map(e => <option key={e.id} value={e.id}>{e.label}</option>)}
@@ -229,6 +229,11 @@ export default function OutcomePredictor() {
                 <div className="progress-bar" style={{ marginTop: '0.75rem' }}>
                   <div className="progress-fill" style={{ width: `${result.confidence}%` }} />
                 </div>
+                {result.predictedBy && (
+                  <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '0.75rem', opacity: 0.8 }}>
+                    Predicted by: {result.predictedBy}
+                  </div>
+                )}
               </div>
 
               {/* Visual Charts Grid */}

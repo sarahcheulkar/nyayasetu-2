@@ -1,56 +1,33 @@
 description,situation_type
-Police arrested me without reason,police_arrest
-I need help with: Police arrested me without reason,police_arrest
-My husband beats me,domestic_violence
-I need help with: My husband beats me,domestic_violence
-Someone cheated me online,fraud_crime
-I need help with: Someone cheated me online,fraud_crime
-My data was leaked,privacy_breach
-I need help with: My data was leaked,privacy_breach
-Landlord evicting me illegally,tenant_landlord
-I need help with: Landlord evicting me illegally,tenant_landlord
-Car accident victim,traffic_accident
-I need help with: Car accident victim,traffic_accident
-Wrongful termination,employment_issue
-I need help with: Wrongful termination,employment_issue
+Police arrested me without telling me the reason,police_arrest
+I was taken into custody for questioning,police_arrest
+Police detained me at the police station,police_arrest
+I need help with police arrest procedures,police_arrest
+My husband beats me regularly,domestic_violence
+Domestic violence in my marriage,domestic_violence
+In-laws are harassing and abusing me,domestic_violence
+Physical abuse by spouse,domestic_violence
+Someone cheated me and took my money,fraud_crime
+Online fraud through bank account,fraud_crime
+Investment scam stole my savings,fraud_crime
+Fake company cheated me,fraud_crime
+My personal data was leaked online,privacy_breach
+Privacy violation by company,privacy_breach
+Unauthorized use of my personal information,privacy_breach
+Data breach affected my privacy,privacy_breach
+Landlord trying to evict me illegally,tenant_landlord
+Not returning my security deposit,tenant_landlord
+Rent increase without notice,tenant_landlord
+Tenant rights violation,tenant_landlord
+Car accident injured me,traffic_accident
+Hit by vehicle on road,traffic_accident
+Motor accident claim needed,traffic_accident
+Traffic accident compensation,traffic_accident
+Wrongful termination from job,employment_issue
+Non-payment of salary,employment_issue
+Harassment at workplace,employment_issue
+Unfair labor practices,employment_issue
+Neighbor encroaching on my land,property_dispute
 Property ownership dispute,property_dispute
-I need help with: Property ownership dispute,property_dispute
-mera paisa chori ho gaya,fraud_crime
-landlord is harassing me,tenant_landlord
-landlord tang kar raha hai,tenant_landlord
-police ne bina warrant pakad liya bhai,police_arrest
-pati roz marta hai,domestic_violence
-online scam ho gaya,fraud_crime
-mera upi se paisa kat gaya,fraud_crime
-kisi ne mera data leak kar diya,privacy_breach
-boss ne nikal diya,employment_issue
-meri salary nahi di company ne,employment_issue
-road par accident ho gaya,traffic_accident
-mera ghar kabza kar liya,property_dispute
-zameen pe kabza kiya hai,property_dispute
-bachhe ke sath chhed chhad,child_abuse
-doctor ne galat dawa di,medical_negligence
-kharab product bhej diya,consumer_complaint
-pradushan faila rahe hain,environmental_pollution
-recovery agent dhamka raha hai,loan_harassment
-rti reject ho gayi,rti_denial
-gaane sun raha hu in the morning,normal_scenario
-kitaab padh raha hu yesterday,normal_scenario
-kuch nahi hua today,normal_scenario
-padosi se baat kar raha hu right now,normal_scenario
-the weather is nice today right now,normal_scenario
-listening to music. no problem.,normal_scenario
-im just chilling in the morning,normal_scenario
-kitaab padh raha hu. no problem.,normal_scenario
-mummy ka phone aaya tha today,normal_scenario
-drinking coffee at a cafe in the morning,normal_scenario
-listening to music just now,normal_scenario
-office ja raha hu in the morning,normal_scenario
-my mom called me. no problem.,normal_scenario
-playing video games at night,normal_scenario
-walking my dog in the park in the morning,normal_scenario
-office ja raha hu just now,normal_scenario
-coffee pee raha hu just now,normal_scenario
-sab theek hai yesterday,normal_scenario
-mera dost ne mujhe hi bola in the morning,normal_scenario
-khana bana raha hu,normal_scenario
+Boundary wall issue,property_dispute
+Land title dispute,property_dispute

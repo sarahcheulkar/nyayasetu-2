@@ -79,7 +79,7 @@ async def classify_situation(request: SituationClassificationRequest):
     """Classify legal situation from natural language description"""
     try:
         classifier = get_situation_classifier()
-        result = classifier.classify(request.description, request.language)
+        result = classifier.predict(request.description)
         return result
     except Exception as e:
         logger.error(f"Situation classification failed: {e}")
