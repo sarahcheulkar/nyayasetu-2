@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import {
   Gavel, Calendar, FileText, BarChart2, List, CheckCircle,
   XCircle, Clock, AlertCircle, Search, Filter, Plus,
@@ -23,7 +24,16 @@ const statusStyle = {
 export default function CourtDashboard() {
   const { user } = useAuth();
   const { cases, updateCaseStatus } = useGlobalState();
+  const location = useLocation();
   const [tab, setTab] = useState('Cause List');
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const tabParam = params.get('tab');
+    if (tabParam && TABS.includes(tabParam)) {
+      setTab(tabParam);
+    }
+  }, [location.search]);
   const [orderForm, setOrderForm] = useState({ caseId: '', orderType: '', orderText: '', nextDate: '', bail: '' });
   const [orderSaved, setOrderSaved] = useState(false);
   const [orders, setOrders] = useState(courtData.recentOrders);
