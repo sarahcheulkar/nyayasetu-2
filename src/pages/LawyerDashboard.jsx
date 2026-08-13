@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Scale, Briefcase, Users, DollarSign, Clock, CheckSquare,
   Calendar, FileText, BookOpen, TrendingUp, Star, Phone,
-  AlertCircle, CheckCircle, Circle, PlayCircle, Timer, Plus
+  AlertCircle, CheckCircle, Circle, PlayCircle, Timer, Plus,
+  Building2, Send, LogOut
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { myLawyerData } from '../data/dashboard_data';
@@ -11,6 +12,11 @@ import { useGlobalState } from '../context/GlobalStateContext';
 import NewCaseModal from '../components/NewCaseModal';
 import LogTimeModal from '../components/LogTimeModal';
 import { Doughnut, Bar } from 'react-chartjs-2';
+import {
+  submitFirmRequest,
+  onLawyerRequestStatus,
+  disconnectFirm
+} from '../firebase/collections';
 import {
   Chart, ArcElement, Tooltip, Legend,
   CategoryScale, LinearScale, BarElement
@@ -40,6 +46,65 @@ export default function LawyerDashboard() {
   const [tab, setTab] = useState('My Dashboard');
   const [tasksDone, setTasksDone] = useState([]);
   const [selectedCase, setSelectedCase] = useState(null);
+  
+  const [requestStatus, setRequestStatus] = useState(null);
+  const [firmInput, setFirmInput] = useState('');
+  const [reqLoading, setReqLoading] = useState(false);
+  const [reqError, setReqError] = useState('');
+  const [reqSuccess, setReqSuccess] = useState('');
+
+  // Real-time listener for connection status
+  useEffect(() => {
+    if (!isFirebase || !user?.id) return;
+    
+    let unsub;
+    try {
+      unsub = onLawyerRequestStatus(user.id, (statusDoc) => {
+        setRequestStatus(statusDoc);
+      });
+    } catch (e) {
+      console.warn('onLawyerRequestStatus listener failed', e);
+    }
+    
+    return () => {
+      if (unsub) {
+        try {
+          unsub();
+        } catch {}
+      }
+    };
+  }, [user?.id, isFirebase]);
+
+  const handleSendConnectionRequest = async () => {
+    if (!firmInput.trim()) return;
+    setReqLoading(true);
+    setReqError('');
+    setReqSuccess('');
+    try {
+      const firm = await submitFirmRequest(user.id, user.name || 'Advocate', user.email, firmInput);
+      setReqSuccess(`Request submitted successfully to ${firm.name || 'Firm'}!`);
+      setFirmInput('');
+    } catch (err) {
+      setReqError(err.message || 'Failed to submit request.');
+    } finally {
+      setReqLoading(false);
+    }
+  };
+
+  const handleDisconnect = async () => {
+    if (!window.confirm('Are you sure you want to disconnect from this Law Firm?')) return;
+    setReqLoading(true);
+    setReqError('');
+    setReqSuccess('');
+    try {
+      await disconnectFirm(user.id, requestStatus?.firmName || 'the Law Firm');
+      setReqSuccess('Successfully disconnected from firm.');
+    } catch (err) {
+      setReqError(err.message || 'Failed to disconnect.');
+    } finally {
+      setReqLoading(false);
+    }
+  };
   const [showNewCaseModal, setShowNewCaseModal] = useState(false);
   const [showLogTimeModal, setShowLogTimeModal] = useState(false);
   const d = myLawyerData;
@@ -176,15 +241,66 @@ export default function LawyerDashboard() {
               )}
             </div>
 
-            {/* Verdict Chart */}
-            <div className="card">
-              <h4 style={{ marginBottom: '1rem', textAlign: 'center' }}>Case Outcomes</h4>
-              <Doughnut data={verdictData} options={{ plugins: { legend: { position: 'bottom' } }, cutout: '62%' }} />
-              <div style={{ textAlign: 'center', marginTop: '0.75rem' }}>
-                <span style={{ fontWeight: 800, fontSize: '1.5rem', color: '#10b981' }}>
-                  {winRatePercent}
-                </span>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Win Rate</div>
+            {/* Column 3: Stats & Connection */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+              {/* Verdict Chart */}
+              <div className="card" style={{ margin: 0 }}>
+                <h4 style={{ marginBottom: '1rem', textAlign: 'center' }}>Case Outcomes</h4>
+                <Doughnut data={verdictData} options={{ plugins: { legend: { position: 'bottom' } }, cutout: '62%' }} />
+                <div style={{ textAlign: 'center', marginTop: '0.75rem' }}>
+                  <span style={{ fontWeight: 800, fontSize: '1.5rem', color: '#10b981' }}>
+                    {winRatePercent}
+                  </span>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Win Rate</div>
+                </div>
+              </div>
+
+              {/* Law Firm Connection */}
+              <div className="card" style={{ margin: 0 }}>
+                <h4 style={{ marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '1rem' }}>
+                  <Building2 size={16} color="#7c3aed" /> Law Firm Connection
+                </h4>
+                
+                {requestStatus?.status === 'accepted' ? (
+                  <div>
+                    <div style={{ fontSize: '0.85rem', marginBottom: '0.375rem', color: 'var(--text-muted)' }}>Connected to:</div>
+                    <div style={{ fontWeight: 700, fontSize: '0.9rem', marginBottom: '0.25rem' }}>{requestStatus.firmName}</div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>{requestStatus.firmEmail}</div>
+                    <button className="btn btn-secondary btn-sm w-full" style={{ justifyContent: 'center' }} onClick={handleDisconnect} disabled={reqLoading}>
+                      <LogOut size={14} style={{ marginRight: '0.25rem' }} /> Disconnect from Firm
+                    </button>
+                  </div>
+                ) : requestStatus?.status === 'pending' ? (
+                  <div>
+                    <div style={{ fontSize: '0.85rem', marginBottom: '0.375rem', color: 'var(--text-muted)' }}>Request pending with:</div>
+                    <div style={{ fontWeight: 700, fontSize: '0.9rem', marginBottom: '0.25rem' }}>{requestStatus.firmName}</div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '1.5rem' }}>{requestStatus.firmEmail}</div>
+                    <span className="badge badge-warning w-full" style={{ display: 'block', textAlign: 'center', padding: '0.375rem 0' }}>⌛ Pending Approval</span>
+                  </div>
+                ) : (
+                  <div>
+                    <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: '0.75rem', lineHeight: 1.4 }}>
+                      Enter your Law Firm's unique ID or registered Email to join the firm and receive cases.
+                    </p>
+                    <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.5rem' }}>
+                      <input 
+                        type="text" 
+                        placeholder="Firm ID or Email..." 
+                        className="form-input" 
+                        style={{ flex: 1, padding: '0.375rem 0.625rem', fontSize: '0.8rem', background: 'var(--bg-secondary)', border: '1px solid var(--border-light)' }} 
+                        value={firmInput} 
+                        onChange={e => setFirmInput(e.target.value)} 
+                        disabled={reqLoading}
+                      />
+                      <button className="btn btn-primary btn-sm" onClick={handleSendConnectionRequest} disabled={reqLoading || !firmInput.trim()}>
+                        <Send size={12} />
+                      </button>
+                    </div>
+                  </div>
+                )}
+                
+                {reqError && <div style={{ color: 'var(--danger-color)', fontSize: '0.75rem', marginTop: '0.5rem' }}>⚠️ {reqError}</div>}
+                {reqSuccess && <div style={{ color: 'var(--primary-color)', fontSize: '0.75rem', marginTop: '0.5rem' }}>✅ {reqSuccess}</div>}
               </div>
             </div>
           </div>

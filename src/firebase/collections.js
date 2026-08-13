@@ -466,3 +466,156 @@ export async function getAuditLogsForFile(fileId) {
   return snap.docs.map(d => ({ id: d.id, ...d.data() }));
 }
 
+// ══════════════════════════════════════════════════════════
+// LAW FIRM CONNECTIONS
+// ══════════════════════════════════════════════════════════
+
+/** Submit a connection request to a specific firm (by UID or Email) */
+export async function submitFirmRequest(lawyerId, lawyerName, lawyerEmail, searchInput) {
+  const trimmed = String(searchInput || '').trim();
+  if (!trimmed) throw new Error('Search input cannot be empty.');
+
+  // Try UID first
+  let firmSnap = await getDoc(doc(db, 'users', trimmed));
+  let firmData = firmSnap.exists() && firmSnap.data().role === 'law_firm' ? { id: firmSnap.id, ...firmSnap.data() } : null;
+
+  if (!firmData) {
+    // Try Email query
+    const q = query(collection(db, 'users'), where('role', '==', 'law_firm'), where('email', '==', trimmed.toLowerCase()));
+    const qSnap = await getDocs(q);
+    if (!qSnap.empty) {
+      const first = qSnap.docs[0];
+      firmData = { id: first.id, ...first.data() };
+    }
+  }
+
+  if (!firmData) {
+    throw new Error('No Law Firm found matching this ID or Email.');
+  }
+
+  // Create pending connection record
+  const connRef = doc(db, 'firm_connections', `${lawyerId}_${firmData.id}`);
+  await setDoc(connRef, {
+    lawyerId,
+    lawyerName,
+    lawyerEmail,
+    firmId: firmData.id,
+    firmName: firmData.name || 'Law Firm',
+    firmEmail: firmData.email || '',
+    status: 'pending',
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  });
+
+  return firmData;
+}
+
+/** Listen to pending requests for a specific firm */
+export function onFirmRequests(firmId, callback) {
+  return onSnapshot(
+    query(collection(db, 'firm_connections'), where('firmId', '==', firmId), where('status', '==', 'pending')),
+    (snap) => callback(snap.docs.map(d => ({ id: d.id, ...d.data() })))
+  );
+}
+
+/** Listen to requests/status for a specific lawyer */
+export function onLawyerRequestStatus(lawyerId, callback) {
+  return onSnapshot(
+    query(collection(db, 'firm_connections'), where('lawyerId', '==', lawyerId)),
+    (snap) => {
+      if (snap.empty) {
+        callback(null);
+      } else {
+        const sorted = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a,b) => {
+          const tB = b.createdAt?.seconds || b.createdAt?.toMillis?.() || 0;
+          const tA = a.createdAt?.seconds || a.createdAt?.toMillis?.() || 0;
+          return tB - tA;
+        });
+        callback(sorted[0]);
+      }
+    }
+  );
+}
+
+/** Accept a lawyer connection request */
+export async function acceptFirmRequest(requestId, lawyerId, firmId, firmName) {
+  await updateDoc(doc(db, 'firm_connections', requestId), {
+    status: 'accepted',
+    updatedAt: serverTimestamp(),
+  });
+
+  await updateDoc(doc(db, 'users', lawyerId), {
+    firmId,
+    firmName,
+    updatedAt: serverTimestamp(),
+  });
+
+  await addDoc(collection(db, 'users', lawyerId, 'notifications'), {
+    title: 'Connection Approved',
+    desc: `Your request to join ${firmName} has been approved.`,
+    type: 'success',
+    read: false,
+    createdAt: serverTimestamp(),
+  });
+}
+
+/** Deny a lawyer connection request */
+export async function denyFirmRequest(requestId, lawyerId, firmName) {
+  await deleteDoc(doc(db, 'firm_connections', requestId));
+
+  await addDoc(collection(db, 'users', lawyerId, 'notifications'), {
+    title: 'Connection Request Declined',
+    desc: `Your request to join ${firmName} was declined.`,
+    type: 'warning',
+    read: false,
+    createdAt: serverTimestamp(),
+  });
+}
+
+/** Disconnect lawyer from firm */
+export async function disconnectFirm(lawyerId, firmName) {
+  await updateDoc(doc(db, 'users', lawyerId), {
+    firmId: null,
+    firmName: null,
+    updatedAt: serverTimestamp(),
+  });
+
+  const q = query(collection(db, 'firm_connections'), where('lawyerId', '==', lawyerId));
+  const snap = await getDocs(q);
+  for (const d of snap.docs) {
+    await deleteDoc(doc(db, 'firm_connections', d.id));
+  }
+
+  await addDoc(collection(db, 'users', lawyerId, 'notifications'), {
+    title: 'Disconnected from Firm',
+    desc: `You are no longer associated with ${firmName || 'the Law Firm'}.`,
+    type: 'info',
+    read: false,
+    createdAt: serverTimestamp(),
+  });
+}
+
+/** Listen to active firm members */
+export function onFirmMembers(firmId, callback) {
+  return onSnapshot(
+    query(collection(db, 'users'), where('role', '==', 'lawyer'), where('firmId', '==', firmId)),
+    (snap) => callback(snap.docs.map(d => ({ id: d.id, ...d.data() })))
+  );
+}
+
+/** Assign a firm case to a lawyer */
+export async function assignCaseToLawyer(citizenId, caseId, lawyerId, lawyerName, firmName) {
+  await updateDoc(doc(db, 'users', citizenId, 'cases', caseId), {
+    lawyerId,
+    updatedAt: serverTimestamp(),
+  });
+
+  await addDoc(collection(db, 'users', lawyerId, 'notifications'), {
+    title: 'Case Assigned',
+    desc: `You have been assigned a new case by ${firmName || 'your Law Firm'}.`,
+    type: 'info',
+    read: false,
+    createdAt: serverTimestamp(),
+  });
+}
+
