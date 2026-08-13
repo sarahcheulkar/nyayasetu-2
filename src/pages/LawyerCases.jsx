@@ -1,5 +1,7 @@
 import { Briefcase, Search, Filter } from 'lucide-react';
 import { useState } from 'react';
+import { useAuth } from '../context/AuthContext';
+import { useGlobalState } from '../context/GlobalStateContext';
 
 // Mock data for lawyer cases
 const lawyerCases = [
@@ -58,13 +60,18 @@ const lawyerCases = [
 ];
 
 export default function LawyerCases() {
+  const { user } = useAuth();
+  const { cases } = useGlobalState();
   const [selected, setSelected] = useState(null);
   const [search, setSearch] = useState('');
 
-  const filteredCases = lawyerCases.filter(c => 
-    c.title.toLowerCase().includes(search.toLowerCase()) || 
-    c.id.toLowerCase().includes(search.toLowerCase()) ||
-    c.client.toLowerCase().includes(search.toLowerCase())
+  const isDemo = ['arjun.sharma@gmail.com', 'rahul.k@lawyersdelhi.com', 'admin@mehtaassociates.in', 'registrar.pune@maharashtra.gov.in'].includes(user?.email?.toLowerCase());
+  const displayCases = isDemo ? lawyerCases : cases;
+
+  const filteredCases = displayCases.filter(c => 
+    (c.title || '').toLowerCase().includes(search.toLowerCase()) || 
+    (c.id || '').toLowerCase().includes(search.toLowerCase()) ||
+    (c.client || c.clientEmail || '').toLowerCase().includes(search.toLowerCase())
   );
 
   return (
@@ -97,26 +104,29 @@ export default function LawyerCases() {
           {filteredCases.length === 0 ? (
             <div className="card text-center" style={{ padding: '2rem' }}>No cases found matching your search.</div>
           ) : (
-            filteredCases.map(c => (
-              <div key={c.id} className="card" style={{ cursor: 'pointer', borderLeft: selected?.id === c.id ? '4px solid var(--teal-500)' : undefined }} onClick={() => setSelected(selected?.id === c.id ? null : c)}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                  <div>
-                    <div style={{ fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.25rem' }}>{c.title}</div>
-                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{c.id}</div>
-                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>{c.court}</div>
+            filteredCases.map(c => {
+              const statusVal = c.status || c.stage || 'Active';
+              return (
+                <div key={c.id} className="card" style={{ cursor: 'pointer', borderLeft: selected?.id === c.id ? '4px solid var(--teal-500)' : undefined }} onClick={() => setSelected(selected?.id === c.id ? null : c)}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                    <div>
+                      <div style={{ fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.25rem' }}>{c.title}</div>
+                      <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{c.id}</div>
+                      <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>{c.court}</div>
+                    </div>
+                    <span className={`badge ${statusVal === 'Pending Trial' || statusVal === 'Mediation' || statusVal === 'Evidence Recording' || statusVal === 'Arguments' ? 'badge-warning' : 'badge-info'}`} style={{ fontSize: '0.65rem' }}>{statusVal}</span>
                   </div>
-                  <span className={`badge ${c.status === 'Pending Trial' || c.status === 'Mediation' ? 'badge-warning' : 'badge-info'}`} style={{ fontSize: '0.65rem' }}>{c.status}</span>
+                  <div style={{ display: 'flex', gap: '1rem', marginTop: '0.75rem', flexWrap: 'wrap' }}>
+                    <div style={{ fontSize: '0.8rem' }}>📅 Next: <strong style={{ color: 'var(--teal-600)' }}>{c.nextHearing || 'Not Scheduled'}</strong></div>
+                    <div style={{ fontSize: '0.8rem' }}>⚖️ {c.type || 'Legal Matter'}</div>
+                    <div style={{ fontSize: '0.8rem' }}>👤 Client: {c.client || c.clientEmail || 'N/A'}</div>
+                  </div>
+                  <div className="tags" style={{ marginTop: '0.625rem' }}>
+                    {(c.sections || []).map(s => <span key={s} className="badge badge-primary" style={{ fontSize: '0.65rem' }}>{s}</span>)}
+                  </div>
                 </div>
-                <div style={{ display: 'flex', gap: '1rem', marginTop: '0.75rem', flexWrap: 'wrap' }}>
-                  <div style={{ fontSize: '0.8rem' }}>📅 Next: <strong style={{ color: 'var(--teal-600)' }}>{c.nextHearing}</strong></div>
-                  <div style={{ fontSize: '0.8rem' }}>⚖️ {c.type}</div>
-                  <div style={{ fontSize: '0.8rem' }}>👤 Client: {c.client}</div>
-                </div>
-                <div className="tags" style={{ marginTop: '0.625rem' }}>
-                  {c.sections.map(s => <span key={s} className="badge badge-primary" style={{ fontSize: '0.65rem' }}>{s}</span>)}
-                </div>
-              </div>
-            ))
+              );
+            })
           )}
         </div>
         
@@ -132,7 +142,7 @@ export default function LawyerCases() {
 
             <div style={{ fontWeight: 700, fontSize: '0.875rem', marginBottom: '1rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Case Timeline</div>
             <div className="timeline">
-              {selected.timeline.map((t, i) => (
+              {(selected.timeline || []).map((t, i) => (
                 <div key={i} className="timeline-item">
                   <div className={`timeline-dot ${t.status === 'active' ? 'active' : ''}`} />
                   <div className="timeline-date">{t.date}</div>
@@ -146,7 +156,7 @@ export default function LawyerCases() {
             </div>
             <div style={{ marginTop: '1rem', padding: '1rem', background: 'var(--bg-secondary)', borderRadius: '0.75rem' }}>
               <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '0.25rem' }}>CURRENT STAGE</div>
-              <div style={{ fontWeight: 700, color: 'var(--teal-600)' }}>{selected.caseStage}</div>
+              <div style={{ fontWeight: 700, color: 'var(--teal-600)' }}>{selected.caseStage || selected.stage || 'Hearing'}</div>
             </div>
           </div>
         ) : (

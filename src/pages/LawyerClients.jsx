@@ -1,5 +1,7 @@
 import { Users, Search, Phone, Mail, FileText, Plus } from 'lucide-react';
 import { useState } from 'react';
+import { useAuth } from '../context/AuthContext';
+import { useGlobalState } from '../context/GlobalStateContext';
 
 // Mock data for lawyer clients
 const lawyerClients = [
@@ -50,13 +52,18 @@ const lawyerClients = [
 ];
 
 export default function LawyerClients() {
+  const { user } = useAuth();
+  const { clients } = useGlobalState();
   const [selected, setSelected] = useState(null);
   const [search, setSearch] = useState('');
 
-  const filteredClients = lawyerClients.filter(c => 
-    c.name.toLowerCase().includes(search.toLowerCase()) || 
-    c.email.toLowerCase().includes(search.toLowerCase()) ||
-    c.phone.includes(search)
+  const isDemo = ['arjun.sharma@gmail.com', 'rahul.k@lawyersdelhi.com', 'admin@mehtaassociates.in', 'registrar.pune@maharashtra.gov.in'].includes(user?.email?.toLowerCase());
+  const displayClients = isDemo ? lawyerClients : clients;
+
+  const filteredClients = displayClients.filter(c => 
+    (c.name || '').toLowerCase().includes(search.toLowerCase()) || 
+    (c.email || '').toLowerCase().includes(search.toLowerCase()) ||
+    (c.phone || '').includes(search)
   );
 
   return (
@@ -96,18 +103,18 @@ export default function LawyerClients() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                   <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
                     <div style={{ width: 40, height: 40, borderRadius: '50%', background: 'var(--teal-100)', color: 'var(--teal-700)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold' }}>
-                      {c.name.charAt(0)}
+                      {(c.name || 'C').charAt(0)}
                     </div>
                     <div>
                       <div style={{ fontWeight: 700, fontSize: '1rem' }}>{c.name}</div>
                       <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>ID: {c.id}</div>
                     </div>
                   </div>
-                  <span className={`badge ${c.status === 'Active' ? 'badge-primary' : 'badge-secondary'}`} style={{ fontSize: '0.65rem' }}>{c.status}</span>
+                  <span className={`badge ${c.status === 'Active' ? 'badge-primary' : 'badge-secondary'}`} style={{ fontSize: '0.65rem' }}>{c.status || 'Active'}</span>
                 </div>
                 <div style={{ display: 'flex', gap: '1rem', marginTop: '1rem', flexWrap: 'wrap' }}>
-                  <div style={{ fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '0.25rem' }}><Phone size={14} color="var(--text-muted)"/> {c.phone}</div>
-                  <div style={{ fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '0.25rem' }}><Mail size={14} color="var(--text-muted)"/> {c.email}</div>
+                  <div style={{ fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '0.25rem' }}><Phone size={14} color="var(--text-muted)"/> {c.phone || 'N/A'}</div>
+                  <div style={{ fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '0.25rem' }}><Mail size={14} color="var(--text-muted)"/> {c.email || 'N/A'}</div>
                 </div>
               </div>
             ))
@@ -118,11 +125,11 @@ export default function LawyerClients() {
           <div className="card animate-slideLeft" style={{ position: 'sticky', top: '5rem', height: 'fit-content' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
               <div style={{ width: 64, height: 64, borderRadius: '50%', background: 'var(--teal-100)', color: 'var(--teal-700)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', fontWeight: 'bold' }}>
-                {selected.name.charAt(0)}
+                {(selected.name || 'C').charAt(0)}
               </div>
               <div>
                 <h3 style={{ marginBottom: '0.25rem' }}>{selected.name}</h3>
-                <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>Client since {selected.joinDate}</div>
+                <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>Client since {selected.joinDate || selected.since || 'N/A'}</div>
               </div>
             </div>
             
@@ -136,16 +143,16 @@ export default function LawyerClients() {
               <div style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '0.5rem', textTransform: 'uppercase' }}>Client Overview</div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
                 <span style={{ fontSize: '0.85rem' }}>Total Cases:</span>
-                <span style={{ fontWeight: 'bold' }}>{selected.totalCases}</span>
+                <span style={{ fontWeight: 'bold' }}>{selected.totalCases || selected.cases || 0}</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <span style={{ fontSize: '0.85rem' }}>Active Cases:</span>
-                <span style={{ fontWeight: 'bold', color: 'var(--teal-600)' }}>{selected.activeCases}</span>
+                <span style={{ fontWeight: 'bold', color: 'var(--teal-600)' }}>{selected.activeCases || selected.cases || 0}</span>
               </div>
             </div>
 
             <div style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '0.5rem', textTransform: 'uppercase' }}>Private Notes</div>
-            <p style={{ fontSize: '0.875rem', lineHeight: '1.5' }}>{selected.notes}</p>
+            <p style={{ fontSize: '0.875rem', lineHeight: '1.5' }}>{selected.notes || 'No notes recorded.'}</p>
           </div>
         ) : (
           <div className="card text-center" style={{ padding: '3rem', opacity: 0.6, height: 'fit-content' }}>

@@ -111,13 +111,6 @@ const navByRole = {
       { to: '/',          label: 'Home',          icon: Home, exact: true },
       { to: '/dashboard', label: 'Court Console', icon: Gavel },
     ]},
-    { label: 'Court Functions', items: [
-      { to: '/coming-soon', label: 'Cause List',    icon: List },
-      { to: '/coming-soon', label: 'Case Registry', icon: Archive },
-      { to: '/coming-soon', label: 'Record Orders', icon: FileText },
-      { to: '/coming-soon', label: 'Statistics',    icon: BarChart2 },
-      { to: '/coming-soon', label: 'Scheduling',    icon: Calendar },
-    ]},
     { label: 'Legal Reference', items: [
       { to: '/law-search',      label: 'Law Search',     icon: Search },
       { to: '/ipc-bns',         label: 'IPC / BNS',      icon: BookOpen },

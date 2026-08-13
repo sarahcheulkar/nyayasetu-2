@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import {
   Gavel, Calendar, FileText, BarChart2, List, CheckCircle,
   XCircle, Clock, AlertCircle, Search, Filter, Plus,
@@ -23,23 +24,44 @@ const statusStyle = {
 export default function CourtDashboard() {
   const { user, isFirebase } = useAuth();
   const { cases, updateCaseStatus } = useGlobalState();
-  const [tab, setTab] = useState('Cause List');
+  const location = useLocation();
+
+  const getInitialTab = () => {
+    const params = new URLSearchParams(location.search);
+    const tabParam = params.get('tab');
+    if (tabParam === 'Record Orders' || tabParam === 'Record Order') return 'Record Order';
+    if (tabParam && TABS.includes(tabParam)) return tabParam;
+    return 'Cause List';
+  };
+
+  const [tab, setTab] = useState(getInitialTab);
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const tabParam = params.get('tab');
+    if (tabParam === 'Record Orders' || tabParam === 'Record Order') {
+      setTab('Record Order');
+    } else if (tabParam && TABS.includes(tabParam)) {
+      setTab(tabParam);
+    }
+  }, [location.search]);
   const [orderForm, setOrderForm] = useState({ caseId: '', orderType: '', orderText: '', nextDate: '', bail: '' });
   const [orderSaved, setOrderSaved] = useState(false);
-  const [orders, setOrders] = useState(courtData.recentOrders);
+  const isDemo = ['arjun.sharma@gmail.com', 'rahul.k@lawyersdelhi.com', 'admin@mehtaassociates.in', 'registrar.pune@maharashtra.gov.in'].includes(user?.email?.toLowerCase());
+  const [orders, setOrders] = useState(isDemo ? courtData.recentOrders : []);
   const [search, setSearch] = useState('');
   const upd = (k, v) => setOrderForm(f => ({ ...f, [k]: v }));
   const d = courtData;
 
-  const causeList = isFirebase ? filteredCauseList : (filteredCauseList.length > 0 ? filteredCauseList : d.causeList);
-  const registry = isFirebase ? cases : d.caseRegistry;
+  const filteredCauseList = cases.filter(c =>
+    !search || (c.title || '').toLowerCase().includes(search.toLowerCase()) ||
+    (c.id || '').toLowerCase().includes(search.toLowerCase())
+  );
+
+  const causeList = isDemo ? (filteredCauseList.length > 0 ? filteredCauseList : d.causeList) : filteredCauseList;
+  const registry = isDemo ? (cases.length > 0 ? cases : d.caseRegistry) : cases;
 
   const todayHearingsList = cases.filter(c => c.nextHearing === new Date().toISOString().split('T')[0]);
-  
-  const filteredCauseList = cases.filter(c =>
-    !search || c.title.toLowerCase().includes(search.toLowerCase()) ||
-    c.id?.toLowerCase().includes(search.toLowerCase())
-  );
 
   const saveOrder = async () => {
     if (!orderForm.caseId || !orderForm.orderText) return;
@@ -68,16 +90,23 @@ export default function CourtDashboard() {
     }
   };
 
+  const totalCasesVal = isDemo ? d.totalCases : registry.length;
+  const disposedCasesVal = isDemo ? d.disposed : registry.filter(c => c.status === 'Disposed').length;
+  const pendingCasesVal = isDemo ? d.pending : registry.filter(c => c.status !== 'Disposed').length;
+  const disposalRateVal = totalCasesVal > 0 ? `${Math.round(disposedCasesVal / totalCasesVal * 100)}%` : '0%';
+
+  const stats = isDemo ? d.stats : { avgDisposalDays: 0, bailGrantRate: 0, convictionRate: 0, adjournmentRate: 0, pendingOver3Years: 0 };
+
   const disposalData = {
     labels: ['Disposed', 'Pending'],
-    datasets: [{ data: [d.disposed, d.pending], backgroundColor: ['#10b981', '#f59e0b'], borderWidth: 0 }]
+    datasets: [{ data: [disposedCasesVal, pendingCasesVal], backgroundColor: ['#10b981', '#f59e0b'], borderWidth: 0 }]
   };
 
   const pendingBarData = {
-    labels: d.pendingByType.map(p => p.type.split('—')[0].trim()),
+    labels: isDemo ? d.pendingByType.map(p => p.type.split('—')[0].trim()) : ['Criminal', 'Civil', 'Bail', 'DV Act'],
     datasets: [
-      { label: 'Total Pending', data: d.pendingByType.map(p => p.count), backgroundColor: '#0d9488', borderRadius: 4 },
-      { label: 'Over 3 Years',  data: d.pendingByType.map(p => p.old),   backgroundColor: '#ef4444', borderRadius: 4 },
+      { label: 'Total Pending', data: isDemo ? d.pendingByType.map(p => p.count) : [registry.filter(c => (c.type || '').toLowerCase().includes('criminal') && c.status !== 'Disposed').length, registry.filter(c => (c.type || '').toLowerCase().includes('civil') && c.status !== 'Disposed').length, registry.filter(c => (c.type || '').toLowerCase().includes('bail') && c.status !== 'Disposed').length, registry.filter(c => (c.type || '').toLowerCase().includes('dv') && c.status !== 'Disposed').length], backgroundColor: '#0d9488', borderRadius: 4 },
+      { label: 'Over 3 Years',  data: isDemo ? d.pendingByType.map(p => p.old) : [0, 0, 0, 0],   backgroundColor: '#ef4444', borderRadius: 4 },
     ]
   };
 
@@ -87,17 +116,17 @@ export default function CourtDashboard() {
       <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', marginBottom: '2rem', flexWrap: 'wrap', padding: '1.5rem', background: 'linear-gradient(135deg, rgba(180,83,9,0.1), rgba(13,148,136,0.05))', borderRadius: '1.25rem', border: '1px solid rgba(180,83,9,0.2)' }}>
         <div style={{ width: 64, height: 64, borderRadius: '1rem', background: 'linear-gradient(135deg, #b45309, #f59e0b)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem', flexShrink: 0 }}>⚖️</div>
         <div style={{ flex: 1 }}>
-          <h1 style={{ fontSize: '1.4rem', margin: 0 }}>{user?.courtName || d.courtName}</h1>
+          <h1 style={{ fontSize: '1.4rem', margin: 0 }}>{isDemo ? d.courtName : (user?.courtName || 'District & Sessions Court')}</h1>
           <div style={{ display: 'flex', gap: '0.625rem', marginTop: '0.375rem', flexWrap: 'wrap' }}>
-            <span className="badge badge-warning">{user?.designation || d.judge}</span>
-            <span className="badge badge-gray">{user?.courtNo || d.courtNo}</span>
-            <span className="badge badge-gray">{user?.district || d.district}, {user?.state || 'Maharashtra'}</span>
+            <span className="badge badge-warning">{isDemo ? d.judge : (user?.designation || 'Hon. Registrar')}</span>
+            <span className="badge badge-gray">{isDemo ? d.courtNo : (user?.courtNo || 'Registry Section')}</span>
+            <span className="badge badge-gray">{isDemo ? `${d.district}, Maharashtra` : `${user?.district || user?.location || 'Pune'}, ${user?.state || 'Maharashtra'}`}</span>
           </div>
-          <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.375rem' }}>Employee ID: {user?.employeeId || 'MH-COURTS-SR-2019-0441'}</div>
+          <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.375rem' }}>Employee ID: {isDemo ? 'MH-COURTS-SR-2019-0441' : (user?.govEmployeeId || 'N/A')}</div>
         </div>
         <div style={{ display: 'flex', gap: '0.625rem', flexWrap: 'wrap', alignItems: 'center' }}>
           <div style={{ textAlign: 'center', padding: '0.625rem 1rem', background: 'rgba(180,83,9,0.1)', borderRadius: '0.75rem', border: '1px solid rgba(180,83,9,0.2)' }}>
-            <div style={{ fontWeight: 800, fontSize: '1.5rem', color: '#b45309' }}>{todayHearingsList.length > 0 ? todayHearingsList.length : d.todayHearings}</div>
+            <div style={{ fontWeight: 800, fontSize: '1.5rem', color: '#b45309' }}>{isDemo ? d.todayHearings : todayHearingsList.length}</div>
             <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Today's Hearings</div>
           </div>
           <button id="court-print-causelist" className="btn btn-secondary btn-sm" onClick={() => window.print()}>
@@ -109,10 +138,10 @@ export default function CourtDashboard() {
       {/* Quick Stats */}
       <div className="grid-4 mb-6">
         {[
-          { icon: Archive,     label: 'Total Cases',    value: d.totalCases.toLocaleString(), color: '#b45309' },
-          { icon: CheckCircle, label: 'Disposed',       value: d.disposed.toLocaleString(),   color: '#10b981' },
-          { icon: Clock,       label: 'Pending',        value: d.pending.toLocaleString(),     color: '#ef4444' },
-          { icon: TrendingUp,  label: 'Disposal Rate',  value: `${Math.round(d.disposed / d.totalCases * 100)}%`, color: '#0d9488' },
+          { icon: Archive,     label: 'Total Cases',    value: totalCasesVal.toLocaleString(), color: '#b45309' },
+          { icon: CheckCircle, label: 'Disposed',       value: disposedCasesVal.toLocaleString(),   color: '#10b981' },
+          { icon: Clock,       label: 'Pending',        value: pendingCasesVal.toLocaleString(),     color: '#ef4444' },
+          { icon: TrendingUp,  label: 'Disposal Rate',  value: disposalRateVal, color: '#0d9488' },
         ].map((s, i) => (
           <div key={i} id={`court-kpi-${i}`} className="stat-card">
             <div className="stat-icon" style={{ background: `${s.color}20` }}><s.icon size={20} color={s.color} /></div>
@@ -374,10 +403,10 @@ export default function CourtDashboard() {
         <div className="animate-fadeIn">
           <div className="grid-4 mb-6">
             {[
-              { label: 'Avg Disposal Days', value: d.stats.avgDisposalDays, color: '#b45309', unit: 'days' },
-              { label: 'Bail Grant Rate',   value: `${d.stats.bailGrantRate}%`, color: '#10b981', unit: '' },
-              { label: 'Conviction Rate',   value: `${d.stats.convictionRate}%`, color: '#7c3aed', unit: '' },
-              { label: 'Pending > 3 Years', value: d.stats.pendingOver3Years, color: '#ef4444', unit: 'cases' },
+              { label: 'Avg Disposal Days', value: stats.avgDisposalDays, color: '#b45309', unit: 'days' },
+              { label: 'Bail Grant Rate',   value: `${stats.bailGrantRate}%`, color: '#10b981', unit: '' },
+              { label: 'Conviction Rate',   value: `${stats.convictionRate}%`, color: '#7c3aed', unit: '' },
+              { label: 'Pending > 3 Years', value: stats.pendingOver3Years, color: '#ef4444', unit: 'cases' },
             ].map((s, i) => (
               <div key={i} className="stat-card text-center" id={`court-stat-${i}`}>
                 <div style={{ fontSize: '2rem', fontWeight: 900, color: s.color }}>{s.value}</div>
@@ -391,7 +420,7 @@ export default function CourtDashboard() {
               <h4 className="mb-4" style={{ textAlign: 'center' }}>Case Disposal Status</h4>
               <Doughnut data={disposalData} options={{ plugins: { legend: { position: 'bottom' } }, cutout: '62%' }} />
               <div style={{ textAlign: 'center', marginTop: '0.75rem' }}>
-                <div style={{ fontSize: '1.75rem', fontWeight: 900, color: '#10b981' }}>{Math.round(d.disposed / d.totalCases * 100)}%</div>
+                <div style={{ fontSize: '1.75rem', fontWeight: 900, color: '#10b981' }}>{disposalRateVal}</div>
                 <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Disposal Rate</div>
               </div>
             </div>
@@ -403,7 +432,7 @@ export default function CourtDashboard() {
           <div className="card">
             <h4 className="mb-4">Pending Cases Breakdown</h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem' }}>
-              {d.pendingByType.map((p, i) => (
+              {(isDemo ? d.pendingByType : []).map((p, i) => (
                 <div key={i}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.875rem', marginBottom: '0.375rem' }}>
                     <span>{p.type}</span>

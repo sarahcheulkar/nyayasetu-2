@@ -23,35 +23,46 @@ const statusConfig = {
 const tabs = ['Overview', 'Cases & Hearings', 'Clients', 'Team', 'Billing', 'Documents'];
 
 export default function LawFirmDashboard() {
-  const { user, isFirebase } = useAuth();
+  const { user } = useAuth();
   const { cases, timeLogs, clients } = useGlobalState();
   const [active, setActive] = useState('Overview');
   const d = lawFirmData;
-  
-  const totalRevenue = timeLogs.reduce((acc, log) => acc + log.billing, 0) || 0;
-  const activeCasesCount = cases.length;
+
+  const isDemo = ['arjun.sharma@gmail.com', 'rahul.k@lawyersdelhi.com', 'admin@mehtaassociates.in', 'registrar.pune@maharashtra.gov.in'].includes(user?.email?.toLowerCase());
+
+  const totalRevenue = isDemo ? d.revenue.thisMonth : (timeLogs.reduce((acc, log) => acc + log.billing, 0) || 0);
+  const activeCasesCount = isDemo ? d.activeCases : cases.length;
   const upcomingHearingsList = cases.filter(c => c.nextHearing && c.nextHearing !== 'Not Scheduled');
 
-  const hearings = isFirebase ? cases.filter(c => c.nextHearing && c.nextHearing !== 'Not Scheduled') : (upcomingHearingsList.length > 0 ? upcomingHearingsList : d.upcomingHearings);
-  const firmCases = isFirebase ? cases : (cases.length > 0 ? cases : d.upcomingHearings);
-  const firmClients = isFirebase ? clients : d.clients;
+  const hearings = isDemo ? d.upcomingHearings : upcomingHearingsList;
+  const firmCases = isDemo ? d.upcomingHearings : cases;
+  const firmClients = isDemo ? d.clients : clients;
+  const teamList = isDemo ? d.team : [];
+  const invoicesList = isDemo ? d.invoices : [];
+  const documentsList = isDemo ? d.documents : [];
+  const notificationsList = isDemo ? d.notifications : [];
   
-  const revenueGrowth = ((d.revenue.thisMonth - d.revenue.lastMonth) / d.revenue.lastMonth * 100).toFixed(1);
+  const revenueGrowth = isDemo ? ((d.revenue.thisMonth - d.revenue.lastMonth) / d.revenue.lastMonth * 100).toFixed(1) : '0';
 
   const barData = {
     labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
     datasets: [{
       label: 'Revenue (₹ Lakh)',
-      data: [15.2, 16.8, 17.1, 18.4, 16.5, 18.4],
+      data: isDemo ? [15.2, 16.8, 17.1, 18.4, 16.5, 18.4] : [0, 0, 0, 0, 0, 0],
       backgroundColor: '#0d9488',
       borderRadius: 6,
     }]
   };
 
   const donutData = {
-    labels: d.casesByType.map(c => c.type),
+    labels: isDemo ? d.casesByType.map(c => c.type) : ['Civil', 'Criminal', 'Corporate', 'Family'],
     datasets: [{
-      data: d.casesByType.map(c => c.count),
+      data: isDemo ? d.casesByType.map(c => c.count) : [
+        cases.filter(c => c.type === 'Civil').length,
+        cases.filter(c => c.type === 'Criminal').length,
+        cases.filter(c => c.type === 'Corporate').length,
+        cases.filter(c => c.type === 'Family').length,
+      ],
       backgroundColor: ['#0d9488', '#7c3aed', '#f59e0b', '#ef4444'],
       borderWidth: 0,
     }]
@@ -65,11 +76,11 @@ export default function LawFirmDashboard() {
           ⚖️
         </div>
         <div style={{ flex: 1 }}>
-          <h1 style={{ fontSize: '1.5rem', margin: 0 }}>{user?.name || d.name}</h1>
+          <h1 style={{ fontSize: '1.5rem', margin: 0 }}>{isDemo ? d.name : (user?.name || 'My Law Firm')}</h1>
           <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.375rem', flexWrap: 'wrap' }}>
             <span className="badge badge-primary">Law Firm</span>
-            <span className="badge badge-gray">Reg: {user?.firmRegNumber || d.regNo}</span>
-            <span className="badge badge-gray">{user?.location || d.location}</span>
+            <span className="badge badge-gray">Reg: {isDemo ? d.regNo : (user?.firmRegNumber || 'N/A')}</span>
+            <span className="badge badge-gray">{isDemo ? d.location : (user?.location || 'India')}</span>
           </div>
         </div>
         <div style={{ display: 'flex', gap: '0.625rem' }}>
@@ -79,7 +90,7 @@ export default function LawFirmDashboard() {
       </div>
 
       {/* Notifications */}
-      {d.notifications.filter(n => n.type === 'urgent').map(n => (
+      {notificationsList.filter(n => n.type === 'urgent').map(n => (
         <div key={n.id} className="alert alert-danger mb-4" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
           <AlertCircle size={18} color="var(--color-danger)" style={{ flexShrink: 0 }} />
           <p style={{ margin: 0, flex: 1, fontSize: '0.875rem' }}>{n.message}</p>
@@ -101,7 +112,7 @@ export default function LawFirmDashboard() {
           <div className="grid-4 mb-6">
             {[
               { icon: Briefcase, label: 'Active Cases', value: activeCasesCount, sub: `${cases.length} total`, color: '#0d9488' },
-              { icon: Users, label: 'Team Members', value: d.totalLawyers, sub: `${d.clients.length} clients`, color: '#7c3aed' },
+              { icon: Users, label: 'Team Members', value: teamList.length, sub: `${firmClients.length} clients`, color: '#7c3aed' },
               { icon: DollarSign, label: 'Total Revenue', value: `₹${(totalRevenue / 1000).toFixed(1)}K`, sub: 'From Time Logs', color: '#10b981', trend: 1 },
               { icon: Clock, label: 'Upcoming Hearings', value: upcomingHearingsList.length, sub: 'Scheduled', color: '#f59e0b' },
             ].map((s, i) => (
@@ -173,7 +184,7 @@ export default function LawFirmDashboard() {
               <input className="form-input" style={{ paddingLeft: '2.5rem' }} placeholder="Search cases..." />
             </div>
             <select className="form-select" style={{ maxWidth: 160 }}><option>All Types</option><option>Civil</option><option>Criminal</option><option>Corporate</option></select>
-            <select className="form-select" style={{ maxWidth: 160 }}><option>All Lawyers</option>{d.team.map(t => <option key={t.id}>{t.name}</option>)}</select>
+            <select className="form-select" style={{ maxWidth: 160 }}><option>All Lawyers</option>{teamList.map(t => <option key={t.id}>{t.name}</option>)}</select>
             <button className="btn btn-secondary btn-sm" onClick={() => alert("Feature coming soon")}><Download size={14} /> Export</button>
           </div>
           <div className="card" style={{ overflowX: 'auto' }}>
@@ -198,7 +209,7 @@ export default function LawFirmDashboard() {
                       <td style={{ padding: '0.875rem' }}>
                         <div style={{ fontWeight: 600 }}>{h.title || h.case}</div>
                       </td>
-                      <td style={{ padding: '0.875rem', color: 'var(--text-muted)' }}>{h.clientEmail || (d.clients[i % d.clients.length]?.name) || '—'}</td>
+                      <td style={{ padding: '0.875rem', color: 'var(--text-muted)' }}>{h.clientEmail || (firmClients[i % (firmClients.length || 1)]?.name) || '—'}</td>
                       <td style={{ padding: '0.875rem', color: 'var(--text-muted)', fontSize: '0.8rem' }}>{h.court}</td>
                       <td style={{ padding: '0.875rem' }}><span className="badge badge-primary" style={{ fontSize: '0.65rem' }}>{h.type}</span></td>
                       <td style={{ padding: '0.875rem', color: 'var(--teal-600)', fontWeight: 600, fontFamily: 'monospace', fontSize: '0.8rem' }}>{h.nextHearing || h.date || 'Not Scheduled'}</td>
@@ -265,7 +276,7 @@ export default function LawFirmDashboard() {
       {active === 'Team' && (
         <div className="animate-fadeIn">
           <div className="grid-auto" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
-            {d.team.map(member => (
+            {teamList.map(member => (
               <div key={member.id} id={`firm-member-${member.id}`} className="card">
                 <div style={{ display: 'flex', gaps: '1rem', alignItems: 'flex-start', marginBottom: '1rem', gap: '0.875rem' }}>
                   <div style={{ width: 52, height: 52, borderRadius: '50%', background: 'linear-gradient(135deg, #0d9488, #14b8a6)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '1rem', flexShrink: 0 }}>
@@ -301,7 +312,7 @@ export default function LawFirmDashboard() {
           <div className="grid-3 mb-6">
             {[
               { label: 'Total Billed', value: `₹${(totalRevenue / 1000).toFixed(1)}K`, color: '#0d9488', sub: 'From all lawyers' },
-              { label: 'Outstanding', value: `₹${(d.clients.reduce((a, c) => a + c.outstanding, 0) / 100000).toFixed(2)}L`, color: '#f59e0b', sub: 'Pending payment' },
+              { label: 'Outstanding', value: `₹${(firmClients.reduce((a, c) => a + (c.outstanding || 0), 0) / 100000).toFixed(2)}L`, color: '#f59e0b', sub: 'Pending payment' },
               { label: 'Overdue', value: '₹95K', color: '#ef4444', sub: 'Immediate action needed' },
             ].map((s, i) => (
               <div key={i} className="stat-card text-center">
@@ -317,7 +328,7 @@ export default function LawFirmDashboard() {
               <button id="firm-new-invoice" className="btn btn-primary btn-sm" onClick={() => alert("Feature coming soon")}><Plus size={14} /> Create Invoice</button>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.625rem' }}>
-              {d.invoices.map(inv => {
+              {invoicesList.map(inv => {
                 const cfg = statusConfig[inv.status];
                 return (
                   <div key={inv.id} id={`invoice-${inv.id}`} style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '1rem', background: 'var(--bg-secondary)', borderRadius: '0.75rem', flexWrap: 'wrap' }}>
@@ -353,7 +364,7 @@ export default function LawFirmDashboard() {
             <button id="firm-upload-doc" className="btn btn-primary btn-sm" onClick={() => alert("Feature coming soon")}><Plus size={14} /> Upload Template</button>
           </div>
           <div className="grid-auto" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))' }}>
-            {d.documents.map(doc => (
+            {documentsList.map(doc => (
               <div key={doc.id} id={`firm-doc-${doc.id}`} className="card" style={{ display: 'flex', alignItems: 'center', gap: '0.875rem', padding: '1rem' }}>
                 <div style={{ width: 44, height: 44, borderRadius: '0.75rem', background: 'rgba(59,130,246,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   <FileText size={20} color="#3b82f6" />
@@ -366,7 +377,7 @@ export default function LawFirmDashboard() {
               </div>
             ))}
             {/* Add more template placeholders */}
-            {['Bail Application Format', 'Written Arguments Template', 'Interim Injunction Petition', 'Plaint Format (CPC Order VII)', 'Reply to Legal Notice'].map(tmpl => (
+            {(isDemo ? ['Bail Application Format', 'Written Arguments Template', 'Interim Injunction Petition', 'Plaint Format (CPC Order VII)', 'Reply to Legal Notice'] : []).map(tmpl => (
               <div key={tmpl} className="card" style={{ display: 'flex', alignItems: 'center', gap: '0.875rem', padding: '1rem', opacity: 0.6, border: '1px dashed var(--border-light)' }}>
                 <div style={{ width: 44, height: 44, borderRadius: '0.75rem', background: 'var(--bg-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   <FileText size={20} color="var(--text-muted)" />
