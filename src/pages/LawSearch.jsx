@@ -1,18 +1,21 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Search, BookOpen } from 'lucide-react';
 import { ipcSections, bnsSections } from '../data/ipc_bns';
 
 const allSections = [...ipcSections, ...bnsSections];
 
 export default function LawSearch() {
+  const location = useLocation();
   const [query, setQuery] = useState('');
   const [results, setResults] = useState([]);
   const [searched, setSearched] = useState(false);
   const [selected, setSelected] = useState(null);
 
-  const search = () => {
-    if (!query.trim()) return;
-    const q = query.toLowerCase();
+  const search = (overrideQuery) => {
+    const activeQuery = typeof overrideQuery === 'string' ? overrideQuery : query;
+    if (!activeQuery.trim()) return;
+    const q = activeQuery.toLowerCase();
     const res = allSections.filter(s =>
       s.number.includes(q) || s.title.toLowerCase().includes(q) ||
       s.description.toLowerCase().includes(q) || s.tags.some(t => t.includes(q)) ||
@@ -21,6 +24,15 @@ export default function LawSearch() {
     setResults(res);
     setSearched(true);
   };
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const q = params.get('q');
+    if (q) {
+      setQuery(q);
+      search(q);
+    }
+  }, [location.search]);
 
   const popular = ['murder', 'rape', 'fraud', 'theft', 'domestic violence', 'bail', 'privacy', 'defamation', 'organised crime', 'new BNS'];
 
