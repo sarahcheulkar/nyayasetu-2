@@ -28,6 +28,7 @@ const tabs = ['Overview', 'Cases & Hearings', 'Clients', 'Team', 'Billing', 'Doc
 export default function LawFirmDashboard() {
   const { user } = useAuth();
   const { cases, timeLogs } = useGlobalState();
+  const d = lawFirmData;
   const [active, setActive] = useState('Overview');
   const [teamMembers, setTeamMembers] = useState([]);
   const [coiClientName, setCoiClientName] = useState('');

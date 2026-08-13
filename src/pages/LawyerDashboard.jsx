@@ -2,7 +2,8 @@ import { useState } from 'react';
 import {
   Scale, Briefcase, Users, DollarSign, Clock, CheckSquare,
   Calendar, FileText, BookOpen, TrendingUp, Star, Phone,
-  AlertCircle, CheckCircle, Circle, PlayCircle, Timer, Plus
+  AlertCircle, CheckCircle, Circle, PlayCircle, Timer, Plus,
+  Search, ChevronRight, Mail, Download
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { myLawyerData } from '../data/dashboard_data';
