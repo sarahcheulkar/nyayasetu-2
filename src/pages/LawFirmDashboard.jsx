@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Building2, Users, Briefcase, DollarSign, Calendar, FileText,
@@ -9,6 +9,9 @@ import {
 import { lawFirmData } from '../data/dashboard_data';
 import { useAuth } from '../context/AuthContext';
 import { useGlobalState } from '../context/GlobalStateContext';
+import { checkConflictOfInterest } from '../utils/aiEngine';
+import { collection, query, where, getDocs } from 'firebase/firestore';
+import { db } from '../firebase/config';
 import { Bar, Doughnut } from 'react-chartjs-2';
 import { Chart, ArcElement, Tooltip, Legend, CategoryScale, LinearScale, BarElement } from 'chart.js';
 
@@ -26,13 +29,45 @@ export default function LawFirmDashboard() {
   const { user } = useAuth();
   const { cases, timeLogs } = useGlobalState();
   const [active, setActive] = useState('Overview');
-  const d = lawFirmData;
-  
+  const [teamMembers, setTeamMembers] = useState([]);
+  const [coiClientName, setCoiClientName] = useState('');
+  const [coiResult, setCoiResult] = useState(null);
+  const [isCheckingCoi, setIsCheckingCoi] = useState(false);
+
+  useEffect(() => {
+    const fetchTeam = async () => {
+      if (user?.id || user?.uid) {
+        const firmId = user.id || user.uid;
+        const q = query(collection(db, 'users'), where('role', '==', 'lawyer'), where('firmId', '==', firmId));
+        const snap = await getDocs(q);
+        const members = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        setTeamMembers(members);
+      }
+    };
+    fetchTeam();
+  }, [user]);
+
   const totalRevenue = timeLogs.reduce((acc, log) => acc + log.billing, 0) || 0;
   const activeCasesCount = cases.length;
   const upcomingHearingsList = cases.filter(c => c.nextHearing && c.nextHearing !== 'Not Scheduled');
   
-  const revenueGrowth = ((d.revenue.thisMonth - d.revenue.lastMonth) / d.revenue.lastMonth * 100).toFixed(1);
+  const handleCOICheck = async () => {
+    if (!coiClientName.trim()) return;
+    setIsCheckingCoi(true);
+    try {
+      const firmCases = cases.length > 0 ? cases : d.upcomingHearings; // Fallback to mock data if empty
+      const result = await checkConflictOfInterest(coiClientName, firmCases);
+      setCoiResult(result);
+    } catch (err) {
+      setCoiResult("**Error:** Failed to connect to AI for COI check.");
+    } finally {
+      setIsCheckingCoi(false);
+    }
+  };
+
+  const revenueGrowth = d.revenue.lastMonth > 0 
+    ? ((d.revenue.thisMonth - d.revenue.lastMonth) / d.revenue.lastMonth * 100).toFixed(1) 
+    : d.revenue.thisMonth > 0 ? "100.0" : "0.0";
 
   const barData = {
     labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
@@ -44,11 +79,23 @@ export default function LawFirmDashboard() {
     }]
   };
 
+  const utilizationData = {
+    labels: teamMembers.length > 0 ? teamMembers.map(m => m.name.split(' ')[0] || 'L') : d.team.map(m => m.name.split(' ')[0]),
+    datasets: [
+      {
+        label: 'Active Cases',
+        data: teamMembers.length > 0 ? teamMembers.map(m => m.activeCases || 0) : d.team.map(m => m.cases),
+        backgroundColor: '#7c3aed',
+        borderRadius: 4,
+      }
+    ]
+  };
+
   const donutData = {
-    labels: d.casesByType.map(c => c.type),
+    labels: activeCasesCount === 0 ? ['No Cases'] : d.casesByType.map(c => c.type),
     datasets: [{
-      data: d.casesByType.map(c => c.count),
-      backgroundColor: ['#0d9488', '#7c3aed', '#f59e0b', '#ef4444'],
+      data: activeCasesCount === 0 ? [1] : d.casesByType.map(c => c.count),
+      backgroundColor: activeCasesCount === 0 ? ['#e5e7eb'] : ['#0d9488', '#7c3aed', '#f59e0b', '#ef4444'],
       borderWidth: 0,
     }]
   };
@@ -202,6 +249,34 @@ export default function LawFirmDashboard() {
       {/* ═══ CLIENTS TAB ═══ */}
       {active === 'Clients' && (
         <div className="animate-fadeIn">
+          <div className="card mb-6" style={{ borderLeft: '4px solid #f59e0b' }}>
+            <h4 style={{ marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <AlertCircle size={18} color="#f59e0b" /> AI Conflict of Interest (COI) Screening
+            </h4>
+            <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>
+              Before taking a new client, our NLP model scans all existing firm cases to ensure you aren't already representing the opposing party.
+            </p>
+            <div style={{ display: 'flex', gap: '0.75rem' }}>
+              <input 
+                type="text" 
+                className="form-input" 
+                placeholder="Enter new client name or opposing party..." 
+                value={coiClientName}
+                onChange={e => setCoiClientName(e.target.value)}
+                onKeyDown={e => e.key === 'Enter' && handleCOICheck()}
+                style={{ flex: 1 }}
+              />
+              <button className="btn btn-warning" onClick={handleCOICheck} disabled={isCheckingCoi} style={{ minWidth: 140 }}>
+                {isCheckingCoi ? 'Scanning...' : 'Run COI Check'}
+              </button>
+            </div>
+            {coiResult && (
+              <div className="animate-fadeIn" style={{ marginTop: '1rem', padding: '1rem', background: 'var(--bg-secondary)', borderRadius: '0.75rem', fontSize: '0.875rem' }}>
+                <span dangerouslySetInnerHTML={{__html: coiResult.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}} />
+              </div>
+            )}
+          </div>
+
           <div className="grid-auto" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
             {d.clients.map(client => (
               <div key={client.id} id={`firm-client-${client.id}`} className="card">
@@ -239,34 +314,60 @@ export default function LawFirmDashboard() {
       {/* ═══ TEAM TAB ═══ */}
       {active === 'Team' && (
         <div className="animate-fadeIn">
-          <div className="grid-auto" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
-            {d.team.map(member => (
-              <div key={member.id} id={`firm-member-${member.id}`} className="card">
-                <div style={{ display: 'flex', gaps: '1rem', alignItems: 'flex-start', marginBottom: '1rem', gap: '0.875rem' }}>
-                  <div style={{ width: 52, height: 52, borderRadius: '50%', background: 'linear-gradient(135deg, #0d9488, #14b8a6)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '1rem', flexShrink: 0 }}>
-                    {member.name.split(' ').slice(1).map(w => w[0]).join('').slice(0, 2)}
-                  </div>
-                  <div style={{ flex: 1 }}>
-                    <div style={{ fontWeight: 700 }}>{member.name}</div>
-                    <span className="badge badge-primary" style={{ fontSize: '0.6rem', marginTop: '0.25rem' }}>{member.role}</span>
-                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.375rem' }}>{member.specialization}</div>
-                  </div>
-                </div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.5rem', marginBottom: '1rem' }}>
-                  {[['Active Cases', member.cases, '#0d9488'], ['Experience', `${member.experience}yr`, '#7c3aed'], ['Rating', member.rating, '#f59e0b']].map(([label, val, color]) => (
-                    <div key={label} style={{ textAlign: 'center', background: 'var(--bg-secondary)', borderRadius: '0.625rem', padding: '0.5rem' }}>
-                      <div style={{ fontWeight: 800, color, fontSize: '1rem' }}>{val}</div>
-                      <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{label}</div>
-                    </div>
-                  ))}
-                </div>
-                <div style={{ display: 'flex', gap: '0.5rem' }}>
-                  <button className="btn btn-ghost btn-sm" style={{ flex: 1, justifyContent: 'center' }} onClick={() => alert("Feature coming soon")}><Briefcase size={12} /> Cases</button>
-                  <button className="btn btn-ghost btn-sm" style={{ flex: 1, justifyContent: 'center' }} onClick={() => alert("Feature coming soon")}><Send size={12} /> Message</button>
-                </div>
-              </div>
-            ))}
+          
+          <div className="card mb-6">
+            <h4 style={{ marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <TrendingUp size={18} color="#7c3aed" /> Lawyer Utilization Tracker
+            </h4>
+            <div style={{ height: 250 }}>
+              <Bar 
+                data={utilizationData} 
+                options={{ 
+                  responsive: true, 
+                  maintainAspectRatio: false,
+                  plugins: { legend: { display: false } }, 
+                  scales: { y: { beginAtZero: true, title: { display: true, text: 'Active Cases' } } } 
+                }} 
+              />
+            </div>
           </div>
+
+          {teamMembers.length === 0 ? (
+             <div className="card text-center" style={{ padding: '4rem 2rem' }}>
+               <Users size={48} color="var(--text-muted)" style={{ margin: '0 auto 1rem', opacity: 0.5 }} />
+               <h3>No Lawyers Found</h3>
+               <p style={{ color: 'var(--text-muted)' }}>There are no lawyers registered under your firm ID yet.</p>
+             </div>
+          ) : (
+            <div className="grid-auto" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
+              {teamMembers.map(member => (
+                <div key={member.id} id={`firm-member-${member.id}`} className="card">
+                  <div style={{ display: 'flex', alignItems: 'flex-start', marginBottom: '1rem', gap: '0.875rem' }}>
+                    <div style={{ width: 52, height: 52, borderRadius: '50%', background: 'linear-gradient(135deg, #0d9488, #14b8a6)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '1rem', flexShrink: 0 }}>
+                      {member.name ? member.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() : 'L'}
+                    </div>
+                    <div style={{ flex: 1 }}>
+                      <div style={{ fontWeight: 700 }}>{member.name || 'Lawyer'}</div>
+                      <span className="badge badge-primary" style={{ fontSize: '0.6rem', marginTop: '0.25rem' }}>{member.role || 'Lawyer'}</span>
+                      <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.375rem' }}>{member.specialization || 'General Practice'}</div>
+                    </div>
+                  </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.5rem', marginBottom: '1rem' }}>
+                    {[['Active Cases', member.activeCases || 0, '#0d9488'], ['Experience', `${member.experience || 1}yr`, '#7c3aed'], ['Rating', member.rating || 'N/A', '#f59e0b']].map(([label, val, color]) => (
+                      <div key={label} style={{ textAlign: 'center', background: 'var(--bg-secondary)', borderRadius: '0.625rem', padding: '0.5rem' }}>
+                        <div style={{ fontWeight: 800, color, fontSize: '1rem' }}>{val}</div>
+                        <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{label}</div>
+                      </div>
+                    ))}
+                  </div>
+                  <div style={{ display: 'flex', gap: '0.5rem' }}>
+                    <button className="btn btn-ghost btn-sm" style={{ flex: 1, justifyContent: 'center' }} onClick={() => alert("Feature coming soon")}><Briefcase size={12} /> Cases</button>
+                    <button className="btn btn-ghost btn-sm" style={{ flex: 1, justifyContent: 'center' }} onClick={() => alert("Feature coming soon")}><Send size={12} /> Message</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       )}
 

@@ -27,6 +27,7 @@ export async function generateSmartFIR(incidentText) {
       }), 1500));
     }
 
+    const model = genAI.getGenerativeModel({ model: "gemini-1.5-pro" });
     const prompt = `You are an expert Indian criminal lawyer. Parse the following citizen complaint and extract the structured information to draft an FIR under the new Bharatiya Nyaya Sanhita (BNS) 2023.
       
 Complaint: "${incidentText}"
@@ -1181,3 +1182,62 @@ export const legalScenarios = [
     points: 150,
   }
 ];
+
+/**
+ * Check for Conflict of Interest across a firm's active cases using Gemini NLP.
+ */
+export async function checkConflictOfInterest(newClientName, activeCases) {
+  try {
+    const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
+    if (!apiKey || apiKey === 'MOCK_KEY_DEMO_MODE' || apiKey === 'YOUR_GEMINI_API_KEY_HERE') {
+      return new Promise(resolve => setTimeout(() => {
+        const mockFlag = activeCases.some(c => c.client.toLowerCase() === newClientName.toLowerCase() || c.title.toLowerCase().includes(newClientName.toLowerCase()));
+        resolve(mockFlag ? 
+          `**⚠️ High Risk:** Found a direct conflict! Your firm is already handling a case involving "${newClientName}".` : 
+          `**✅ Clear:** No obvious conflict of interest found for "${newClientName}".`);
+      }, 1500));
+    }
+    
+    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const casesText = activeCases.map(c => `- ${c.title} (Client: ${c.client})`).join('\n');
+    const prompt = `You are a strict legal ethics AI. A law firm wants to onboard a new client named "${newClientName}".
+Here is the list of the firm's active cases:
+${casesText}
+
+Perform a semantic check. Is there a conflict of interest? Answer in one short paragraph and bold the risk level (e.g., **High Risk**, **Low Risk**, **Clear**).`;
+
+    const result = await model.generateContent(prompt);
+    return result.response.text();
+  } catch (err) {
+    console.error("COI AI Error:", err);
+    return "**Error:** Failed to connect to AI for COI check.";
+  }
+}
+
+/**
+ * Simulate RAG pipeline over Supreme Court judgements for Lawyer Precedent Search.
+ */
+export async function generatePrecedentSearch(query) {
+  try {
+    const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
+    if (!apiKey || apiKey === 'MOCK_KEY_DEMO_MODE' || apiKey === 'YOUR_GEMINI_API_KEY_HERE') {
+      return new Promise(resolve => setTimeout(() => resolve(`**Simulated AI Precedent Result:**\n\nBased on your query: "${query}", here are the leading Supreme Court judgements:\n\n1. **State of Maharashtra v. XYZ (2018)**: Emphasized that evidence under BNS must be strictly corroborated.\n2. **Union of India v. ABC (2020)**: Ruled that digital evidence requires a hash certificate for admissibility.\n\n*(Note: This is a simulated response. Add a Gemini API key for live NLP RAG search.)*`), 1500));
+    }
+    
+    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const prompt = `You are a highly advanced Indian Legal AI assistant used by Supreme Court advocates.
+A lawyer is searching for case precedents using this query: "${query}"
+
+Retrieve and summarize 2-3 relevant landmark Supreme Court of India judgements.
+Format the output in clean Markdown with bullet points.
+Include the Case Name, Year, and the core ratio decidendi (reasoning).
+Ensure no hallucinations; only cite real landmark Indian cases.`;
+
+    const result = await model.generateContent(prompt);
+    const text = result.response.text();
+    return text;
+  } catch (err) {
+    console.error("Precedent Search AI Error:", err);
+    return "**Error:** Failed to connect to Legal AI. Please check your network or API key.";
+  }
+}

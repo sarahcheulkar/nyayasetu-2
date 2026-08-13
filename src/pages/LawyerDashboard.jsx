@@ -10,6 +10,7 @@ import { Link } from 'react-router-dom';
 import { useGlobalState } from '../context/GlobalStateContext';
 import NewCaseModal from '../components/NewCaseModal';
 import LogTimeModal from '../components/LogTimeModal';
+import { generatePrecedentSearch } from '../utils/aiEngine';
 import { Doughnut, Bar } from 'react-chartjs-2';
 import {
   Chart, ArcElement, Tooltip, Legend,
@@ -42,16 +43,33 @@ export default function LawyerDashboard() {
   const [selectedCase, setSelectedCase] = useState(null);
   const [showNewCaseModal, setShowNewCaseModal] = useState(false);
   const [showLogTimeModal, setShowLogTimeModal] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchResults, setSearchResults] = useState('');
+  const [isSearching, setIsSearching] = useState(false);
   const d = myLawyerData;
+
+  const handlePrecedentSearch = async () => {
+    if (!searchQuery.trim()) return;
+    setIsSearching(true);
+    try {
+      const results = await generatePrecedentSearch(searchQuery);
+      setSearchResults(results);
+    } catch (err) {
+      setSearchResults("Error fetching precedents. Please try again.");
+    } finally {
+      setIsSearching(false);
+    }
+  };
 
   const toggleTask = (id) =>
     setTasksDone(t => t.includes(id) ? t.filter(x => x !== id) : [...t, id]);
 
+  const casesCount = d.wonCases + d.lostCases + d.pendingCases;
   const verdictData = {
-    labels: ['Won', 'Lost', 'Pending'],
+    labels: casesCount === 0 ? ['No Cases'] : ['Won', 'Lost', 'Pending'],
     datasets: [{
-      data: [d.wonCases, d.lostCases, d.pendingCases],
-      backgroundColor: ['#10b981', '#ef4444', '#f59e0b'],
+      data: casesCount === 0 ? [1] : [d.wonCases, d.lostCases, d.pendingCases],
+      backgroundColor: casesCount === 0 ? ['#e5e7eb'] : ['#10b981', '#ef4444', '#f59e0b'],
       borderWidth: 0,
     }]
   };
@@ -436,6 +454,35 @@ export default function LawyerDashboard() {
       {/* ═══ RESEARCH TAB ═══ */}
       {tab === 'Research' && (
         <div className="animate-fadeIn">
+          <div className="card mb-6">
+            <h4 className="mb-4" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <Star size={16} color="#7c3aed" /> AI Precedent Search (RAG)
+            </h4>
+            <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '1rem' }}>
+              <input 
+                type="text" 
+                className="form-input" 
+                placeholder="Search Supreme Court judgements (e.g., 'BNS-318 bail precedents')..." 
+                value={searchQuery}
+                onChange={e => setSearchQuery(e.target.value)}
+                onKeyDown={e => e.key === 'Enter' && handlePrecedentSearch()}
+                style={{ flex: 1 }}
+              />
+              <button 
+                className="btn btn-primary" 
+                onClick={handlePrecedentSearch}
+                disabled={isSearching}
+                style={{ minWidth: 120 }}
+              >
+                {isSearching ? 'Searching...' : 'Search'}
+              </button>
+            </div>
+            {searchResults && (
+              <div style={{ padding: '1rem', background: 'var(--bg-secondary)', borderRadius: '0.75rem', border: '1px solid var(--border-light)' }}>
+                <div style={{ whiteSpace: 'pre-wrap', fontSize: '0.875rem', lineHeight: 1.6 }} dangerouslySetInnerHTML={{__html: searchResults.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br/>')}} />
+              </div>
+            )}
+          </div>
           <div className="grid-2 mb-6">
             <div className="card">
               <h4 className="mb-4" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>

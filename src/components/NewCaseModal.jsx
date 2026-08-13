@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { addCase } from '../firebase/collections';
 import { useAuth } from '../context/AuthContext';
-import { X, Save, Scale } from 'lucide-react';
+import { X, Save, Scale, BrainCircuit } from 'lucide-react';
+import { predictOutcome } from '../utils/aiEngine';
 
 export default function NewCaseModal({ isOpen, onClose, onSuccess }) {
   const { user } = useAuth();
@@ -15,12 +16,25 @@ export default function NewCaseModal({ isOpen, onClose, onSuccess }) {
     fee: 0
   });
 
+  const [prediction, setPrediction] = useState(null);
+
   if (!isOpen) return null;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     try {
+      // Run Outcome Predictor ML Model
+      const mlPrediction = await predictOutcome({
+        caseType: form.type.toLowerCase(),
+        evidenceStrength: 'medium', // Default mock
+        priorRecord: 'clean',
+        representation: 'private',
+        timeElapsed: 'under_1_year',
+        courtLevel: form.court.toLowerCase().includes('high') ? 'high' : 'district'
+      });
+      setPrediction(mlPrediction);
+
       await addCase(user.id, {
         title: form.title,
         court: form.court,
@@ -32,10 +46,15 @@ export default function NewCaseModal({ isOpen, onClose, onSuccess }) {
         firmId: user.firmId || null,
         clientEmail: form.clientEmail,
         priority: 'medium',
-        nextHearing: 'Not Scheduled'
+        nextHearing: 'Not Scheduled',
+        prediction: mlPrediction.winningProbability // Store ML probability
       });
-      onSuccess();
-      onClose();
+      // Delay closing to show the prediction
+      setTimeout(() => {
+        setPrediction(null);
+        onSuccess();
+        onClose();
+      }, 3500);
     } catch (err) {
       console.error(err);
       alert('Failed to save case.');
@@ -86,10 +105,24 @@ export default function NewCaseModal({ isOpen, onClose, onSuccess }) {
             <input type="number" className="form-input" required value={form.fee} onChange={e => setForm({...form, fee: e.target.value})} placeholder="50000" />
           </div>
           
+          
           <button type="submit" className="btn btn-primary" disabled={loading} style={{ justifyContent: 'center', marginTop: '1rem' }}>
-            {loading ? 'Saving...' : <><Save size={16} /> Register Case</>}
+            {loading ? 'Saving & Predicting...' : <><Save size={16} /> Register Case</>}
           </button>
         </form>
+
+        {prediction && (
+          <div className="alert alert-success animate-fadeIn" style={{ marginTop: '1.5rem', display: 'flex', alignItems: 'center', gap: '1rem', background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.2)', color: 'var(--text-primary)' }}>
+            <div style={{ background: '#10b981', color: 'white', padding: '0.75rem', borderRadius: '50%' }}>
+              <BrainCircuit size={24} />
+            </div>
+            <div>
+              <div style={{ fontWeight: 800, fontSize: '1.1rem', color: '#10b981' }}>ML Prediction: {prediction.winningProbability}% Win Rate</div>
+              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{prediction.analysis}</div>
+              <div style={{ fontSize: '0.65rem', color: '#10b981', marginTop: '0.25rem' }}>Powered by {prediction.predictedBy || 'RandomForest Estimator'}</div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

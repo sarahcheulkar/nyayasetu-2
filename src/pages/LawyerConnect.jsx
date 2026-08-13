@@ -58,14 +58,25 @@ export default function LawyerConnect() {
   }, []);
 
   const filtered = useMemo(() => {
-    return lawyers.filter(l => {
+    let result = lawyers.filter(l => {
       const matchSearch = !search || l.name.toLowerCase().includes(search.toLowerCase()) ||
         l.specialization.toLowerCase().includes(search.toLowerCase());
       const matchSpec = spec === 'All' || l.specialization === spec;
       const matchLoc = loc === 'All' || l.location === loc;
-      const matchBono = !proBono || l.proBono;
+      
+      // Pro-Bono Matchmaking Algorithm:
+      // If citizen is indigent, match with explicitly pro-bono lawyers OR junior lawyers (<5 yrs exp) who need case experience
+      const matchBono = !proBono || l.proBono || l.experience <= 5;
+      
       return matchSearch && matchSpec && matchLoc && matchBono;
     });
+
+    if (proBono) {
+      // Prioritize junior lawyers needing experience, then established pro-bono
+      result.sort((a, b) => a.experience - b.experience);
+    }
+    
+    return result;
   }, [search, spec, loc, proBono, lawyers]);
 
   return (
@@ -126,10 +137,10 @@ export default function LawyerConnect() {
           <select id="lawyer-loc-filter" className="form-select" style={{ maxWidth: 180 }} value={loc} onChange={e => setLoc(e.target.value)}>
             {locations.map(l => <option key={l}>{l}</option>)}
           </select>
-          <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontWeight: 600, fontSize: '0.875rem', whiteSpace: 'nowrap' }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontWeight: 600, fontSize: '0.875rem', whiteSpace: 'nowrap' }} title="Smart Matchmaking: Connects you with free legal aid or junior lawyers gaining experience">
             <input id="probono-filter" type="checkbox" checked={proBono} onChange={e => setProBono(e.target.checked)}
               style={{ accentColor: 'var(--teal-600)', width: 16, height: 16 }} />
-            Pro Bono / Free Only
+            Indigent / Low Income Citizen
           </label>
         </div>
         <div style={{ marginTop: '0.75rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
