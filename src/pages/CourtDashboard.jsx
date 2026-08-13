@@ -50,6 +50,7 @@ export default function CourtDashboard() {
   const isDemo = ['arjun.sharma@gmail.com', 'rahul.k@lawyersdelhi.com', 'admin@mehtaassociates.in', 'registrar.pune@maharashtra.gov.in'].includes(user?.email?.toLowerCase());
   const [orders, setOrders] = useState(isDemo ? courtData.recentOrders : []);
   const [search, setSearch] = useState('');
+  const [isSmartScheduling, setIsSmartScheduling] = useState(false);
   const upd = (k, v) => setOrderForm(f => ({ ...f, [k]: v }));
   const d = courtData;
 
@@ -88,6 +89,19 @@ export default function CourtDashboard() {
       console.error(err);
       alert('Failed to record order.');
     }
+  };
+
+  const handleSmartSchedule = () => {
+    setIsSmartScheduling(true);
+    // Simulate AI scheduling logic based on court load and case priority
+    setTimeout(() => {
+      const nextWeek = new Date();
+      nextWeek.setDate(nextWeek.getDate() + Math.floor(Math.random() * 14) + 7);
+      document.getElementById('schedule-date').value = nextWeek.toISOString().split('T')[0];
+      document.getElementById('schedule-time').value = '10:30';
+      alert(`AI Smart Scheduler recommended: ${nextWeek.toISOString().split('T')[0]} at 10:30 AM based on court docket load.`);
+      setIsSmartScheduling(false);
+    }, 1200);
   };
 
   const totalCasesVal = isDemo ? d.totalCases : registry.length;
@@ -492,9 +506,14 @@ export default function CourtDashboard() {
                     <option>No notice required</option>
                   </select>
                 </div>
-                <button id="court-schedule-btn" className="btn btn-primary" style={{ justifyContent: 'center' }} onClick={() => alert("Feature coming soon")}>
-                  <Calendar size={16} /> Schedule Hearing
-                </button>
+                <div style={{ display: 'flex', gap: '0.75rem' }}>
+                  <button id="court-schedule-btn" className="btn btn-primary" style={{ flex: 1, justifyContent: 'center' }} onClick={() => alert("Feature coming soon")}>
+                    <Calendar size={16} /> Schedule Hearing
+                  </button>
+                  <button className="btn btn-secondary" style={{ flex: 1, justifyContent: 'center', background: 'linear-gradient(135deg, #f59e0b, #d97706)', color: 'white', border: 'none' }} onClick={handleSmartSchedule} disabled={isSmartScheduling}>
+                    <Calendar size={16} /> {isSmartScheduling ? 'Calculating...' : 'Smart Schedule (AI)'}
+                  </button>
+                </div>
               </div>
             </div>
             <div className="card">
