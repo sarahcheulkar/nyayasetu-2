@@ -19,8 +19,8 @@ service cloud.firestore {
     // USER PROFILES
     // ══════════════════════════════════════════
     match /users/{userId} {
-      // Users can read their own profile; admins can read any
-      allow read: if isOwner(userId) || isAdmin();
+      // Users can read their own profile, admins can read any, and law firms can read their own lawyers
+      allow read: if isOwner(userId) || isAdmin() || (isAuth() && resource.data.firmId == request.auth.uid);
       // Users can create their own profile
       allow create: if isOwner(userId);
       // Users can update their own profile (Allow claiming admin if they have the passcode)
