@@ -24,8 +24,8 @@ class SituationClassifier:
         logger.info(f"Model loaded successfully using {self.model_name}")
         return True
 
-    def predict(self, text: str) -> dict:
-        """Predict the situation type using Local RAG and the Groq API."""
+    def classify(self, text: str, language: str = 'en') -> dict:
+        """Classify the situation type using Local RAG and the Groq API."""
         if not self.is_loaded:
             if not self.load_model():
                 raise Exception("Model failed to load.")
