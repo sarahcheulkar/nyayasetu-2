@@ -129,9 +129,9 @@ async def get_model_status():
             status.append(TrainingStatus(
                 model_name="situation_classifier",
                 status="loaded",
-                accuracy=classifier.get_accuracy(),
-                last_trained=classifier.get_last_trained(),
-                dataset_size=classifier.get_dataset_size()
+                accuracy=None,
+                last_trained="Local HF (GSMS-B)",
+                dataset_size=None
             ))
         except:
             status.append(TrainingStatus(
