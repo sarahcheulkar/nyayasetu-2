@@ -3,6 +3,7 @@
 
 import { tokenMatches, tokenize } from './textMatch.js';
 import { retrieveSections, formatSectionAnswer, RETRIEVAL_MIN_SCORE, RETRIEVAL_HIGH_SCORE } from './legalRetrieval.js';
+import { alignedMappings } from '../data/aligned_mappings.js';
 
 // ── Multilingual keyword helper ──────────────────────────────────────────────
 // Each rule has both English and Indic-script keywords so voice dictation in
@@ -558,17 +559,25 @@ const API_BASE_URL = 'http://localhost:8000/api/v1';
 function explainHits(hits) {
   return hits
     .filter(h => h.score >= RETRIEVAL_MIN_SCORE)
-    .map(({ doc }) => ({
-      label: `${doc.act} Section ${doc.number} — ${doc.title}`,
-      act: doc.act,
-      number: doc.number,
-      title: doc.title,
-      description: doc.description,
-      punishment: doc.punishment,
-      mapping: doc.act === 'BNS' && doc.ipcEquivalent ? `was ${doc.ipcEquivalent.replace('-', ' ')}`
-        : doc.act === 'IPC' && doc.bnsEquivalent ? `now ${doc.bnsEquivalent.replace('-', ' ')}`
-        : doc.newProvision ? 'new in BNS 2023' : '',
-    }));
+    .map(({ doc }) => {
+      let mappingText = '';
+      if (doc.act === 'BNS') {
+        const mapping = alignedMappings.find(m => String(m.bns_section) === String(doc.number));
+        mappingText = (mapping && mapping.ipc_section) ? `was IPC ${mapping.ipc_section}` : 'new in BNS 2023';
+      } else if (doc.act === 'IPC') {
+        const mapping = alignedMappings.find(m => String(m.ipc_section) === String(doc.number));
+        mappingText = (mapping && mapping.bns_section) ? `now BNS ${mapping.bns_section}` : '';
+      }
+      return {
+        label: `${doc.act} Section ${doc.number} — ${doc.title}`,
+        act: doc.act,
+        number: doc.number,
+        title: doc.title,
+        description: doc.description || 'Description not available',
+        punishment: doc.punishment || 'Refer to description',
+        mapping: mappingText,
+      };
+    });
 }
 
 export async function analyzeSituation(text, lang = 'en') {
@@ -581,14 +590,38 @@ export async function analyzeSituation(text, lang = 'en') {
 
     if (response.ok) {
       const data = await response.json();
+      
+      const sectionDetails = [];
+      const sectionsList = data.bns_sections || data.applicable_laws || [];
+      
+      sectionsList.forEach(lawStr => {
+        const match = lawStr.match(/(?:BNS|Section)\s*(\d+[a-zA-Z]?)/i);
+        if (match && match[1]) {
+          const sectionNum = match[1];
+          const mapping = alignedMappings.find(m => String(m.bns_section) === sectionNum);
+          if (mapping) {
+            sectionDetails.push({
+              label: `BNS Section ${mapping.bns_section} — ${mapping.bns_title}`,
+              act: 'BNS',
+              number: mapping.bns_section,
+              title: mapping.bns_title,
+              description: mapping.bns_description || 'Description not available',
+              punishment: mapping.bns_punishment || 'Refer to description',
+              mapping: mapping.ipc_section ? `was IPC ${mapping.ipc_section}` : 'new in BNS 2023'
+            });
+          }
+        }
+      });
+
       return {
         rights: data.applicable_laws.map(law => ({ title: law, article: '', desc: 'Legal provision applicable to your situation.' })),
         eli5: data.summary,
         steps: data.recommended_steps,
         emergencyAction: data.emergency_contacts ? data.emergency_contacts[0] : null,
         severity: data.priority.toLowerCase(),
-        confidence: Math.floor(data.confidence), // Removed * 100 because backend already returns 0-100
-        sections: data.applicable_laws
+        confidence: Math.floor(data.confidence),
+        sections: sectionsList,
+        sectionDetails: sectionDetails.length > 0 ? sectionDetails : undefined
       };
     }
   } catch (error) {

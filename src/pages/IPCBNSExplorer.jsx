@@ -1,23 +1,53 @@
 import { useState, useMemo } from 'react';
 import { Search, BookOpen, Filter, X, ArrowLeftRight, Star, Sparkles } from 'lucide-react';
 import { ipcSections, bnsSections, categories } from '../data/ipc_bns';
+import { alignedMappings } from '../data/aligned_mappings';
 
 export default function IPCBNSExplorer() {
   const [tab, setTab] = useState('ipc'); // ipc | bns | compare
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('All');
   const [selected, setSelected] = useState(null);
+  const [page, setPage] = useState(1);
+  const itemsPerPage = 50;
 
-  const allSections = tab === 'bns' ? bnsSections : ipcSections;
+  const enrichedIpc = useMemo(() => {
+    return ipcSections.map(s => {
+      const mapping = alignedMappings.find(m => String(m.ipc_section) === String(s.number));
+      return mapping && mapping.ipc_description ? { ...s, description: mapping.ipc_description, title: mapping.ipc_title || s.title, punishment: mapping.ipc_punishment || s.punishment } : s;
+    });
+  }, []);
+
+  const enrichedBns = useMemo(() => {
+    return bnsSections.map(s => {
+      const mapping = alignedMappings.find(m => String(m.bns_section) === String(s.number));
+      return mapping && mapping.bns_description ? { ...s, description: mapping.bns_description, title: mapping.bns_title || s.title, punishment: mapping.bns_punishment || s.punishment } : s;
+    });
+  }, []);
+
+  const allSections = tab === 'bns' ? enrichedBns : enrichedIpc;
 
   const filtered = useMemo(() => {
     return allSections.filter(s => {
-      const matchSearch = !search || s.number.includes(search) || s.title.toLowerCase().includes(search.toLowerCase()) ||
-        s.description.toLowerCase().includes(search.toLowerCase()) || s.tags.some(t => t.includes(search.toLowerCase()));
+      const matchSearch = !search || s.number.includes(search) || (s.title && s.title.toLowerCase().includes(search.toLowerCase())) ||
+        (s.description && s.description.toLowerCase().includes(search.toLowerCase())) || (s.tags && s.tags.some(t => t.toLowerCase().includes(search.toLowerCase())));
       const matchCat = category === 'All' || s.category === category;
       return matchSearch && matchCat;
     });
   }, [allSections, search, category]);
+
+  const filteredMappings = useMemo(() => {
+    return alignedMappings.filter(m => {
+      const matchSearch = !search || 
+        (m.bns_section && m.bns_section.includes(search)) || 
+        (m.bns_title && m.bns_title.toLowerCase().includes(search.toLowerCase())) ||
+        (m.ipc_section && m.ipc_section.includes(search)) ||
+        (m.ipc_title && m.ipc_title.toLowerCase().includes(search.toLowerCase())) ||
+        (m.search_text && m.search_text.toLowerCase().includes(search.toLowerCase()));
+      // Compare tab doesn't have categories (as they are mixed), so we ignore category filter here, or map to BNS category if we could
+      return matchSearch;
+    });
+  }, [search]);
 
   const renderDetail = (section) => (
     <div className="card animate-slideUp" style={{ border: '2px solid var(--border-primary)' }}>
@@ -84,75 +114,88 @@ export default function IPCBNSExplorer() {
       {/* Tabs */}
       <div className="tabs">
         {[['ipc', '📜 IPC (1860)', 'Indian Penal Code'], ['bns', '🆕 BNS (2024)', 'Bharatiya Nyaya Sanhita'], ['compare', '⚖️ Compare', 'Side-by-Side']].map(([t, label]) => (
-          <button key={t} id={`ipc-bns-tab-${t}`} className={`tab ${tab === t ? 'active' : ''}`} onClick={() => { setTab(t); setSelected(null); }}>{label}</button>
+          <button key={t} id={`ipc-bns-tab-${t}`} className={`tab ${tab === t ? 'active' : ''}`} onClick={() => { setTab(t); setSelected(null); setPage(1); }}>{label}</button>
         ))}
+      </div>
+
+      {/* Search & Filter - NOW VISIBLE ON ALL TABS */}
+      <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
+        <div className="search-input-wrapper" style={{ flex: 1, minWidth: 200 }}>
+          <Search size={16} className="search-icon" />
+          <input id="law-search-input" className="form-input" style={{ paddingLeft: '2.5rem' }}
+            placeholder={`Search ${tab.toUpperCase()} sections, keywords...`}
+            value={search} onChange={e => { setSearch(e.target.value); setPage(1); }} />
+        </div>
+        {tab !== 'compare' && (
+          <select id="category-filter" className="form-select" style={{ maxWidth: 220 }}
+            value={category} onChange={e => { setCategory(e.target.value); setSelected(null); setPage(1); }}>
+            {categories.map(c => <option key={c}>{c}</option>)}
+          </select>
+        )}
       </div>
 
       {/* Compare Mode */}
       {tab === 'compare' && (
         <div className="animate-fadeIn">
-          <div className="grid-2">
-            <div>
-              <h3 style={{ marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <span className="badge badge-gray">IPC</span> Old Law (Pre-July 2024)
-              </h3>
-              <div className="section-list">
-                {ipcSections.slice(0, 10).map(s => (
-                  <div key={s.id} className="law-section-card">
-                    <div className="section-number">IPC {s.number}</div>
-                    <div style={{ fontWeight: 600, fontSize: '0.9rem', marginBottom: '0.25rem' }}>{s.title}</div>
-                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{s.punishment}</div>
-                    {s.bnsEquivalent && <div className="text-xs" style={{ color: 'var(--teal-600)', marginTop: '0.25rem' }}>→ Now: {s.bnsEquivalent}</div>}
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
+            <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <span className="badge badge-gray">IPC</span> Old Law (Pre-July 2024)
+            </h3>
+            <h3 style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <span className="badge badge-primary">BNS</span> New Law (July 2024 onwards)
+            </h3>
+          </div>
+          <div className="section-list">
+            {filteredMappings.slice(0, page * itemsPerPage).map((m, idx) => (
+              <div key={idx} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
+                <div className="law-section-card" style={{ opacity: m.ipc_section ? 1 : 0.6 }}>
+                  <div className="section-number">IPC {m.ipc_section || 'N/A'}</div>
+                  <div style={{ fontWeight: 600, fontSize: '0.9rem', marginBottom: '0.25rem' }}>{m.ipc_title || 'No equivalent'}</div>
+                  <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
+                    {m.ipc_description && m.ipc_description.length > 150 ? m.ipc_description.substring(0, 150) + '...' : m.ipc_description || 'Description not available'}
                   </div>
-                ))}
-              </div>
-            </div>
-            <div>
-              <h3 style={{ marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <span className="badge badge-primary">BNS</span> New Law (July 2024 onwards)
-              </h3>
-              <div className="section-list">
-                {bnsSections.map(s => (
-                  <div key={s.id} className="law-section-card" style={{ borderLeft: s.newProvision ? '3px solid var(--color-warning)' : undefined }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
-                      <div className="section-number">BNS {s.number}</div>
-                      {s.newProvision && <span className="badge badge-warning" style={{ fontSize: '0.6rem' }}>NEW</span>}
+                  {m.ipc_punishment && m.ipc_punishment !== 'Refer to description' && (
+                    <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-danger)' }}>
+                      ⚖️ {m.ipc_punishment.length > 80 ? m.ipc_punishment.substring(0, 80) + '...' : m.ipc_punishment}
                     </div>
-                    <div style={{ fontWeight: 600, fontSize: '0.9rem', marginBottom: '0.25rem' }}>{s.title}</div>
-                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{s.punishment}</div>
-                    {!s.ipcEquivalent && <div className="text-xs" style={{ color: 'var(--color-warning)', marginTop: '0.25rem' }}>✨ No IPC equivalent — brand new!</div>}
+                  )}
+                </div>
+                <div className="law-section-card" style={{ borderLeft: m.status === 'New' ? '3px solid var(--color-warning)' : '3px solid var(--border-primary)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
+                    <div className="section-number">BNS {m.bns_section}</div>
+                    {m.status === 'New' && <span className="badge badge-warning" style={{ fontSize: '0.6rem' }}>NEW</span>}
+                    {m.status === 'Change' && <span className="badge badge-info" style={{ fontSize: '0.6rem' }}>MODIFIED</span>}
                   </div>
-                ))}
+                  <div style={{ fontWeight: 600, fontSize: '0.9rem', marginBottom: '0.25rem' }}>{m.bns_title}</div>
+                  <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
+                    {m.bns_description && m.bns_description.length > 150 ? m.bns_description.substring(0, 150) + '...' : m.bns_description || 'Description not available'}
+                  </div>
+                  {m.bns_punishment && m.bns_punishment !== 'Refer to description' && (
+                    <div style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-danger)' }}>
+                      ⚖️ {m.bns_punishment.length > 80 ? m.bns_punishment.substring(0, 80) + '...' : m.bns_punishment}
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
+            ))}
+            {filteredMappings.length > page * itemsPerPage && (
+              <div style={{ textAlign: 'center', padding: '1rem' }}>
+                <button className="btn btn-secondary" onClick={() => setPage(p => p + 1)}>Load More</button>
+              </div>
+            )}
           </div>
         </div>
       )}
 
       {/* IPC / BNS Browse */}
       {tab !== 'compare' && (
-        <>
-          {/* Search & Filter */}
-          <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
-            <div className="search-input-wrapper" style={{ flex: 1, minWidth: 200 }}>
-              <Search size={16} className="search-icon" />
-              <input id="law-search-input" className="form-input" style={{ paddingLeft: '2.5rem' }}
-                placeholder={`Search ${tab.toUpperCase()} sections, keywords...`}
-                value={search} onChange={e => setSearch(e.target.value)} />
-            </div>
-            <select id="category-filter" className="form-select" style={{ maxWidth: 220 }}
-              value={category} onChange={e => { setCategory(e.target.value); setSelected(null); }}>
-              {categories.map(c => <option key={c}>{c}</option>)}
-            </select>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: selected ? '1fr 1fr' : '1fr', gap: '1.5rem' }}>
-            {/* Section List */}
-            <div className="section-list" style={{ maxHeight: 600 }}>
-              {filtered.length === 0 && (
-                <div className="text-center" style={{ padding: '2rem', color: 'var(--text-muted)' }}>No sections found</div>
-              )}
-              {filtered.map(section => (
+        <div style={{ display: 'grid', gridTemplateColumns: selected ? '1fr 1fr' : '1fr', gap: '1.5rem' }}>
+          {/* Section List */}
+          <div className="section-list" style={{ maxHeight: 600 }}>
+            {filtered.length === 0 && (
+              <div className="text-center" style={{ padding: '2rem', color: 'var(--text-muted)' }}>No sections found</div>
+            )}
+            {filtered.slice(0, page * itemsPerPage).map(section => (
                 <button key={section.id} id={`section-${section.id}`} className="law-section-card"
                   style={{ width: '100%', textAlign: 'left', cursor: 'pointer', background: selected?.id === section.id ? 'var(--bg-overlay)' : undefined }}
                   onClick={() => setSelected(section)}>
@@ -169,16 +212,20 @@ export default function IPCBNSExplorer() {
                   </div>
                 </button>
               ))}
-            </div>
-
-            {/* Detail Panel */}
-            {selected && (
-              <div style={{ position: 'sticky', top: '5rem' }}>
-                {renderDetail(selected)}
+            {filtered.length > page * itemsPerPage && (
+              <div style={{ textAlign: 'center', padding: '1rem' }}>
+                <button className="btn btn-secondary" onClick={() => setPage(p => p + 1)}>Load More</button>
               </div>
             )}
           </div>
-        </>
+
+          {/* Detail Panel */}
+          {selected && (
+            <div style={{ position: 'sticky', top: '5rem' }}>
+              {renderDetail(selected)}
+            </div>
+          )}
+        </div>
       )}
     </div>
   );

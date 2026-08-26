@@ -98,3 +98,17 @@ class TrainingStatus(BaseModel):
     accuracy: Optional[float] = None
     last_trained: Optional[str] = None
     dataset_size: Optional[int] = None
+
+class ExplorerSearchRequest(BaseModel):
+    query: str
+    top_k: Optional[int] = 10
+
+class IPCBNSMappingResponse(BaseModel):
+    bns_section: str
+    bns_title: str
+    bns_description: str
+    ipc_section: str
+    ipc_title: str
+    ipc_description: str
+    status: str
+    similarity_score: Optional[float] = None

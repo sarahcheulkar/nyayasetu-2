@@ -12,6 +12,7 @@
 // swapped in later without touching callers.
 
 import { ipcSections, bnsSections } from '../data/ipc_bns.js';
+import { alignedMappings } from '../data/aligned_mappings.js';
 import { tokenize, editDistance, STOPWORDS } from './textMatch.js';
 
 // ── Build the corpus: one document per statutory section ─────────────────────
@@ -19,18 +20,34 @@ import { tokenize, editDistance, STOPWORDS } from './textMatch.js';
 // historical lookups / the IPC↔BNS mapping the app advertises.
 function buildCorpus() {
   const docs = [];
+  
+  // Hydrate BNS sections
   for (const s of bnsSections) {
+    const mapping = alignedMappings.find(m => String(m.bns_section) === String(s.number));
+    const title = mapping ? (mapping.bns_title || s.title) : s.title;
+    const desc = mapping ? (mapping.bns_description || s.description) : s.description;
+    const punishment = mapping ? (mapping.bns_punishment || s.punishment) : s.punishment;
     docs.push({
       ...s,
-      // Searchable text: title + description + category + tags + punishment.
-      // Title and tags repeated so a query word in them weighs a little more.
-      searchText: `${s.title} ${s.title} ${s.description} ${s.category} ${(s.tags || []).join(' ')} ${(s.tags || []).join(' ')} ${s.punishment}`,
+      title,
+      description: desc,
+      punishment,
+      searchText: `${title} ${title} ${desc} ${s.category} ${(s.tags || []).join(' ')} ${(s.tags || []).join(' ')} ${punishment}`,
     });
   }
+  
+  // Hydrate IPC sections
   for (const s of ipcSections) {
+    const mapping = alignedMappings.find(m => String(m.ipc_section) === String(s.number));
+    const title = mapping ? (mapping.ipc_title || s.title) : s.title;
+    const desc = mapping ? (mapping.ipc_description || s.description) : s.description;
+    const punishment = mapping ? (mapping.ipc_punishment || s.punishment) : s.punishment;
     docs.push({
       ...s,
-      searchText: `${s.title} ${s.title} ${s.description} ${s.category} ${(s.tags || []).join(' ')} ${(s.tags || []).join(' ')} ${s.punishment}`,
+      title,
+      description: desc,
+      punishment,
+      searchText: `${title} ${title} ${desc} ${s.category} ${(s.tags || []).join(' ')} ${(s.tags || []).join(' ')} ${punishment}`,
     });
   }
   return docs;
