@@ -2,20 +2,36 @@
 
 ## 🚀 How to Run the App
 
-Open **Windows Terminal / Command Prompt / PowerShell** and run:
+The application consists of a React frontend and a FastAPI (Python) backend. You will need to run both simultaneously in separate terminals.
 
+### 1. Environment Variables
+Create a `.env` file at the root of the project and ensure you have the following keys:
+```env
+VITE_GEMINI_API_KEY=your_gemini_api_key_here
+GROQ_API_KEY=your_groq_api_key_here
+```
+
+### 2. Start the FastAPI Backend (Terminal 1)
 ```bash
-# Step 1 — Go to project directory
-cd C:\Users\sarah\documents\finalyearproject\nyayasetu2
+cd ml-backend
+pip install -r requirements.txt
+python -m uvicorn app.main:app --reload --port 8000
+```
 
-# Step 2 — Install dependencies (first time only, ~60 seconds)
+### 3. Start the React Frontend (Terminal 2)
+```bash
+# Go to project root (if not already there)
 npm install
-
-# Step 3 — Start the development server
 npm run dev
 ```
 
 The app will open at **http://localhost:3000** automatically!
+
+---
+
+### 🧠 Advanced ML Architecture
+- **Situation Analyzer**: Rebuilt with a modern RAG (Retrieval-Augmented Generation) pipeline using local ChromaDB and the **Groq API** for lightning-fast legal law retrieval and analysis.
+- **Smart FIR Generator**: Uses the **Gemini API** to convert natural language citizen complaints into structured, BNS-compliant FIR drafts.
 
 ---
 

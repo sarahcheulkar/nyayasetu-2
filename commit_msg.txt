@@ -1,0 +1,6 @@
+Merge branch 'chirantan' into shreyas: Major RAG Pipeline Migration & Cleanup
+
+- Integrated the new Groq-powered RAG pipeline (replaced legacy HuggingFace/CatBoost models).
+- Resolved merge conflicts in aiEngine.js and vite.config.js.
+- Cleaned up redundant dependencies, duplicate README.md files, and the old ml-backend/requirements.txt.
+- Removed legacy ML artifacts (.csv datasets, .pkl models, catboost_info).

@@ -1,7 +1,10 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
+from dotenv import load_dotenv, find_dotenv
 
+# Find and load the .env file from the root directory
+load_dotenv(find_dotenv())
 from app.api.routes import router
 
 app = FastAPI(

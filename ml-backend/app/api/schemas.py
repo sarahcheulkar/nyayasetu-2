@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import List, Dict, Optional, Any
 from enum import Enum
 
@@ -80,34 +80,17 @@ class SectionRecommendationResponse(BaseModel):
     recommendations: List[SectionRecommendation]
     primary_section: str
 
-class SituationType(str, Enum):
-    police_arrest = "police_arrest"
-    domestic_violence = "domestic_violence"
-    fraud_crime = "fraud_crime"
-    privacy_breach = "privacy_breach"
-    tenant_landlord = "tenant_landlord"
-    traffic_accident = "traffic_accident"
-    employment_issue = "employment_issue"
-    property_dispute = "property_dispute"
-    # New categories (v2)
-    consumer_complaint = "consumer_complaint"
-    medical_negligence = "medical_negligence"
-    caste_discrimination = "caste_discrimination"
-    child_abuse = "child_abuse"
-    environmental_pollution = "environmental_pollution"
-    loan_harassment = "loan_harassment"
-    rti_denial = "rti_denial"
-    cyberbullying = "cyberbullying"
-    normal_scenario = "normal_scenario"
 
 class SituationClassificationResponse(BaseModel):
-    situation_type: SituationType
-    confidence: float
-    priority: str
-    summary: str
-    applicable_laws: List[str]
-    recommended_steps: List[str]
-    emergency_contacts: List[str]
+    analysis_of_people: str = Field(..., description="Analysis of the people involved, their relationships, and their legal standing.")
+    bns_sections: List[str] = Field(..., description="List of specifically mapped Bharatiya Nyaya Sanhita (BNS) sections.")
+    situation_type: str = Field(..., description="The category of the legal situation in snake_case.")
+    confidence: float = Field(..., description="Confidence score between 0.0 and 100.0.", ge=0.0, le=100.0)
+    priority: str = Field(..., description="The urgency of the situation.", pattern="^(High|Medium|Low)$")
+    summary: str = Field(..., description="A short 1-2 sentence summary of the immediate action the user should take.")
+    applicable_laws: List[str] = Field(..., description="List of relevant Indian laws or constitutional rights.")
+    recommended_steps: List[str] = Field(..., description="List of actionable next steps.")
+    emergency_contacts: List[str] = Field(default=[], description="List of relevant emergency numbers in India (if any).")
 
 class TrainingStatus(BaseModel):
     model_name: str
@@ -115,3 +98,17 @@ class TrainingStatus(BaseModel):
     accuracy: Optional[float] = None
     last_trained: Optional[str] = None
     dataset_size: Optional[int] = None
+
+class ExplorerSearchRequest(BaseModel):
+    query: str
+    top_k: Optional[int] = 10
+
+class IPCBNSMappingResponse(BaseModel):
+    bns_section: str
+    bns_title: str
+    bns_description: str
+    ipc_section: str
+    ipc_title: str
+    ipc_description: str
+    status: str
+    similarity_score: Optional[float] = None

@@ -3,6 +3,7 @@
 
 import { tokenMatches, tokenize } from './textMatch.js';
 import { retrieveSections, formatSectionAnswer, RETRIEVAL_MIN_SCORE, RETRIEVAL_HIGH_SCORE, lookupSection } from './legalRetrieval.js';
+import { alignedMappings } from '../data/aligned_mappings.js';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 
 // Initialize Gemini API (Uses mock key if env var is not set - for demo purposes)
@@ -623,61 +624,70 @@ const API_BASE_URL = import.meta.env.VITE_ML_API_URL || 'http://localhost:8000/a
 function explainHits(hits) {
   return hits
     .filter(h => h.score >= RETRIEVAL_MIN_SCORE)
-    .map(({ doc }) => ({
-      label: `${doc.act} Section ${doc.number} — ${doc.title}`,
-      act: doc.act,
-      number: doc.number,
-      title: doc.title,
-      description: doc.description,
-      punishment: doc.punishment,
-      mapping: doc.act === 'BNS' && doc.ipcEquivalent ? `was ${doc.ipcEquivalent.replace('-', ' ')}`
-        : doc.act === 'IPC' && doc.bnsEquivalent ? `now ${doc.bnsEquivalent.replace('-', ' ')}`
-        : doc.newProvision ? 'new in BNS 2023' : '',
-    }));
+    .map(({ doc }) => {
+      let mappingText = '';
+      if (doc.act === 'BNS') {
+        const mapping = alignedMappings.find(m => String(m.bns_section) === String(doc.number));
+        mappingText = (mapping && mapping.ipc_section) ? `was IPC ${mapping.ipc_section}` : 'new in BNS 2023';
+      } else if (doc.act === 'IPC') {
+        const mapping = alignedMappings.find(m => String(m.ipc_section) === String(doc.number));
+        mappingText = (mapping && mapping.bns_section) ? `now BNS ${mapping.bns_section}` : '';
+      }
+      return {
+        label: `${doc.act} Section ${doc.number} — ${doc.title}`,
+        act: doc.act,
+        number: doc.number,
+        title: doc.title,
+        description: doc.description || 'Description not available',
+        punishment: doc.punishment || 'Refer to description',
+        mapping: mappingText,
+      };
+    });
 }
 
 export async function analyzeSituation(text, lang = 'en') {
   try {
-    const [situationRes, sectionRes] = await Promise.all([
-      fetch(`${API_BASE_URL}/classify-situation`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ description: text, language: lang })
-      }).catch(err => null),
-      fetch(`${API_BASE_URL}/recommend-sections`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ incident_description: text })
-      }).catch(err => null)
-    ]);
+    const response = await fetch(`${API_BASE_URL}/classify-situation`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ description: text, language: lang })
+    }).catch(err => null);
 
-    if (situationRes && situationRes.ok) {
-      const data = await situationRes.json();
+    if (response && response.ok) {
+      const data = await response.json();
       
-      let sectionDetails = [];
-      if (sectionRes && sectionRes.ok) {
-          const secData = await sectionRes.json();
-          sectionDetails = secData.recommendations.map(r => {
-              const lookup = lookupSection(r.section);
-              return {
-                  label: r.section,
-                  description: lookup ? lookup.description : (r.description || `Relevance: ${r.relevance} (${r.confidence}%)`),
-                  punishment: lookup ? lookup.punishment : 'Refer to the Bare Act for precise punishment guidelines.',
-                  mapping: lookup ? (lookup.act === 'BNS' && lookup.ipcEquivalent ? `was ${lookup.ipcEquivalent.replace('-', ' ')}` : (lookup.act === 'IPC' && lookup.bnsEquivalent ? `now ${lookup.bnsEquivalent.replace('-', ' ')}` : '')) : ''
-              };
-          });
-      }
+      const sectionDetails = [];
+      const sectionsList = data.bns_sections || data.applicable_laws || [];
+      
+      sectionsList.forEach(lawStr => {
+        const match = lawStr.match(/(?:BNS|Section)\s*(\d+[a-zA-Z]?)/i);
+        if (match && match[1]) {
+          const sectionNum = match[1];
+          const mapping = alignedMappings.find(m => String(m.bns_section) === sectionNum);
+          if (mapping) {
+            sectionDetails.push({
+              label: `BNS Section ${mapping.bns_section} — ${mapping.bns_title}`,
+              act: 'BNS',
+              number: mapping.bns_section,
+              title: mapping.bns_title,
+              description: mapping.bns_description || 'Description not available',
+              punishment: mapping.bns_punishment || 'Refer to description',
+              mapping: mapping.ipc_section ? `was IPC ${mapping.ipc_section}` : 'new in BNS 2023'
+            });
+          }
+        }
+      });
 
       return {
-        rights: data.applicable_laws.map(law => ({ title: law, article: '', desc: 'Legal provision applicable to your situation.' })),
+        rights: (data.applicable_laws || []).map(law => ({ title: law, article: '', desc: 'Legal provision applicable to your situation.' })),
         eli5: data.summary,
         steps: data.recommended_steps,
         emergencyAction: data.emergency_contacts && data.emergency_contacts.length > 0 ? data.emergency_contacts[0] : null,
-        severity: data.priority.toLowerCase(),
-        confidence: Math.floor(data.confidence),
-        sections: sectionDetails.length > 0 ? sectionDetails.map(d => d.label) : data.applicable_laws,
+        severity: (data.priority || '').toLowerCase(),
+        confidence: Math.floor(data.confidence || 80),
+        sections: sectionsList,
         sectionDetails: sectionDetails.length > 0 ? sectionDetails : undefined,
-        predictedBy: 'trained model'
+        predictedBy: 'Groq RAG'
       };
     }
   } catch (error) {
